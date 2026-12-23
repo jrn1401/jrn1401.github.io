@@ -2,6 +2,7 @@
 import { sb, q, projects, local } from "./api.js";
 import { h, icon, confirmDialog } from "./ui.js";
 import { listChats, newChat, removeChat } from "./chats.js";
+import { pullChats, dropChat } from "./chatsync.js";
 
 const open = (id) => { const next = `#/?c=${id}`; if (location.hash !== next) location.hash = next; };
 
@@ -11,17 +12,18 @@ async function projectList(admin) {
   return [...list].sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at))).slice(0, 8);
 }
 
-export async function chatSide({ uid, admin, current, focus, busy }) {
+export async function chatSide({ uid, admin, current, focus, busy, sync = false }) {
   const mine = await projectList(admin).catch(() => []);
   const chats = h("div.chat-side-list");
   const draw = () => chats.replaceChildren(...listChats(uid, local).map((c) => h("div.chat-side-row", { class: c.id === current ? "on" : "" },
     h("button.chat-side-item", { type: "button", title: c.title, onclick: () => open(c.id) }, c.title),
     h("button.icon-btn.sm", { type: "button", title: "Gespräch löschen", "aria-label": `Gespräch „${c.title}“ löschen`, onclick: async () => {
       if (busy() || !(await confirmDialog("Gespräch löschen?", "Der Verlauf in diesem Browser wird entfernt. Was im Vault steht, bleibt.", { ok: "Löschen" }))) return;
-      removeChat(uid, c.id, local);
+      removeChat(uid, c.id, local); dropChat(c.id);
       if (c.id === current) open(newChat(uid, local).id); else draw();
     } }, icon("x")))));
   draw();
+  if (sync) pullChats(uid).then((n) => { if (n) draw(); });
   const body = h("div.chat-side-body",
     h("button.btn.sm.primary", { type: "button", onclick: () => { if (!busy()) open(newChat(uid, local).id); } }, icon("plus"), "Neues Gespräch"),
     h("b.chat-side-head", "Gespräche"), chats,

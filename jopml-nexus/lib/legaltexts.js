@@ -67,6 +67,7 @@ export const TEXTS = {
       ]],
       ["5. Deine Inhalte", [
         "Alles, was du anlegst oder importierst – Projekte, Module, Aufgaben, Events mit Kalkulation, Steckbrief, Gästelisten, Schichten, Kosten, Belege, Dateien, Notizen, Website-Entwürfe – speichern wir in der Datenbank bzw. im Dateispeicher von Supabase (Frankfurt). Durch Zeilen-Sicherheitsregeln (Row Level Security) sieht jede Person nur ihre eigenen Daten und das, was ihr ausdrücklich freigegeben wurde.",
+        "Gespräche mit dem KI-Chat speichern wir bei deinem Konto, damit sie auf allen deinen Geräten gleich sind; nur du kannst sie lesen. Das lässt sich im Chat unter „Optionen“ abschalten, und gelöschte Gespräche werden auch in der Datenbank geleert. Gäste speichern Gespräche nur im Browser.",
         "Gästelisten, Schichtpläne oder Belege können personenbezogene Daten Dritter enthalten. Für diese Daten bist du gegenüber den Betroffenen selbst verantwortlich (Art. 4 Nr. 7 DSGVO); wir verarbeiten sie in deinem Auftrag nur zur Bereitstellung der Funktionen. Bitte trage nur Daten ein, die du verarbeiten darfst, und keine besonderen Kategorien (z. B. Gesundheitsdaten) ohne Rechtsgrundlage.",
         "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Speicherdauer: bis du die Inhalte bzw. dein Konto löschst.",
       ]],

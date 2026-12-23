@@ -1,5 +1,7 @@
 // „Was ist neu“: kurze Einträge in einfacher Sprache, neueste zuerst. Ausführlich steht alles im CHANGELOG.md.
 export const NEWS = [
+  ["23.12.2026", "Bilder, Musik, Videos und Anhänge im Chat", ["Unter dem Eingabefeld: Datei anhängen, Bild, Musik oder Video erstellen. Gerechnet wird in deiner Creator Suite auf deinem PC, das Ergebnis erscheint im Gespräch. Kostet ein Video Geld, fragt Nexus vorher."]],
+  ["23.12.2026", "Gespräche auf allen Geräten", ["Deine Chat-Gespräche liegen am Konto und sind auf PC und Handy gleich. Abschalten geht unter „Optionen“."]],
   ["23.12.2026", "Ein Chat mit Gesprächen und Projekten", ["Es gibt wieder nur „Chat“. An der Seite liegen deine Gespräche und Projekte; die Modellwahl ist nach Automatisch, Cloud, Lokal und KI-Netz sortiert."]],
   ["23.12.2026", "Skills, Plugins und Apps finden", ["Unter Entdecken › Apps, Skills, Plugins suchst du in allen Funden aus den Videos.", "Je Thema gibt es einen Sammel-Skill und ein Paket für Claude Code."]],
   ["23.12.2026", "Neu im Menü: Creator Suite", ["Derselbe Chat mit eigenen Gesprächen, gedacht zum Bauen. Die Werkzeuge für Video und Bild wandern Schritt für Schritt hinein. „Chat“ bleibt."]],

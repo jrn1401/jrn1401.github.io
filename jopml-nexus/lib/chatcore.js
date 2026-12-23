@@ -1,7 +1,7 @@
 // Die eine Chat-Komponente von Nexus. Startseite (#/) und jeder „KI fragen“-Knopf landen hier.
 // Wer rechnet, wählt man an einer Stelle: Cloud-KI, KI-Netz oder nur der eigene PC.
 // Cloud-Antworten nutzen den Assistenten (nx-api/ai): Projekt-/Event-Kontext, Web-Recherche, Gelerntes, Aktionen,
-// API-Schlüssel im Text werden verbunden und aus dem Verlauf entfernt. Der Verlauf liegt nur in diesem Browser.
+// API-Schlüssel im Text werden verbunden und aus dem Verlauf entfernt. Der Verlauf liegt im Browser und am Konto (lib/chatsync.js).
 import { reportAi } from "./errlog.js";
 import { sb, q, rpc, nx, local, aiModel } from "./api.js";
 import { h, icon, md, copyText, errMsg, toast, toastErr, confirmDialog, modal } from "./ui.js";
@@ -18,6 +18,8 @@ import { saveToProject } from "./tools/save.js";
 import { videoBildModus } from "./suitemodus.js";
 import { currentChat, touchChat } from "./chats.js";
 import { chatSide } from "./chatside.js";
+import { pushChat } from "./chatsync.js";
+import { composerExtras, createIntent, createMedia, mediaView, engine, isTextFile, readDocs, withDocs, KINDS } from "./chatmedia.js";
 import { AUFTRAG_INSTRUCTIONS, parseAuftrag, auftragBloecke, auftragText } from "./auftrag.js";
 import { loadMine } from "../views/kinetz-mine.js";
 import { faqFor, looksLikeBug, isExpectedError } from "./supportfaq.js";
@@ -112,7 +114,8 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
 
   const log = h("div.chat", { "aria-live": "polite" });
   const empty = h("div.chat-empty");
-  const inp = h("textarea.input", { rows: 2, maxlength: 6000, "aria-label": "Nachricht", placeholder: focus ? `Frag zu ${focus.name || `diesem ${FOCUS_WORD[focus.type]}`} …` : "Schreib, was du brauchst …", dataset: { chat: st.key },
+  const placeholder = focus ? `Frag zu ${focus.name || `diesem ${FOCUS_WORD[focus.type]}`} …` : "Schreib, was du brauchst …";
+  const inp = h("textarea.input", { rows: 2, maxlength: 6000, "aria-label": "Nachricht", placeholder, dataset: { chat: st.key },
     oninput: () => { st.draft = inp.value; } }, st.draft);
   const sendBtn = h("button.btn.primary.chat-send", { type: "button", "aria-label": "Senden", onclick: () => send() }, icon("send"));
   inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
@@ -149,6 +152,8 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     h("button.btn.sm", { type: "button", onclick: () => feedbackDialog({ kind: "problem", title: "Als Fehler melden", error, chat: question || answer ? { question, answer } : null }) }, "Als Fehler melden"));
   function bubble(m, i) {
     const b = h("div.bubble", { class: m.role === "user" ? "me" : "ai" }, m.role === "user" || m.error ? m.text : md(m.text));
+    if (m.files?.length) b.append(h("div.row.wrap.chat-files", m.files.map((name) => h("span.tag", icon("file"), name))));
+    if (m.media?.length) b.append(mediaView(m.media));
     if (m.error) {
       b.style.color = "var(--bad)";
       return isExpectedError(m.text) ? b : h("div.chat-turn", b, supportOffer({ error: m.text, question: prevQuestion(i) }));
@@ -229,7 +234,7 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     }
   }
   const wegOf = () => (source === "own" || source.startsWith("kinetz:") ? "netz" : "cloud");
-  async function run(question, prior, extra = {}) {
+  async function run(question, prior, extra = {}, doc = "") {
     st.busy = { text: "Stand wird gelesen …" }; save(st); st.redraw(); toEnd();
     try {
       let stand = "", account = null;
@@ -240,7 +245,7 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
       }
       const start = Date.now();
       let r;
-      try { r = await answer(question, prior, stand, account, extra); }
+      try { r = await answer(`${question}${doc}`, withDocs(prior), stand, account, extra); }
       catch (e) { reportAi(e, Date.now() - start, wegOf()); throw e; }
       reportAi(null, Date.now() - start, r.src === "chat-cloud" ? "cloud" : "netz");
       if (r.redacted) { const last = [...st.history].reverse().find((m) => m.role === "user"); if (last) last.text = r.redacted; }
@@ -257,20 +262,56 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
       if (r.remaining !== null && r.remaining !== undefined) hint.textContent = `Noch ${r.remaining} kostenlose Fragen heute. Mit eigenem KI-Schlüssel (hier einfügen) ohne Limit.`;
       if (r.actions?.some((a) => a.ok)) window.dispatchEvent(new window.CustomEvent("cc:nav-refresh"));
     } catch (e) { st.history.push({ role: "assistant", text: errMsg(e), error: true }); st.draft = scrub(question); }
-    st.busy = null; save(st); if (chat) { touchChat(uid, st.key, local); side.refresh(); } st.redraw();
+    done();
+  }
+  // Nach einer Antwort: speichern, am Konto ablegen, Seitenleiste und Ansicht auffrischen
+  function done() {
+    st.busy = null; save(st); if (chat) { touchChat(uid, st.key, local); if (!guest) pushChat(uid, st.key); side.refresh(); } st.redraw();
     // Die Seite kann inzwischen neu gezeichnet worden sein: das sichtbare Eingabefeld füllen
     const box = document.querySelector(`textarea[data-chat="${st.key}"]`);
     if (box && st.draft) box.value = st.draft;
     document.querySelector(".chat > :last-child")?.scrollIntoView({ block: "nearest" });
   }
+  // Bild, Musik oder Video auf dem eigenen PC erzeugen
+  async function create(kind, question, refImage) {
+    st.busy = { text: "Dein PC wird gefragt …" }; save(st); st.redraw(); toEnd();
+    try {
+      const r = await createMedia(kind, question, { status, refImage });
+      st.history.push(r ? { role: "assistant", ...r } : { role: "assistant", text: "Abgebrochen. Es wurde nichts erstellt und nichts berechnet." });
+      if (r && local.get("chat:log", true)) await rpc("nx_ai_import", { p_src: "chat-mein-pc", p_entries: shortEntry(scrub(question), r.text) }).catch((e) => toast(`Nicht in den Vault eingetragen: ${errMsg(e)}`, "err"));
+    } catch (e) { st.history.push({ role: "assistant", text: errMsg(e), error: true }); st.draft = scrub(question); }
+    done();
+  }
   async function send() {
-    const question = inp.value.trim();
-    if (!question || st.busy) return;
+    let question = inp.value.trim();
+    if ((!question && !extras.files.length) || st.busy) return;
+    const { mode, files } = extras.take();
     const prior = st.history.slice();
     local.set("ws:did-ai", true);
-    st.history.push({ role: "user", text: scrub(question) });   // Schlüssel nie im Browser-Verlauf speichern
+    question ||= "Schau dir den Anhang an.";
+    const texts = files.filter(isTextFile), rest = files.filter((f) => !isTextFile(f));
+    const bad = rest.find((f) => !/^(image|video|audio)\//.test(f.type));
+    if (bad || (guest && rest.length)) {
+      extras.add(files); fill(question);
+      return toast(bad ? `„${bad.name}“ kann der Chat noch nicht lesen. Möglich sind Textdateien, Bilder, Videos und Audio.` : "Bilder, Videos und Audio kannst du mit Anmeldung anhängen.", "err");
+    }
+    const { doc, cut } = texts.length ? await readDocs(texts) : { doc: "", cut: false };
+    if (cut) toast("Der Anhang ist lang, die KI bekommt nur den Anfang.", "info");
+    const media = [];
+    if (rest.length) {
+      st.busy = { text: "Anhang wird in deine Mediathek geladen …" }; st.redraw();
+      try {
+        const pc = engine();
+        for (const f of rest) { const a = await pc.upload(f); media.push({ id: a.id, kind: a.kind, name: f.name }); }
+      } catch (e) { st.busy = null; st.redraw(); extras.add(files); fill(question); return toastErr(e); }
+      st.busy = null;
+    }
+    st.history.push({ role: "user", text: scrub(question), ...(doc ? { doc: scrub(doc) } : {}), ...(media.length ? { media } : {}), ...(texts.length ? { files: texts.map((f) => f.name) } : {}) });   // Schlüssel nie im Browser-Verlauf speichern
     inp.value = st.draft = "";
-    await run(question, prior);
+    const kind = mode || (guest ? null : createIntent(question));
+    if (kind) return create(kind, question, kind === "image" ? media.find((m) => m.kind === "image")?.id : null);
+    const unseen = media.length ? `\n\n[Angehängt und in der Mediathek gespeichert: ${media.map((m) => m.name).join(", ")}. Du kannst den Inhalt dieser Dateien nicht sehen; sag das, falls es darauf ankommt.]` : "";
+    await run(question, prior, {}, `${doc}${unseen}`);
   }
   // Große Aufgabe auf mehrere KIs verteilen: erst der Plan mit geschätztem Verbrauch, dann rechnen
   const netGen = (ownOnly) => async (system, input, model) => {
@@ -365,6 +406,8 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     try { const r = await nx("ai_feedback", { question, answer: m.text, helpful: true, sources: m.sources }); if (r.learned) toast("Gemerkt, hilft beim nächsten Mal sofort"); } catch (e) { toastErr(e); }
   }
 
+  const extras = composerExtras({ guest, onChange: (mode) => { inp.placeholder = mode ? `Beschreib ${KINDS[mode][2]}, dann senden …` : placeholder; } });
+  inp.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])]; if (f.length) { e.preventDefault(); extras.add(f); } });
   const chipName = h("b", focus?.name || "…");
   const focusChip = focus ? h("div.row.chat-focus", h("span.faint", `Bezogen auf ${FOCUS_WORD[focus.type]}:`), chipName,
     h("a.icon-btn.sm", { href: "#/", title: "Bezug entfernen", "aria-label": "Bezug entfernen" }, icon("x"))) : null;
@@ -375,15 +418,17 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     if (prefill) { fill(prefill.slice(0, 6000)); if (autoSend) setTimeout(send, 0); }
   }
 
-  const side = await chatSide({ uid, admin, current: chat?.id, focus, busy: () => !!st.busy });
+  const side = await chatSide({ uid, admin, current: chat?.id, focus, busy: () => !!st.busy, sync: !guest });
 
-  return h("div.chat-layout", side.node, h("div.chat-panel",
+  const drop = { ondragover: (e) => { if (e.dataTransfer?.types.includes("Files")) e.preventDefault(); }, ondrop: (e) => { if (e.dataTransfer?.files.length) { e.preventDefault(); extras.add([...e.dataTransfer.files]); } } };
+  return h("div.chat-layout", side.node, h("div.chat-panel", drop,
     focusChip, log,
     h("div.chat-composer",
       h("div.chat-line", inp, micButton(h, inp, "btn"), sendBtn),
+      extras.node,
       h("div.row.chat-tools", pick, guest ? null : videoBildModus(() => inp.value),
         h("details.chat-more", h("summary", "Optionen"), h("div.stack",
-          guest ? h("span.faint", "Vault und KI-Netz gibt es mit Anmeldung.") : [check("Konto und Vault mitgeben", "chat:stand", "Namen deiner Module, Projekte und Dateien sowie Notizen und Protokoll gehen mit der Anfrage an die gewählte KI"), check("In den Vault eintragen", "chat:log", "Nach jeder Antwort kurz festhalten, was getan wurde")],
+          guest ? h("span.faint", "Vault und KI-Netz gibt es mit Anmeldung.") : [check("Konto und Vault mitgeben", "chat:stand", "Namen deiner Module, Projekte und Dateien sowie Notizen und Protokoll gehen mit der Anfrage an die gewählte KI"), check("In den Vault eintragen", "chat:log", "Nach jeder Antwort kurz festhalten, was getan wurde"), check("Gespräche am Konto speichern", "chat:sync", "Gleich auf PC und Handy, nur für dich lesbar")],
           h("nav.row.wrap", { "aria-label": "Werkzeuge" },
             [["#/studio/web", "external", "Website bauen"], ["#/studio/marketing", "zap", "Werbung & Druck"], ["#/studio/bogen", "check", "Projekt-Assistent"], ["#/studio/summary", "book", "Zusammenfassen"], ["#/studio/ki", "settings", "KI-Einstellungen"], ["#/recht", "lock", "Recht & Formulare"]]
               .map(([href, ic, label]) => h("a.btn.sm", { href }, icon(ic), label))),

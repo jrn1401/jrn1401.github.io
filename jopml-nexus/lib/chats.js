@@ -44,3 +44,24 @@ export function removeChat(uid, id, store) {
   store.set(gone.key, []);
   store.set(indexKey(uid), list.filter((c) => c.id !== id));
 }
+
+/** Abgleich mit dem Konto. api: list() → [{id, at, deleted}], get(id) → {data, at}, put(id, title, data, at, deleted). Der neuere Stand gewinnt. */
+export async function syncChats(uid, store, api) {
+  const remote = new Map((await api.list()).map((r) => [r.id, r]));
+  let pulled = 0;
+  for (const r of remote.values()) {
+    const list = store.get(indexKey(uid), []), mine = list.find((c) => c.id === r.id);
+    if (r.deleted) { if (mine && mine.at <= r.at) removeChat(uid, r.id, store); continue; }
+    if (mine && mine.at >= r.at) continue;
+    const full = await api.get(r.id);
+    const key = mine?.key || `chat:${uid}:c:${r.id}`;
+    store.set(key, full.data);
+    store.set(indexKey(uid), [...store.get(indexKey(uid), []).filter((c) => c.id !== r.id), { id: r.id, key, at: r.at }]);
+    pulled += 1;
+  }
+  for (const c of store.get(indexKey(uid), [])) {
+    const data = store.get(c.key, []), r = remote.get(c.id);
+    if (data.length && (!r || c.at > r.at)) await api.put(c.id, chatTitle(data), data, c.at, false).catch(() => {});
+  }
+  return pulled;
+}
