@@ -64,7 +64,7 @@
 .m-chat { display: flex; flex-direction: column; height: calc(100dvh - 70px - env(safe-area-inset-bottom)); padding-top: calc(14px + env(safe-area-inset-top)); }
 .m-chat-log { flex: 1; overflow-y: auto; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 10px; }
 .m-msg { max-width: 86%; padding: 10px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.5; word-wrap: break-word; }
-.m-msg.user { align-self: flex-end; background: var(--m-accent); color: #0b0c12; border-bottom-right-radius: 6px; }
+.m-msg.user { align-self: flex-end; background: var(--m-accent); color: var(--m-on, #0b0c12); border-bottom-right-radius: 6px; }
 .m-msg.assistant { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
 .m-msg.assistant p { margin: 0 0 6px; } .m-msg.assistant p:last-child { margin: 0; }
 .m-msg.wait { color: var(--text-3); display: flex; align-items: center; gap: 8px; }
@@ -73,7 +73,7 @@
 .m-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .m-chat-bar { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--bg); }
 .m-chat-in { flex: 1; resize: none; border-radius: 20px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); padding: 10px 14px; font: inherit; font-size: 16px; max-height: 120px; }
-.m-send { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--m-accent); color: #0b0c12; display: grid; place-items: center; flex: none; }
+.m-send { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--m-accent); color: var(--m-on, #0b0c12); display: grid; place-items: center; flex: none; }
 
 /* Einstellungen */
 .m-arts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -271,3 +271,25 @@ button.m-note:active { transform: scale(.99); }
 .m-tbl th input { font-weight: 650; }
 .m-mods + .m-kpis { margin-top: 12px; }
 @media (max-width: 360px) { .m-card > .m-li { gap: 6px; } .m-card > .m-li .btn.sm { padding-left: 8px; padding-right: 8px; min-width: 0; } }
+
+/* ---------- Gesicht wie Infoseite und App: Titelbild, Symbole, Zeichen ---------- */
+.m-page { position: relative; display: flex; align-items: center; gap: 12px; min-height: 104px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--line-2); border-radius: 20px;
+  background-size: cover; background-position: right center; overflow: hidden; isolation: isolate; }
+.m-page::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--surface) 40%, color-mix(in srgb, var(--surface) 62%, transparent)); }
+.m-page h1 { font-size: 22px; letter-spacing: -.02em; margin: 0; }
+.m-page p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.m-page .btn { flex: none; background: var(--surface); }
+.m-page-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--m-accent); color: var(--m-on, #0b0c12); box-shadow: 0 10px 22px -12px var(--m-accent); }
+.m-logo { display: block; border-radius: 22%; }
+.m-chat-hi .m-logo { margin: 0 auto 6px; }
+.m-empty svg { display: block; margin: 0 auto; width: 56px; height: 56px; padding: 15px; border-radius: 18px; background: color-mix(in srgb, var(--m-accent) 14%, transparent); color: var(--m-accent); }
+.m-mod svg, .m-card-h svg { width: 34px; height: 34px; padding: 7px; border-radius: 11px; background: color-mix(in srgb, var(--m-accent) 13%, transparent); }
+.m-mod.add svg { background: transparent; }
+.m-login-card .m-logo { margin-bottom: -4px; }
+.m-login-hero { height: 38dvh; }
+:root[data-theme="light"] .m-hero::after { background: linear-gradient(180deg, rgba(0,0,0,.1) 20%, rgba(0,0,0,.72)); }
+.m-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.62)); }
+.m-art span { z-index: 1; }
+.m-art-own::after { content: none; }
+:root[data-theme="light"] .m-art-own { color: var(--text); }
+:root[data-theme="light"] .m-art-own span { text-shadow: none; }

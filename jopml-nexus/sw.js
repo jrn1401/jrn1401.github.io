@@ -1,5 +1,5 @@
 // Service Worker: cached nur die App-Hülle (statische Dateien). Daten (Supabase) werden nie gecacht.
-const VERSION = "cc-v222";
+const VERSION = "cc-v223";
 const SHELL = [
   "./", "index.html", "styles.css", "theme.js", "app.js", "config.js", "manifest.webmanifest",
   "lib/api.js", "lib/errlog.js", "lib/feedback.js", "lib/supportfaq.js", "lib/news.js", "views/feedback.js", "views/neu.js", "lib/health.js", "lib/ui.js", "lib/hubs.js", "lib/demo.js", "lib/motion.js", "lib/zip.js", "lib/projectsite.js", "lib/tour.js", "lib/kiconnect.js", "demo.css", "img/start/website.webp", "lib/vorlagen.js", "lib/charts.js", "lib/modules.js", "lib/actions.js",

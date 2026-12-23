@@ -93,9 +93,18 @@ function applyLook() {
   const r = document.documentElement;
   const theme = store.get("theme", "system");
   r.dataset.theme = theme === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : theme;
-  r.style.setProperty("--m-accent", store.get("art", "nexus") === "photo" ? store.get("photoAccent", "#e2a65b") : accentOf());
+  const art = store.get("art", "nexus"), nexusLight = !ART[art] || art === "nexus" ? r.dataset.theme === "light" : false;
+  r.style.setProperty("--m-accent", art === "photo" ? store.get("photoAccent", "#e2a65b") : nexusLight ? "#a8641c" : accentOf());
+  r.style.setProperty("--m-on", nexusLight ? "#fff" : "#0b0c12");
 }
-const heroImage = () => (store.get("art", "nexus") === "photo" && store.get("photo", "") ? store.get("photo", "") : artSvg(store.get("art", "nexus")));
+// „Nexus“ ist das Titelbild der Infoseite (hell/dunkel), die anderen werden gezeichnet
+const artUrl = (key) => (key === "nexus" || !ART[key] ? `img/start/hero-${document.documentElement.dataset.theme === "light" ? "light" : "dark"}-s.webp` : artSvg(key));
+const heroImage = () => (store.get("art", "nexus") === "photo" && store.get("photo", "") ? store.get("photo", "") : artUrl(store.get("art", "nexus")));
+const logo = (size) => h("img.m-logo", { src: "icons/icon.svg", alt: "", width: size, height: size });
+// Kopf einer Seite: Titelbild, Symbol, Name und ein Satz, wofür sie da ist
+const pageHead = (icon, title, claim, ...actions) => h("header.m-page", { style: { backgroundImage: `url("${heroImage()}")` } },
+  h("span.m-page-ic", ic(icon, 22)), h("div.m-grow", h("h1", title), h("p", claim)), ...actions);
+const empty = (icon, text) => h("div.m-empty", ic(icon, 26), h("p", text));
 
 // ---------- Anmeldung ----------
 async function renderLogin(msg) {
@@ -104,7 +113,7 @@ async function renderLogin(msg) {
   clear(root, h("div.m-login",
     h("div.m-login-hero", { style: { backgroundImage: `url("${heroImage()}")` } }),
     h("div.m-login-card",
-      h("h1", "Nexus"), h("p", "Deine wichtigsten Zahlen, Mitteilungen, geteilten Links und die KI – kompakt fürs Handy."),
+      logo(64), h("h1", "JOPML Nexus"), h("p", "Deine wichtigsten Zahlen, Mitteilungen, geteilten Links und die KI – kompakt fürs Handy."),
       msg ? h("div.banner.bad", msg) : null, gbox,
       h("a.m-link", { href: "./" }, "Zur Vollversion"))));
   try { const { googleButton } = await import("./lib/gsi.js"); await googleButton(gbox, { onDone: () => start() }); }
@@ -242,7 +251,7 @@ function libView() {
           m.custom ? h("button.btn.sm.ghost.m-danger", { onclick: async () => { if (await confirmDialog("Modul löschen?", `„${m.label}“ und alles darin wird gelöscht.`, { ok: "Löschen" })) changeMods((c) => M.deleteCustom(c, m.id)); } }, "Löschen") : null)));
   };
   return h("div.m-pad",
-    h("div.m-head", h("h1", "Bibliothek")),
+    pageHead("plus", "Bibliothek", "Module für deine Startseite und die untere Leiste"),
     h("section.m-card", h("div.m-card-h", h("span", "Unten in der Leiste")),
       h("div.m-row-s", `Start ist immer da, dazu bis zu ${M.BAR_MAX} Module. Der Rest steht auf der Startseite.`),
       ...inBar.map((m, i) => h("div.m-li", ic(m.icon, 18), h("span.m-grow.m-ellip", m.label),
@@ -459,8 +468,8 @@ async function bellView() {
     return h("div.m-note-w", el, isTaskNote(n) ? quick(n, el) : null);
   };
   return h("div.m-pad",
-    h("div.m-head", h("h1", "Mitteilungen"), rows.some((n) => !n.read) ? h("button.btn.sm", { onclick: async () => { await sb.from(tbl).update({ read: true }).eq("read", false); data.unread = 0; drawBar(); draw(); } }, "Alle gelesen") : null),
-    rows.length ? h("div.m-list", rows.map(item)) : h("div.m-empty", "Keine Mitteilungen."),
+    pageHead("bell", "Mitteilungen", "Was passiert ist und was du tun kannst", rows.some((n) => !n.read) ? h("button.btn.sm", { onclick: async () => { await sb.from(tbl).update({ read: true }).eq("read", false); data.unread = 0; drawBar(); draw(); } }, "Alle gelesen") : null),
+    rows.length ? h("div.m-list", rows.map(item)) : empty("bell", "Keine Mitteilungen. Neues erscheint hier."),
     rows.length ? h("button.btn.ghost.m-wide.m-mt", { onclick: async () => { if (await confirmDialog("Alle Mitteilungen löschen?", "Die Liste wird geleert. Aufgaben bleiben erhalten.", { ok: "Löschen" })) { try { await q(sb.from(tbl).delete().in("id", rows.map((r) => r.id))); data.unread = 0; drawBar(); draw(); } catch (er) { toastErr(er); } } } }, ic("trash", 16), "Alle Mitteilungen löschen") : null);
 }
 
@@ -503,7 +512,7 @@ async function shareView() {
   if (!data) await load();
   const s = data.shares || [];
   return h("div.m-pad",
-    h("div.m-head", h("h1", "Geteilt")),
+    pageHead("share", "Geteilt", "Deine Links zum Kopieren, Zeigen und Weitergeben"),
     h("p.m-row-s", "Deine aktiven Links. Bearbeiten (Bereiche, Personen) geht in der Vollversion – der Link bleibt dabei gleich."),
     s.length ? h("div.m-list", s.map((x) => h("div.m-card.m-share",
       h("div", h("b", x.label), h("div.m-row-s", `${fmtNum(x.opens || 0)}× geöffnet${x.last ? ` · zuletzt ${fmtAgo(x.last)}` : ""}${x.restricted ? " · nur bestimmte Personen" : ""}`)),
@@ -512,7 +521,7 @@ async function shareView() {
         h("button.btn.sm", { "aria-label": "QR-Code zeigen", onclick: () => showQr(x.label, `${BASE}#/s/${x.token}`) }, "QR"),
         navigator.share ? h("button.btn.sm", { "aria-label": "Teilen", onclick: () => navigator.share({ title: x.label, url: `${BASE}#/s/${x.token}` }).catch(() => {}) }, ic("share", 16)) : null,
         h("a.btn.sm", { href: `${BASE}#/s/${x.token}`, "aria-label": "Öffnen" }, ic("ext", 16))))))
-      : h("div.m-empty", "Noch nichts geteilt."),
+      : empty("link", "Noch nichts geteilt."),
     h("a.btn.m-wide.m-mt", { href: "./#/geteilt" }, "Neuen Link in der Vollversion erstellen"));
 }
 
@@ -527,7 +536,7 @@ function chatView() {
   const SUG = ["Was ist heute wichtig?", "Wie laufen die Tickets?", "Was ist überfällig?", "Schreib mir eine Insta-Caption"];
   const bubble = (m) => h("div.m-msg", { class: m.role }, m.role === "assistant" ? [md(m.text), canSpeak() ? h("button.m-speak", { "aria-label": "Vorlesen", onclick: () => speak(m.text) }, ic("volume", 18)) : null] : m.text);
   const drawLog = () => {
-    log.replaceChildren(...(hist.length ? hist.map(bubble) : [h("div.m-chat-hi", ic("spark", 28), h("p", "Die KI kennt deine Projekte und Aufgaben."),
+    log.replaceChildren(...(hist.length ? hist.map(bubble) : [h("div.m-chat-hi", logo(64), h("p", "Die KI kennt deine Projekte und Aufgaben."),
       h("div.m-chips", SUG.map((t) => h("button.chip", { onclick: () => { inp.value = t; send(); } }, t))))]));
     log.scrollTop = log.scrollHeight;
   };
@@ -556,7 +565,7 @@ async function gearView() {
   const sub = await currentSub().catch(() => null);
   const mine = sub ? (await q(sb.from("cc_push_subs").select("id,topics").eq("endpoint", sub.endpoint)).catch(() => []))[0] : null;
   const artBtn = (k) => h("button.m-art", { class: store.get("art", "nexus") === k ? "on" : "", "aria-label": `Titelbild ${ART[k].name}`,
-    style: { backgroundImage: `url("${artSvg(k)}")` }, onclick: () => { store.set("art", k); applyLook(); draw(); } }, h("span", ART[k].name));
+    style: { backgroundImage: `url("${artUrl(k)}")` }, onclick: () => { store.set("art", k); applyLook(); draw(); } }, h("span", ART[k].name));
   const photoIn = h("input", { type: "file", accept: "image/*", hidden: true, onchange: async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
     try { const { url, accent } = await shrink(f); store.set("photo", url); store.set("photoAccent", accent); store.set("art", "photo"); applyLook(); draw(); toast("Eigenes Titelbild gesetzt"); }
@@ -564,7 +573,7 @@ async function gearView() {
   } });
   const pushNote = !pushSupported() ? (isIOS() && !isStandalone() ? "Zuerst in Safari „Teilen → Zum Home-Bildschirm“, dann Nexus vom Home-Bildschirm öffnen." : "Dieser Browser kann keine Push-Nachrichten.") : null;
   return h("div.m-pad",
-    h("div.m-head", h("h1", "Einstellungen")),
+    pageHead("cog", "Einstellungen", "Titelbild, Farbe, Startseite und Mitteilungen"),
     h("section.m-card", h("div.m-card-h", ic("folder", 18), h("span", "Bibliothek")), h("div.m-row-s", "Module hinzufügen, entfernen, selbst bauen und die untere Leiste einrichten."),
       h("button.btn.primary.m-wide.m-mt", { onclick: () => go("lib") }, "Bibliothek öffnen")),
     h("section.m-card", h("div.m-card-h", h("span", "Titelbild")),
