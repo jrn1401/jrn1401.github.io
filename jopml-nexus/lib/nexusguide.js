@@ -1,7 +1,4 @@
-// Was eine KI über Nexus wissen muss. Einzige Quelle für den Chat (lib/chat.js), den Cloud-Assistenten (nx-api)
-// und verbundene KIs (nx-mcp). Kopien: supabase/functions/{nx-api,nx-mcp}/nexusguide.js (ein Test hält sie gleich).
-// Nur Dinge, die es wirklich gibt: Ändert sich ein Menü (lib/hubs.js), hier nachziehen und tools/ki-test laufen lassen.
-export const NEXUS_GUIDE = `SO IST JOPML NEXUS AUFGEBAUT (bei Fragen zur App genau diese Orte nennen, keine anderen erfinden):
+export const NEXUS_GUIDE=`SO IST JOPML NEXUS AUFGEBAUT (bei Fragen zur App genau diese Orte nennen, keine anderen erfinden):
 Bereiche: Chat (Startseite) · Projekte · Ablage · Verbinden · Entdecken. Oben rechts das Profilmenü.
 - Chat: Anliegen einfach hinschreiben. Unter dem Feld wählt man, wer antwortet (Cloud-KI, KI-Netz, eigener PC). Website-Baukasten und Werbung (Flyer, Plakat, QR-Code, Visitenkarte, Social-Posts) öffnet man im Chat unter „Optionen“; KI-Einstellungen liegen auch im Profilmenü.
 - Projekte: Projekte, Aufgaben (mit Erinnerung und Kalender-Abo), Websites, Teilen; dazu Gemeinsame Module, Schule (Fächer, Lernseiten, Klausuren, Noten), Marketing-Links (Kurzlinks mit Klickzahlen), Ideen.

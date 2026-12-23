@@ -1,11 +1,1 @@
-// Vorlagen beim Anlegen eines Projekts. „Eventplan“ ist die Eventplanung von Nexus: Fragebogen, Kalkulation,
-// Ticketanalyse und Ticket-Shop per API-Schlüssel – für alle erreichbar, ohne eigenes Menü.
-import { h, icon } from "./ui.js";
-
-export function eventTemplate({ close, keysHref }) {
-  return h("div.stack", { style: { gap: "6px", marginBottom: "14px" } },
-    h("button.list-item", { type: "button", onclick: () => { close(); location.hash = "#/neues-event"; } }, h("div.li-icon", icon("calendar")),
-      h("div.li-main", h("div.li-title", "Vorlage „Eventplan“"), h("div.li-sub", "Fragebogen, Kalkulation und Ticketanalyse, die KI plant mit"))),
-    h("div.faint", { style: { fontSize: "12.5px" } }, "Ticketverkäufe automatisch holen? ", h("a", { href: keysHref, onclick: () => close() }, "API-Schlüssel des Ticket-Shops verbinden"), "."),
-    h("div.faint", { style: { fontSize: "12.5px" } }, "Oder ein leeres Projekt:"));
-}
+import{h as e,icon as n}from"./ui.js";export function eventTemplate({close:t,keysHref:i}){return e("div.stack",{style:{gap:"6px",marginBottom:"14px"}},e("button.list-item",{type:"button",onclick:()=>{t(),location.hash="#/neues-event"}},e("div.li-icon",n("calendar")),e("div.li-main",e("div.li-title","Vorlage „Eventplan“"),e("div.li-sub","Fragebogen, Kalkulation und Ticketanalyse, die KI plant mit"))),e("div.faint",{style:{fontSize:"12.5px"}},"Ticketverkäufe automatisch holen? ",e("a",{href:i,onclick:()=>t()},"API-Schlüssel des Ticket-Shops verbinden"),"."),e("div.faint",{style:{fontSize:"12.5px"}},"Oder ein leeres Projekt:"))}

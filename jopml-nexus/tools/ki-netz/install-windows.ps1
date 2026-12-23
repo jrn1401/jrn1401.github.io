@@ -1,4 +1,4 @@
-# KI-Netz: Windows-PC als Rechenknoten einrichten (z. B. JARON-DESKTOP2).
+# KI-Netz: Windows-PC als Rechenknoten einrichten.
 #   powershell -ExecutionPolicy Bypass -File tools\ki-netz\install-windows.ps1
 # Ohne Repo (Download aus Nexus › KI-Netz › PC hinzufügen): lädt agent/ki_worker.py von der Nexus-Seite nach ~\.ki-netz.
 # Legt das Token nur für dein Konto lesbar ab und startet den Worker bei jeder Anmeldung unsichtbar.

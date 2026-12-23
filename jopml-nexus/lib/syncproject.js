@@ -1,167 +1,37 @@
-// Event mit einem Projekt abgleichen: Die KI liest das Projekt (Beschreibung + alle Kacheln/Module) und das Event,
-// schlägt vor, was am Event geändert, entfernt oder ergänzt werden soll (Projekt = aktueller Stand) – Vorschau zum Abhaken, dann übernehmen.
-// Vorher wird der alte Stand gesichert (Admin: im Event, Konten: auf diesem Gerät) und lässt sich wiederherstellen.
-import { sb, q } from "./api.js";
-import { h, icon, toast, toastErr, errMsg, modal, fmtEUR, confirmDialog } from "./ui.js";
-import { aiGen } from "./aigen.js";
-import { COSTS, compute, mergeCalc } from "./eventcalc.js";
+import{sb as f,q as k}from"./api.js";import{h as n,icon as T,toast as I,toastErr as U,errMsg as te,modal as ne,fmtEUR as S,confirmDialog as ae}from"./ui.js";import{aiGen as W}from"./aigen.js";import{COSTS as ie,compute as q,mergeCalc as re}from"./eventcalc.js";const R={get:a=>{try{return JSON.parse(localStorage.getItem("cc:"+a))}catch{return null}},set:(a,t)=>{try{localStorage.setItem("cc:"+a,JSON.stringify(t))}catch{}}};export function widgetText(a){if(!a||typeof a!="object")return"";const t=a.title?`## ${a.title}
+`:"";switch(a.type){case"markdown":case"note":return t+String(a.content||a.text||"");case"checklist":case"timeline":return t+(a.items||[]).map(i=>`- [${i.done?"x":" "}] ${i.date?`${i.date} `:""}${i.text||i.title||""}`).join(`
+`);case"table":return t+[(a.columns||[]).join(" | "),...(a.rows||[]).map(i=>(Array.isArray(i)?i:Object.values(i)).join(" | "))].join(`
+`);case"stats":return t+(a.items||[]).map(i=>`- ${i.label}: ${i.value}${i.unit?` ${i.unit}`:""}`).join(`
+`);case"links":return t+(a.items||[]).map(i=>`- ${i.title}`).join(`
+`);case"chart":return t+(a.series||[]).map(i=>`${i.name}: ${(a.labels||[]).map((b,y)=>`${b} ${i.values?.[y]}`).join(", ")}`).join(`
+`);default:return t+JSON.stringify(a).replace(/[{}"[\]]/g," ").replace(/\s+/g," ").slice(0,800)}}const oe=a=>{const t=a.config||{},i=Array.isArray(t.widgets)?t.widgets.map(widgetText).join(`
 
-const LS = { get: (k) => { try { return JSON.parse(localStorage.getItem("cc:" + k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem("cc:" + k, JSON.stringify(v)); } catch { /* voll */ } } };
+`):t.text||t.content||(Array.isArray(t.items)?t.items.map(b=>`- ${b.title||b.text||""}`).join(`
+`):JSON.stringify(t).slice(0,1500));return`# Modul: ${a.name}
+${i}`};async function se(a,t){if(a){const[d,z]=await Promise.all([k(f.from("cc_projects").select("id,name,description,metadata,updated_at").eq("id",t).single()),k(f.from("cc_modules").select("name,module_type,config,position").eq("project_id",t).order("position"))]);return{name:d.name,text:[`PROJEKT: ${d.name} (Stand ${new Date(d.updated_at).toLocaleDateString("de-DE")})`,d.description||"",...z.filter(D=>!/^alte |veraltet|archiv/i.test(D.name)).map(oe)].join(`
 
-// Kacheln/Module in lesbaren Text verwandeln (spart KI-Zeichen)
-export function widgetText(w) {
-  if (!w || typeof w !== "object") return "";
-  const t = w.title ? `## ${w.title}\n` : "";
-  switch (w.type) {
-    case "markdown": case "note": return t + String(w.content || w.text || "");
-    case "checklist": case "timeline": return t + (w.items || []).map((i) => `- [${i.done ? "x" : " "}] ${i.date ? `${i.date} ` : ""}${i.text || i.title || ""}`).join("\n");
-    case "table": return t + [(w.columns || []).join(" | "), ...(w.rows || []).map((r) => (Array.isArray(r) ? r : Object.values(r)).join(" | "))].join("\n");
-    case "stats": return t + (w.items || []).map((i) => `- ${i.label}: ${i.value}${i.unit ? ` ${i.unit}` : ""}`).join("\n");
-    case "links": return t + (w.items || []).map((i) => `- ${i.title}`).join("\n");
-    case "chart": return t + (w.series || []).map((s) => `${s.name}: ${(w.labels || []).map((l, i) => `${l} ${s.values?.[i]}`).join(", ")}`).join("\n");
-    default: return t + JSON.stringify(w).replace(/[{}"[\]]/g, " ").replace(/\s+/g, " ").slice(0, 800);
-  }
-}
-const moduleText = (m) => {
-  const c = m.config || {};
-  const body = Array.isArray(c.widgets) ? c.widgets.map(widgetText).join("\n\n") : c.text || c.content || (Array.isArray(c.items) ? c.items.map((i) => `- ${i.title || i.text || ""}`).join("\n") : JSON.stringify(c).slice(0, 1500));
-  return `# Modul: ${m.name}\n${body}`;
-};
+`)}}const i=await k(f.from("nx_projects").select("id,name,description,metadata,updated_at").eq("id",t).single()),b=i.metadata?.widgets||[],y=i.metadata?.tickets;return{name:i.name,text:[`PROJEKT: ${i.name} (Stand ${new Date(i.updated_at).toLocaleDateString("de-DE")})`,i.description||"",...b.map(widgetText),y?`Tickets live: ${y.sold} verkauft, Umsatz ${y.revenue} €${(y.tiers||[]).length?` (${y.tiers.map(d=>`${d.name}: ${d.sold}`).join(", ")})`:""}`:"",i.metadata?.begin?`Beginn ${i.metadata.begin}, Ende ${i.metadata.end||"?"}`:""].filter(Boolean).join(`
 
-async function loadProject(admin, id) {
-  if (admin) {
-    const [p, mods] = await Promise.all([q(sb.from("cc_projects").select("id,name,description,metadata,updated_at").eq("id", id).single()), q(sb.from("cc_modules").select("name,module_type,config,position").eq("project_id", id).order("position"))]);
-    return { name: p.name, text: [`PROJEKT: ${p.name} (Stand ${new Date(p.updated_at).toLocaleDateString("de-DE")})`, p.description || "", ...mods.filter((m) => !/^alte |veraltet|archiv/i.test(m.name)).map(moduleText)].join("\n\n") };
-  }
-  const p = await q(sb.from("nx_projects").select("id,name,description,metadata,updated_at").eq("id", id).single());
-  const w = p.metadata?.widgets || [];
-  const tk = p.metadata?.tickets;
-  return { name: p.name, text: [`PROJEKT: ${p.name} (Stand ${new Date(p.updated_at).toLocaleDateString("de-DE")})`, p.description || "", ...w.map(widgetText),
-    tk ? `Tickets live: ${tk.sold} verkauft, Umsatz ${tk.revenue} €${(tk.tiers || []).length ? ` (${tk.tiers.map((x) => `${x.name}: ${x.sold}`).join(", ")})` : ""}` : "", p.metadata?.begin ? `Beginn ${p.metadata.begin}, Ende ${p.metadata.end || "?"}` : ""].filter(Boolean).join("\n\n") };
-}
+`)}}export async function projectSyncDialog({admin:a,ev:t,items:i,projects:b,onDone:y}){const d=a?{ev:"cc_events",it:"cc_event_items",proj:"project_id"}:{ev:"nx_events",it:"nx_event_items",proj:"nx_project_id"},z=a?["task","schedule","cost","income","shift","tech","post","guest","location"]:["task","schedule","cost","income","shift","guest"],D=`sync-backup:${t.id}`,O=a?t.metadata?.backup_before_project_sync:R.get(D),Z=n("div.stack"),H=ne("Mit Projekt abgleichen (KI)",Z,{wide:!0}),V=r=>new Set(String(r||"").toLowerCase().match(/[a-zäöüß0-9]{4,}/g)||[]),Y=V(t.name);let j=t[d.proj]||((b||[]).map(r=>[r.id,[...V(r.name)].filter(o=>Y.has(o)).length]).sort((r,o)=>o[1]-r[1]).find(r=>r[1]>0)||[""])[0];const C=n("select.input",{"aria-label":"Projekt",onchange:r=>{j=r.target.value}},n("option",{value:""},"– Projekt wählen –"),(b||[]).map(r=>n("option",{value:r.id,selected:r.id===j},r.name))),P=n("div.stack"),A=n("button.btn.primary",{onclick:()=>Q()},T("sparkles"),"Abgleichen");Z.append(n("p.muted",{style:{margin:0}},"Die KI liest das Projekt (Beschreibung und alle Kacheln) und vergleicht es mit dem Event. Das Projekt gilt als aktueller Stand: Veraltetes wird zum Entfernen vorgeschlagen, Abweichendes zum Ändern, Fehlendes zum Ergänzen. Du entscheidest pro Punkt."),n("div.row.wrap",{style:{gap:"8px"}},n("div",{style:{flex:"1 1 260px"}},C),A),O?.items?n("div.faint",{style:{fontSize:"12.5px"}},`Sicherung vom ${new Date(O.at).toLocaleString("de-DE")} vorhanden (${O.items.length} Einträge). `,n("button.btn.sm.ghost",{onclick:()=>x(O)},T("refresh"),"Wiederherstellen")):null,P);async function Q(){if(!j)return I("Bitte ein Projekt wählen.","info");A.disabled=!0,P.replaceChildren(n("div.faint",n("span.spinner")," Die KI liest Projekt und Event und vergleicht … (10–20 Sek.)"));try{const r=await se(a,j),o=i.map((m,_)=>`#${_+1} [${m.kind}${m.done?"|erledigt":""}] ${m.title}${m.amount!=null?` (${m.amount} €)`:""}${m.at?` @${new Date(m.at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})}`:""}`).join(`
+`),c=`EVENT: ${t.name}
+Datum: ${t.event_date?new Date(t.event_date).toLocaleString("de-DE"):"offen"}
+Ort: ${t.location||"offen"}
+Budget: ${t.budget??"?"} €
+Gäste/Plätze: ${t.expected_guests??t.capacity??"?"}
+Beschreibung: ${String(t.description||"").slice(0,1200)}
 
-// Hauptdialog. admin: cc_events/cc_event_items, sonst nx_events/nx_event_items
-export async function projectSyncDialog({ admin, ev, items, projects, onDone }) {
-  const T = admin ? { ev: "cc_events", it: "cc_event_items", proj: "project_id" } : { ev: "nx_events", it: "nx_event_items", proj: "nx_project_id" };
-  const KINDS = admin ? ["task", "schedule", "cost", "income", "shift", "tech", "post", "guest", "location"] : ["task", "schedule", "cost", "income", "shift", "guest"];
-  const backupKey = `sync-backup:${ev.id}`;
-  const backup = admin ? ev.metadata?.backup_before_project_sync : LS.get(backupKey);
-  const body = h("div.stack");
-  const m = modal("Mit Projekt abgleichen (KI)", body, { wide: true });
-  // verknüpftes Projekt – sonst das mit dem ähnlichsten Namen vorschlagen
-  const words = (t) => new Set(String(t || "").toLowerCase().match(/[a-zäöüß0-9]{4,}/g) || []);
-  const ew = words(ev.name);
-  let pid = ev[T.proj] || ((projects || []).map((p) => [p.id, [...words(p.name)].filter((w) => ew.has(w)).length]).sort((a, b) => b[1] - a[1]).find((x) => x[1] > 0) || [""])[0];
-  const sel = h("select.input", { "aria-label": "Projekt", onchange: (e) => { pid = e.target.value; } }, h("option", { value: "" }, "– Projekt wählen –"), (projects || []).map((p) => h("option", { value: p.id, selected: p.id === pid }, p.name)));
-  const out = h("div.stack");
-  const go = h("button.btn.primary", { onclick: () => run() }, icon("sparkles"), "Abgleichen");
-  body.append(
-    h("p.muted", { style: { margin: 0 } }, "Die KI liest das Projekt (Beschreibung und alle Kacheln) und vergleicht es mit dem Event. Das Projekt gilt als aktueller Stand: Veraltetes wird zum Entfernen vorgeschlagen, Abweichendes zum Ändern, Fehlendes zum Ergänzen. Du entscheidest pro Punkt."),
-    h("div.row.wrap", { style: { gap: "8px" } }, h("div", { style: { flex: "1 1 260px" } }, sel), go),
-    backup?.items ? h("div.faint", { style: { fontSize: "12.5px" } }, `Sicherung vom ${new Date(backup.at).toLocaleString("de-DE")} vorhanden (${backup.items.length} Einträge). `,
-      h("button.btn.sm.ghost", { onclick: () => restore(backup) }, icon("refresh"), "Wiederherstellen")) : null,
-    out);
-
-  async function run() {
-    if (!pid) return toast("Bitte ein Projekt wählen.", "info");
-    go.disabled = true; out.replaceChildren(h("div.faint", h("span.spinner"), " Die KI liest Projekt und Event und vergleicht … (10–20 Sek.)"));
-    try {
-      const proj = await loadProject(admin, pid);
-      const list = items.map((x, i) => `#${i + 1} [${x.kind}${x.done ? "|erledigt" : ""}] ${x.title}${x.amount != null ? ` (${x.amount} €)` : ""}${x.at ? ` @${new Date(x.at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : ""}`).join("\n");
-      const evText = `EVENT: ${ev.name}\nDatum: ${ev.event_date ? new Date(ev.event_date).toLocaleString("de-DE") : "offen"}\nOrt: ${ev.location || "offen"}\nBudget: ${ev.budget ?? "?"} €\nGäste/Plätze: ${ev.expected_guests ?? ev.capacity ?? "?"}\nBeschreibung: ${String(ev.description || "").slice(0, 1200)}\n\nEINTRÄGE:\n${list}`;
-      const calcP = aiGen({ task: "projekt-kalkulation", json: true, maxTokens: 4000, input: proj.text.slice(0, 15000),
-        instructions: `Lies aus dem PROJEKT die komplette Event-Kalkulation (aktueller, finaler Stand – verworfene/alte Planungen ignorieren). Nur Zahlen, die im Projekt stehen; nichts erfinden.
-Kosten-IDs: ${COSTS.map((x) => `${x[0]}=${x[1]}`).join(", ")}. st: "loc" = im Location-Paket enthalten, "cost" = eigene Kosten (amount in €, bei Personal persons/hours/rate wenn bekannt), "no" = nicht nötig. Location netto in location.net, MwSt in location.vat.
+EINTRÄGE:
+${o}`,u=W({task:"projekt-kalkulation",json:!0,maxTokens:4e3,input:r.text.slice(0,15e3),instructions:`Lies aus dem PROJEKT die komplette Event-Kalkulation (aktueller, finaler Stand – verworfene/alte Planungen ignorieren). Nur Zahlen, die im Projekt stehen; nichts erfinden.
+Kosten-IDs: ${ie.map(m=>`${m[0]}=${m[1]}`).join(", ")}. st: "loc" = im Location-Paket enthalten, "cost" = eigene Kosten (amount in €, bei Personal persons/hours/rate wenn bekannt), "no" = nicht nötig. Location netto in location.net, MwSt in location.vat.
 Tickets je Kategorie mit Anzahl (qty), Startpreis (price) und Endpreis (priceEnd, falls der Preis steigt; sonst 0); Preisstufen mit Datum nur, wenn konkrete Daten genannt sind (phases: until als YYYY-MM-DD, price). Freikarten in free. Getränke-Einkauf NICHT zusätzlich in costs.getraenke eintragen, wenn die Getränke unter bar stehen (Einkauf steckt in buy); Zubehör wie Limetten/Eis als extra. Getränke: sell = Verkaufspreis, buy = Einkaufspreis pro Stück, per = Menge pro Gast (geplante Menge ÷ Gäste). Garderobe: mode "teil" (Preis pro Teil) oder "person" (pauschal pro Person), price, rate = % der Gäste, items = Teile pro Person (nur bei "teil"). Gäste: guests = erwartet, guestsMin/guestsMax nur wenn genannt. change = Wechselgeld.
-Antworte NUR mit JSON: {"guests":0,"location":{"net":0,"vat":19,"note":""},"costs":{"security":{"st":"loc"}},"extra":[{"name":"","amount":0}],"tickets":[{"name":"","qty":0,"price":0,"priceEnd":0,"phases":[]}],"free":0,"feeBuyer":true,"bar":[{"name":"","sell":0,"buy":0,"per":0}],"wardrobe":{"mode":"teil","price":0,"rate":0,"items":0},"guestsMin":0,"guestsMax":0,"change":0}` }).catch(() => null);
-      const r = await aiGen({ task: "projekt-abgleich", json: true, maxTokens: 4000, input: `${proj.text.slice(0, 11000)}\n\n==========\n\n${evText.slice(0, 8500)}`,
-        instructions: `Gleiche das EVENT mit dem PROJEKT ab. Das PROJEKT ist der aktuelle, richtige Stand. Ziel: Das Event soll danach genau dem Projekt entsprechen.
+Antworte NUR mit JSON: {"guests":0,"location":{"net":0,"vat":19,"note":""},"costs":{"security":{"st":"loc"}},"extra":[{"name":"","amount":0}],"tickets":[{"name":"","qty":0,"price":0,"priceEnd":0,"phases":[]}],"free":0,"feeBuyer":true,"bar":[{"name":"","sell":0,"buy":0,"per":0}],"wardrobe":{"mode":"teil","price":0,"rate":0,"items":0},"guestsMin":0,"guestsMax":0,"change":0}`}).catch(()=>null),v=await W({task:"projekt-abgleich",json:!0,maxTokens:4e3,input:`${r.text.slice(0,11e3)}
+
+==========
+
+${c.slice(0,8500)}`,instructions:`Gleiche das EVENT mit dem PROJEKT ab. Das PROJEKT ist der aktuelle, richtige Stand. Ziel: Das Event soll danach genau dem Projekt entsprechen.
 - remove: Einträge, die laut Projekt veraltet, verworfen, gestrichen oder doppelt sind (z. B. abgesagte Location, gestrichene Getränke, alte Uhrzeiten). Erledigte Aufgaben, die noch stimmen, NICHT entfernen.
 - update: Einträge, deren Titel, Betrag, Zeit oder Erledigt-Status laut Projekt anders ist. Nur geänderte Felder angeben. time als "TT.MM.JJJJ HH:MM".
-- add: Was im Projekt steht, aber im Event fehlt (Aufgaben, Kosten mit Betrag, Einnahmen, Ablaufpunkte mit Zeit, Regeln als Aufgaben). Erlaubte kinds: ${KINDS.join(", ")}.
+- add: Was im Projekt steht, aber im Event fehlt (Aufgaben, Kosten mit Betrag, Einnahmen, Ablaufpunkte mit Zeit, Regeln als Aufgaben). Erlaubte kinds: ${z.join(", ")}.
 - event: nur Felder, die laut Projekt anders sind (name, location, budget, guests, date als "TT.MM.JJJJ HH:MM").
 Nichts erfinden. Kurze Titel (max. 140 Zeichen). Gib bei jedem Punkt ein kurzes "why" an.
-Antworte NUR mit JSON: {"note":"2 Sätze: was abweicht","event":{},"remove":[{"n":1,"why":""}],"update":[{"n":2,"title":"","amount":0,"done":false,"time":"","why":""}],"add":[{"kind":"task","t":"","eur":0,"time":"","why":""}]}` });
-      const cr = await calcP;
-      show(proj, r.json || {}, cr?.json && Array.isArray(cr.json.tickets) ? mergeCalc(admin ? ev.metadata?.calc : ev.calc, cr.json) : null);
-    } catch (e) { out.replaceChildren(h("div.banner.bad", errMsg(e))); }
-    go.disabled = false;
-  }
-
-  const parseTime = (s) => { const mm = /(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(s || ""); return mm ? new Date(+mm[3], +mm[2] - 1, +mm[1], +(mm[4] || 12), +(mm[5] || 0)).toISOString() : null; };
-
-  function show(proj, j, newCalc = null) {
-    const oldCalc = admin ? ev.metadata?.calc : ev.calc;
-    let calcOn = !!newCalc;
-    const at = (n) => items[(Number(n) || 0) - 1];
-    const rem = (j.remove || []).filter((x) => at(x.n)).slice(0, 40).map((x) => ({ on: true, item: at(x.n), why: x.why }));
-    const upd = (j.update || []).filter((x) => at(x.n)).slice(0, 30).map((x) => {
-      const it = at(x.n), patch = {};
-      if (x.title && x.title !== it.title) patch.title = String(x.title).slice(0, 200);
-      if (x.amount !== undefined && x.amount !== null && x.amount !== "" && +x.amount !== +it.amount) patch.amount = +x.amount || null;
-      if (typeof x.done === "boolean" && x.done !== !!it.done) patch.done = x.done;
-      const tt = parseTime(x.time); if (tt) patch.at = tt;
-      return { on: true, item: it, patch, why: x.why };
-    }).filter((x) => Object.keys(x.patch).length && !rem.some((r) => r.item === x.item));
-    const add = (j.add || []).filter((x) => KINDS.includes(x.kind) && x.t).slice(0, 25).map((x) => ({ on: true, row: { kind: x.kind, title: String(x.t).slice(0, 200), note: `Aus Projekt „${proj.name}“${x.why ? `: ${x.why}` : ""}`.slice(0, 1000), amount: +x.eur > 0 ? +x.eur : null, at: parseTime(x.time) } }));
-    const e = j.event || {}, evPatch = {};
-    if (e.name && e.name !== ev.name) evPatch.name = String(e.name).slice(0, 160);
-    if (e.location && e.location !== ev.location) evPatch.location = String(e.location).slice(0, 300);
-    if (+e.budget > 0 && +e.budget !== +ev.budget) evPatch.budget = +e.budget;
-    if (+e.guests > 0) evPatch[admin ? "expected_guests" : "capacity"] = +e.guests;
-    const d = parseTime(e.date); if (d && (!ev.event_date || Math.abs(new Date(d) - new Date(ev.event_date)) > 6e4)) evPatch.event_date = d;
-    let evOn = Object.keys(evPatch).length > 0;
-    const FL = { name: "Name", location: "Ort", budget: "Budget", expected_guests: "Gäste", capacity: "Plätze", event_date: "Datum" };
-    const fmtV = (k, v) => k === "event_date" ? new Date(v).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : k === "budget" ? fmtEUR(v) : v;
-    const row = (o, main, sub) => h("label.list-item", { style: { alignItems: "flex-start" } }, h("input", { type: "checkbox", checked: true, onchange: (ev2) => { o.on = ev2.target.checked; } }), h("div.li-main", h("div.li-title", { style: { whiteSpace: "normal" } }, main), sub ? h("div.li-sub", { style: { whiteSpace: "normal" } }, sub) : null));
-    const sec = (title, n, kids) => n ? h("details.evw-group", { open: true }, h("summary", h("b", title), h("span.faint", ` ${n}`)), h("div.list", kids)) : null;
-    const total = rem.length + upd.length + add.length + (evOn ? 1 : 0) + (newCalc ? 1 : 0);
-    if (!total) { out.replaceChildren(h("div.na-note", icon("check"), h("div", j.note || "Event und Projekt stimmen überein – nichts zu ändern."))); return; }
-    const apply = h("button.btn.primary", { onclick: async () => {
-      apply.disabled = true;
-      try {
-        // Sicherung
-        const snap = { at: new Date().toISOString(), event: { name: ev.name, location: ev.location, event_date: ev.event_date, budget: ev.budget }, items: items.map((x) => { const c = { ...x }; delete c.event_id; return c; }) };
-        snap.calc = oldCalc || null;
-        if (admin) await q(sb.from("cc_events").update({ metadata: { ...(ev.metadata || {}), backup_before_project_sync: snap, synced_from_project: { at: snap.at, project_id: pid } } }).eq("id", ev.id));
-        else LS.set(backupKey, snap);
-        const delIds = rem.filter((x) => x.on).map((x) => x.item.id);
-        if (delIds.length) await q(sb.from(T.it).delete().in("id", delIds));
-        for (const u of upd.filter((x) => x.on)) await q(sb.from(T.it).update(u.patch).eq("id", u.item.id));
-        const ins = add.filter((x) => x.on).map((x) => ({ ...x.row, event_id: ev.id }));
-        if (ins.length) await q(sb.from(T.it).insert(ins));
-        const patch = evOn ? { ...evPatch } : {};
-        if (calcOn && newCalc) { const R = compute(newCalc); if (admin) { const md = { ...(ev.metadata || {}), backup_before_project_sync: snap, synced_from_project: { at: snap.at, project_id: pid }, calc: newCalc }; patch.metadata = md; patch.expected_guests = Number(newCalc.guests) || ev.expected_guests; } else { patch.calc = newCalc; patch.capacity = Number(newCalc.guests) || ev.capacity; } patch.budget = R.costs; if (!admin) LS.set(backupKey, snap); }
-        if (!ev[T.proj]) patch[T.proj] = pid;
-        if (Object.keys(patch).length) await q(sb.from(T.ev).update(patch).eq("id", ev.id));
-        m.close(); toast(`Abgeglichen: ${delIds.length} entfernt, ${upd.filter((x) => x.on).length} geändert, ${ins.length} ergänzt`); onDone?.();
-      } catch (er) { toastErr(er); apply.disabled = false; }
-    } }, icon("check"), "Übernehmen");
-    out.replaceChildren(
-      j.note ? h("div.na-note", icon("sparkles"), h("div", j.note)) : null,
-      evOn ? h("details.evw-group", { open: true }, h("summary", h("b", "Event-Daten")), h("label.list-item", h("input", { type: "checkbox", checked: true, onchange: (x) => { evOn = x.target.checked; } }),
-        h("div.li-main", Object.entries(evPatch).map(([k, v]) => h("div", { style: { fontSize: "13.5px" } }, h("b", `${FL[k]}: `), h("s.faint", String(fmtV(k, ev[k]) ?? "–")), " → ", String(fmtV(k, v))))))) : null,
-      newCalc ? (() => { const N = compute(newCalc), O = oldCalc ? compute(oldCalc) : null;
-        return h("details.evw-group", { open: true }, h("summary", h("b", "Kalkulation aus dem Projekt")), h("label.list-item", { style: { alignItems: "flex-start" } }, h("input", { type: "checkbox", checked: true, onchange: (x) => { calcOn = x.target.checked; } }),
-          h("div.li-main", h("div", { style: { fontSize: "13.5px" } }, `Kosten ${fmtEUR(N.costs)} · Einnahmen ${fmtEUR(N.income)} · Ergebnis ${fmtEUR(N.result)} · Break-even ${N.be ?? "–"} Gäste`),
-            O ? h("div.faint", { style: { fontSize: "12.5px" } }, `vorher: Break-even ${O.be ?? "–"} · Ergebnis ${fmtEUR(O.result)}`) : null,
-            h("div.faint", { style: { fontSize: "12.5px" } }, `${(newCalc.tickets || []).map((t) => `${t.name}: ${t.qty} × ${t.price} €${(t.phases || []).length ? ` (${t.phases.length} Preisstufen)` : ""}`).join(" · ")}`)))); })() : null,
-      sec("Entfernen (veraltet/doppelt)", rem.length, rem.map((x) => row(x, h("span", { style: { textDecoration: "line-through" } }, x.item.title), x.why))),
-      sec("Ändern", upd.length, upd.map((x) => row(x, x.patch.title || x.item.title, [x.patch.amount !== undefined ? `Betrag ${fmtEUR(x.item.amount || 0)} → ${fmtEUR(x.patch.amount || 0)}` : null, x.patch.done !== undefined ? (x.patch.done ? "→ erledigt" : "→ offen") : null, x.patch.at ? `Zeit → ${new Date(x.patch.at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : null, x.patch.title ? `vorher: ${x.item.title}` : null, x.why].filter(Boolean).join(" · ")))),
-      sec("Ergänzen", add.length, add.map((x) => row(x, x.row.title, [x.row.kind, x.row.amount ? fmtEUR(x.row.amount) : null, x.row.at ? new Date(x.row.at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : null].filter(Boolean).join(" · ")))),
-      h("div.row", { style: { justifyContent: "space-between", gap: "8px" } }, h("span.faint", { style: { fontSize: "12.5px" } }, "Vorher wird automatisch gesichert."), apply));
-  }
-
-  async function restore(b) {
-    if (!(await confirmDialog("Sicherung wiederherstellen?", `Stand vom ${new Date(b.at).toLocaleString("de-DE")}: Alle jetzigen Einträge dieses Events werden durch die Sicherung ersetzt.`, { danger: true, ok: "Wiederherstellen" }))) return;
-    try {
-      await q(sb.from(T.it).delete().eq("event_id", ev.id));
-      const rows = b.items.map((x) => { const c = { ...x, event_id: ev.id }; delete c.created_at; return c; });
-      for (let i = 0; i < rows.length; i += 100) await q(sb.from(T.it).insert(rows.slice(i, i + 100)));
-      const ep = {}; for (const k of ["name", "location", "event_date", "budget"]) if (b.event?.[k] !== undefined) ep[k] = b.event[k];
-      if (b.calc !== undefined) { if (admin) ep.metadata = { ...(ev.metadata || {}), calc: b.calc }; else ep.calc = b.calc; }
-      if (Object.keys(ep).length) await q(sb.from(T.ev).update(ep).eq("id", ev.id));
-      m.close(); toast("Sicherung wiederhergestellt"); onDone?.();
-    } catch (e) { toastErr(e); }
-  }
-}
+Antworte NUR mit JSON: {"note":"2 Sätze: was abweicht","event":{},"remove":[{"n":1,"why":""}],"update":[{"n":2,"title":"","amount":0,"done":false,"time":"","why":""}],"add":[{"kind":"task","t":"","eur":0,"time":"","why":""}]}`}),$=await u;X(r,v.json||{},$?.json&&Array.isArray($.json.tickets)?re(a?t.metadata?.calc:t.calc,$.json):null)}catch(r){P.replaceChildren(n("div.banner.bad",te(r)))}A.disabled=!1}const J=r=>{const o=/(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(r||"");return o?new Date(+o[3],+o[2]-1,+o[1],+(o[4]||12),+(o[5]||0)).toISOString():null};function X(r,o,c=null){const u=a?t.metadata?.calc:t.calc;let v=!!c;const $=e=>i[(Number(e)||0)-1],m=(o.remove||[]).filter(e=>$(e.n)).slice(0,40).map(e=>({on:!0,item:$(e.n),why:e.why})),_=(o.update||[]).filter(e=>$(e.n)).slice(0,30).map(e=>{const s=$(e.n),l={};e.title&&e.title!==s.title&&(l.title=String(e.title).slice(0,200)),e.amount!==void 0&&e.amount!==null&&e.amount!==""&&+e.amount!=+s.amount&&(l.amount=+e.amount||null),typeof e.done=="boolean"&&e.done!==!!s.done&&(l.done=e.done);const g=J(e.time);return g&&(l.at=g),{on:!0,item:s,patch:l,why:e.why}}).filter(e=>Object.keys(e.patch).length&&!m.some(s=>s.item===e.item)),N=(o.add||[]).filter(e=>z.includes(e.kind)&&e.t).slice(0,25).map(e=>({on:!0,row:{kind:e.kind,title:String(e.t).slice(0,200),note:`Aus Projekt „${r.name}“${e.why?`: ${e.why}`:""}`.slice(0,1e3),amount:+e.eur>0?+e.eur:null,at:J(e.time)}})),h=o.event||{},w={};h.name&&h.name!==t.name&&(w.name=String(h.name).slice(0,160)),h.location&&h.location!==t.location&&(w.location=String(h.location).slice(0,300)),+h.budget>0&&+h.budget!=+t.budget&&(w.budget=+h.budget),+h.guests>0&&(w[a?"expected_guests":"capacity"]=+h.guests);const K=J(h.date);K&&(!t.event_date||Math.abs(new Date(K)-new Date(t.event_date))>6e4)&&(w.event_date=K);let M=Object.keys(w).length>0;const ee={name:"Name",location:"Ort",budget:"Budget",expected_guests:"Gäste",capacity:"Plätze",event_date:"Datum"},F=(e,s)=>e==="event_date"?new Date(s).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):e==="budget"?S(s):s,L=(e,s,l)=>n("label.list-item",{style:{alignItems:"flex-start"}},n("input",{type:"checkbox",checked:!0,onchange:g=>{e.on=g.target.checked}}),n("div.li-main",n("div.li-title",{style:{whiteSpace:"normal"}},s),l?n("div.li-sub",{style:{whiteSpace:"normal"}},l):null)),B=(e,s,l)=>s?n("details.evw-group",{open:!0},n("summary",n("b",e),n("span.faint",` ${s}`)),n("div.list",l)):null;if(!(m.length+_.length+N.length+(M?1:0)+(c?1:0))){P.replaceChildren(n("div.na-note",T("check"),n("div",o.note||"Event und Projekt stimmen überein – nichts zu ändern.")));return}const G=n("button.btn.primary",{onclick:async()=>{G.disabled=!0;try{const e={at:new Date().toISOString(),event:{name:t.name,location:t.location,event_date:t.event_date,budget:t.budget},items:i.map(p=>{const E={...p};return delete E.event_id,E})};e.calc=u||null,a?await k(f.from("cc_events").update({metadata:{...t.metadata||{},backup_before_project_sync:e,synced_from_project:{at:e.at,project_id:j}}}).eq("id",t.id)):R.set(D,e);const s=m.filter(p=>p.on).map(p=>p.item.id);s.length&&await k(f.from(d.it).delete().in("id",s));for(const p of _.filter(E=>E.on))await k(f.from(d.it).update(p.patch).eq("id",p.item.id));const l=N.filter(p=>p.on).map(p=>({...p.row,event_id:t.id}));l.length&&await k(f.from(d.it).insert(l));const g=M?{...w}:{};if(v&&c){const p=q(c);if(a){const E={...t.metadata||{},backup_before_project_sync:e,synced_from_project:{at:e.at,project_id:j},calc:c};g.metadata=E,g.expected_guests=Number(c.guests)||t.expected_guests}else g.calc=c,g.capacity=Number(c.guests)||t.capacity;g.budget=p.costs,a||R.set(D,e)}t[d.proj]||(g[d.proj]=j),Object.keys(g).length&&await k(f.from(d.ev).update(g).eq("id",t.id)),H.close(),I(`Abgeglichen: ${s.length} entfernt, ${_.filter(p=>p.on).length} geändert, ${l.length} ergänzt`),y?.()}catch(e){U(e),G.disabled=!1}}},T("check"),"Übernehmen");P.replaceChildren(o.note?n("div.na-note",T("sparkles"),n("div",o.note)):null,M?n("details.evw-group",{open:!0},n("summary",n("b","Event-Daten")),n("label.list-item",n("input",{type:"checkbox",checked:!0,onchange:e=>{M=e.target.checked}}),n("div.li-main",Object.entries(w).map(([e,s])=>n("div",{style:{fontSize:"13.5px"}},n("b",`${ee[e]}: `),n("s.faint",String(F(e,t[e])??"–"))," → ",String(F(e,s))))))):null,c?(()=>{const e=q(c),s=u?q(u):null;return n("details.evw-group",{open:!0},n("summary",n("b","Kalkulation aus dem Projekt")),n("label.list-item",{style:{alignItems:"flex-start"}},n("input",{type:"checkbox",checked:!0,onchange:l=>{v=l.target.checked}}),n("div.li-main",n("div",{style:{fontSize:"13.5px"}},`Kosten ${S(e.costs)} · Einnahmen ${S(e.income)} · Ergebnis ${S(e.result)} · Break-even ${e.be??"–"} Gäste`),s?n("div.faint",{style:{fontSize:"12.5px"}},`vorher: Break-even ${s.be??"–"} · Ergebnis ${S(s.result)}`):null,n("div.faint",{style:{fontSize:"12.5px"}},`${(c.tickets||[]).map(l=>`${l.name}: ${l.qty} × ${l.price} €${(l.phases||[]).length?` (${l.phases.length} Preisstufen)`:""}`).join(" · ")}`))))})():null,B("Entfernen (veraltet/doppelt)",m.length,m.map(e=>L(e,n("span",{style:{textDecoration:"line-through"}},e.item.title),e.why))),B("Ändern",_.length,_.map(e=>L(e,e.patch.title||e.item.title,[e.patch.amount!==void 0?`Betrag ${S(e.item.amount||0)} → ${S(e.patch.amount||0)}`:null,e.patch.done!==void 0?e.patch.done?"→ erledigt":"→ offen":null,e.patch.at?`Zeit → ${new Date(e.patch.at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})}`:null,e.patch.title?`vorher: ${e.item.title}`:null,e.why].filter(Boolean).join(" · ")))),B("Ergänzen",N.length,N.map(e=>L(e,e.row.title,[e.row.kind,e.row.amount?S(e.row.amount):null,e.row.at?new Date(e.row.at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):null].filter(Boolean).join(" · ")))),n("div.row",{style:{justifyContent:"space-between",gap:"8px"}},n("span.faint",{style:{fontSize:"12.5px"}},"Vorher wird automatisch gesichert."),G))}async function x(r){if(await ae("Sicherung wiederherstellen?",`Stand vom ${new Date(r.at).toLocaleString("de-DE")}: Alle jetzigen Einträge dieses Events werden durch die Sicherung ersetzt.`,{danger:!0,ok:"Wiederherstellen"}))try{await k(f.from(d.it).delete().eq("event_id",t.id));const o=r.items.map(u=>{const v={...u,event_id:t.id};return delete v.created_at,v});for(let u=0;u<o.length;u+=100)await k(f.from(d.it).insert(o.slice(u,u+100)));const c={};for(const u of["name","location","event_date","budget"])r.event?.[u]!==void 0&&(c[u]=r.event[u]);r.calc!==void 0&&(a?c.metadata={...t.metadata||{},calc:r.calc}:c.calc=r.calc),Object.keys(c).length&&await k(f.from(d.ev).update(c).eq("id",t.id)),H.close(),I("Sicherung wiederhergestellt"),y?.()}catch(o){U(o)}}}

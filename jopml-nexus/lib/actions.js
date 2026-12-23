@@ -1,185 +1,31 @@
-// Gemeinsame Aktionen (Schnellaktionen, Dashboard, Seiten): Projekt, Modul, Server, Event, Upload, Assistent.
-import { openChat } from "./chatcore.js";
-import { cachedGroups, assignGroup, suggestOnName } from "./groups.js";
-import { suggestCategory, suggestGroup } from "./grouping.js";
-import { sb, q, rpc, projects, invalidateProjects, uploadFile, MAX_UPLOAD, isSecretFile} from "./api.js";
-import { h, icon, modal, formModal, toast, copyText, CATEGORIES, PROJECT_STATUS, EVENT_STATUS, meter, fmtBytes, errMsg} from "./ui.js";
-import { MODULE_TYPES } from "./modules.js";
-import { CONFIG } from "../config.js";
-import { eventTemplate } from "./vorlagen.js";
-
-const go = (hash) => { location.hash = hash; };
-const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "projekt";
-
-export async function newProject(prefill = {}) {
-  const [store, all] = await Promise.all([cachedGroups(), projects(true).catch(() => [])]);
-  const nameOf = (ref) => all.find((p) => `cc:${p.id}` === ref)?.name;
-  const m = formModal("Neues Projekt", [
-    { name: "name", label: "Name", required: true, value: prefill.name, max: 120 },
-    { name: "category", label: "Kategorie", type: "select", half: true, value: prefill.category || "software", options: [...store.list.map((g) => [`g:${g.id}`, g.name]), ...Object.entries(CATEGORIES).map(([k, v]) => [k, v[0]])] },
-    { name: "status", label: "Status", type: "select", half: true, value: "active", options: Object.entries(PROJECT_STATUS).map(([k, v]) => [k, v[0]]) },
-    { name: "description", label: "Beschreibung", type: "textarea", max: 4000 },
-    { name: "tags", label: "Tags", hint: "Durch Komma getrennt", max: 300 },
-    { name: "pinned", label: "In der Seitenleiste anheften", type: "checkbox" },
-  ], async (v) => {
-    // Eigene Kategorie gewählt: die Art kommt aus dem Namen, die Zuordnung danach
-    const group = v.category.startsWith("g:") ? v.category.slice(2) : null;
-    const r = await rpc("cc_project_upsert", { p: {
-      slug: await uniqueSlug(slugify(v.name)), name: v.name, category: group ? suggestCategory(v.name) || "other" : v.category, status: v.status, description: v.description,
-      tags: v.tags ? v.tags.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 20) : [], pinned: v.pinned,
-      modules: [{ name: "Übersicht", module_type: "dashboard", config: { widgets: [{ type: "summary" }, { type: "files" }, { type: "activity" }] } }],
-    } });
-    if (group) await assignGroup(store, `cc:${r.project_id}`, group);
-    invalidateProjects(); toast("Projekt erstellt"); window.dispatchEvent(new Event("cc:nav-refresh"));
-    go(`#/projects/${r.project_id}`);
-    // Event: gleich der Fragebogen zum Ankreuzen (nach dem Seitenwechsel, der alte Fenster schließt)
-    if (v.category === "event") setTimeout(() => newEvent({ name: v.name, project_id: r.project_id }), 600);
-  }, { submit: "Projekt erstellen" });
-  if (!prefill.category) suggestOnName(m.el.querySelector(".form"), "category", (n) => { const g = suggestGroup(n, store.list, nameOf); return g ? `g:${g.id}` : suggestCategory(n); });
-  if (!prefill.name) m.el.querySelector(".form").prepend(eventTemplate({ close: m.close, keysHref: "#/verbindungen" }));
-}
-async function uniqueSlug(base) {
-  const list = await projects(true);
-  let s = base, i = 2;
-  while (list.some((p) => p.slug === s)) s = `${base}-${i++}`;
-  return s;
-}
-
-export async function newModule(projectId) {
-  const list = await projects();
-  if (!list.length) return toast("Lege zuerst ein Projekt an.", "info");
-  const typeOpts = Object.entries(MODULE_TYPES).filter(([, d]) => d.creatable !== false).map(([k, d]) => [k, d.label]);
-  formModal("Modul hinzufügen", [
-    { name: "project", label: "Projekt", type: "select", value: projectId, options: list.map((p) => [p.id, p.name]) },
-    { name: "module_type", label: "Modultyp", type: "select", options: typeOpts, half: true },
-    { name: "name", label: "Name", required: true, max: 80, half: true },
-    { name: "config", label: "Konfiguration (optional)", type: "textarea", rows: 3,
-      hint: "Roblox: universe_id oder place_id · Links: eine URL pro Zeile · Server: Servername · Notizen: Text", full: true, max: 4000 },
-  ], async (v) => {
-    const config = MODULE_TYPES[v.module_type].parseConfig?.(v.config) ?? {};
-    const { error } = await sb.from("cc_modules").insert({ project_id: v.project, module_type: v.module_type, name: v.name, config });
-    if (error) throw new Error(error.code === "23505" ? "Ein Modul mit diesem Namen gibt es in dem Projekt schon." : error.message);
-    toast("Modul hinzugefügt");
-    if (location.hash === `#/projects/${v.project}`) window.dispatchEvent(new Event("hashchange")); else go(`#/projects/${v.project}`);
-  }, { submit: "Hinzufügen" });
-}
-
-export async function connectServer() {
-  const list = await projects();
-  formModal("Server verbinden", [
-    { name: "name", label: "Servername", required: true, max: 80, placeholder: "z. B. jopml-prod" },
-    { name: "project", label: "Projekt zuordnen (optional)", type: "select", options: [["", "– keins –"], ...list.map((p) => [p.id, p.name])] },
-  ], async (v) => {
-    const r = await rpc("cc_register_server", { p_name: v.name, p_project: v.project || null });
-    showAgentInstall(r.server_id, r.token, v.name);
-  }, { submit: "Server anlegen" });
-}
-export function showAgentInstall(serverId, token, name) {
-  const url = `${CONFIG.supabaseUrl}/functions/v1/cc-api`;
-  const site = location.origin + location.pathname.replace(/[^/]*$/, "");
-  const linuxDl = `curl -fsSLO ${site}agent/cc_agent.py && curl -fsSLO "${site}agent/cc-agent-host@.service"`;
-  const linux = `sudo mkdir -p /opt/cc-agent && sudo cp cc_agent.py /opt/cc-agent/\nsudo tee /etc/cc-agent.env >/dev/null <<'EOF'\nCC_API_URL=${url}\nCC_AGENT_KEY=${token}\nCC_HOSTING=1\nCC_FILES=1\n# CC_FILES_WRITE=1      # Dateien von der Website aufs Gerät legen\n# CC_ALLOW_COMMANDS=1   # nur wenn eigene Befehle/Docker erlaubt sein sollen\nEOF\nsudo chmod 600 /etc/cc-agent.env\nsudo cp "cc-agent-host@.service" /etc/systemd/system/ && sudo systemctl daemon-reload\nsudo systemctl enable --now "cc-agent-host@$USER"`;
-  const win = `# PowerShell (als normaler Nutzer). Voraussetzung: Python 3 (python.org)\nmkdir $HOME\\cc-agent -Force | Out-Null; cd $HOME\\cc-agent\nInvoke-WebRequest ${site}agent/cc_agent.py -OutFile cc_agent.py\npython -m pip install --user psutil\n$env:CC_API_URL="${url}"; $env:CC_AGENT_KEY="${token}"; $env:CC_HOSTING="1"; $env:CC_FILES="1"\npython cc_agent.py`;
-  const winAuto = `# Optional: bei jeder Anmeldung automatisch im Hintergrund starten\nsetx CC_API_URL "${url}"; setx CC_AGENT_KEY "${token}"; setx CC_HOSTING "1"; setx CC_FILES "1"\nschtasks /Create /SC ONLOGON /TN "JOPML Nexus Agent" /TR "pythonw.exe $HOME\\cc-agent\\cc_agent.py" /F`;
-  const extras = `# Öffentliche Links ohne Router-Freigabe: cloudflared installieren\n#   Windows:  winget install --id Cloudflare.cloudflared\n#   Linux:    https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/\n# Eigene Startbefehle und Docker erlauben (nur auf eigenen Geräten):\n#   Windows:  setx CC_ALLOW_COMMANDS "1"   ·   Linux: CC_ALLOW_COMMANDS=1 in /etc/cc-agent.env\n# Dateien von der Website aufs Gerät legen:  CC_FILES_WRITE=1   ·   nur bestimmte Ordner zeigen:  CC_FILE_ROOTS=/home/pi/daten\n# Fester Link statt wechselndem (eigener Cloudflare-Tunnel):  CC_TUNNEL_TOKEN=<Token aus dem Cloudflare-Konto>\n# Eigene KI auf diesem PC (NVIDIA NIM, Ollama, LM Studio) im Nexus nutzen – nur für dich, Daten bleiben auf dem Gerät:\n#   NIM:     CC_AI_URL=http://127.0.0.1:8000/v1\n#   Ollama:  CC_AI_URL=http://127.0.0.1:11434/v1   (optional CC_AI_MODEL=llama3.1:8b)\n#   Windows: setx CC_AI_URL "http://127.0.0.1:8000/v1"   ·   Linux: CC_AI_URL=… in /etc/cc-agent.env\n#   Danach im KI-Assistenten oben das Modell „Mein PC (lokale KI)“ wählen.\n# Danach den Agenten neu starten.`;
-  const block = (t, txt) => h("div.field", h("div.row.between", h("label", t), h("button.btn.sm.ghost", { onclick: () => copyText(txt) }, icon("copy"), "Kopieren")),
-    h("pre.mono", { style: { margin: 0, padding: "12px", background: "var(--bg-2)", border: "1px solid var(--line)", borderRadius: "10px", overflowX: "auto", fontSize: "12px", whiteSpace: "pre" } }, txt));
-  modal(`Agent für „${name}“ installieren`, h("div.stack",
-    h("div.na-note", icon("key"), h("div", "Dieser Schlüssel wird nur jetzt angezeigt und ist nur in der Datenbank als Hash gespeichert. Er darf ausschließlich Messwerte und Hosting-Zustand für dieses eine Gerät senden.")),
-    block("Agent-Schlüssel", token),
-    block("Windows (PowerShell)", win), block("Windows: Autostart (optional)", winAuto), block("Linux: Dateien laden", linuxDl), block("Linux (systemd, mit Hosting)", linux),
-    block("Optional: öffentliche Links und eigene Befehle", extras),
-    h("p.faint", { style: { margin: 0, fontSize: "12.5px" } }, "Benötigt Python 3.8+ (psutil empfohlen). Sobald der erste Heartbeat ankommt, wechselt der Status auf „Online“. Auf der Geräteseite legst du unter „Hosting“ Apps an.")),
-    { wide: true, foot: [h("button.btn.primary", { onclick: () => { document.querySelector(".overlay")?.remove(); go(`#/servers/${serverId}`); } }, "Zum Gerät")] });
-}
-
-export function newEvent(prefill = {}) {
-  import("./eventwizard.js").then((m) => m.eventWizard({ admin: true, prefill: prefill.name ? { name: prefill.name } : {}, projectId: prefill.project_id || null, quick: () => quickEvent(prefill) })).catch(() => quickEvent(prefill));
-}
-export function quickEvent(prefill = {}) {
-  projects().then((list) => formModal("Neues Event", [
-    { name: "name", label: "Eventname", required: true, max: 120, value: prefill.name },
-    { name: "event_date", label: "Datum & Uhrzeit", type: "datetime-local", half: true },
-    { name: "location", label: "Location", half: true, max: 160 },
-    { name: "budget", label: "Budget (€)", type: "number", step: "0.01", min: 0, half: true },
-    { name: "expected_guests", label: "Erwartete Gäste", type: "number", min: 0, half: true },
-    { name: "status", label: "Status", type: "select", value: "planning", options: Object.entries(EVENT_STATUS).map(([k, v]) => [k, v[0]]), half: true },
-    { name: "project_id", label: "Projekt", type: "select", half: true, options: [["", "– keins –"], ...list.map((p) => [p.id, p.name])] },
-    { name: "description", label: "Beschreibung", type: "textarea" },
-  ], async (v) => {
-    const row = { name: v.name, location: v.location, status: v.status, description: v.description,
-      event_date: v.event_date ? new Date(v.event_date).toISOString() : null, budget: v.budget === "" ? null : Number(v.budget),
-      expected_guests: v.expected_guests === "" ? null : parseInt(v.expected_guests, 10), project_id: v.project_id || null };
-    const d = await q(sb.from("cc_events").insert(row).select("id").single());
-    toast("Event erstellt"); go(`#/events/${d.id}`);
-  }, { submit: "Event erstellen" }));
-}
-
-// Upload-Dialog mit Drag & Drop, Fortschritt und Projektzuordnung
-export async function uploadDialog({ projectId, moduleId = null, onDone } = {}) {
-  const list = await projects();
-  if (!list.length) return toast("Lege zuerst ein Projekt an.", "info");
-  const sel = h("select.input", list.map((p) => h("option", { value: p.id, selected: p.id === projectId }, p.name)));
-  const prefix = h("input.input", { placeholder: "Unterordner (optional), z. B. docs", maxlength: 200 });
-  const rows = h("div");
-  const fileIn = h("input", { type: "file", multiple: true, hidden: true, onchange: () => run([...fileIn.files]) });
-  const drop = h("div.drop", { tabindex: 0, role: "button", onclick: () => fileIn.click(), onkeydown: (e) => (e.key === "Enter" || e.key === " ") && fileIn.click(),
-    ondragover: (e) => { e.preventDefault(); drop.classList.add("over"); }, ondragleave: () => drop.classList.remove("over"),
-    ondrop: (e) => { e.preventDefault(); drop.classList.remove("over"); run([...e.dataTransfer.files]); } },
-    icon("upload"), h("div", h("strong", "Dateien hierher ziehen"), " oder tippen zum Auswählen"), h("div.faint", { style: { fontSize: "12px", marginTop: "4px" } }, `max. ${fmtBytes(MAX_UPLOAD)} pro Datei · identische Inhalte werden nur einmal gespeichert`));
-  let busy = false, ok = 0;
-  async function run(files) {
-    if (busy || !files.length) return; busy = true;
-    const pre = prefix.value.trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "").replace(/\.\.+/g, "");
-    for (const f of files) {
-      const bar = meter(0), st = h("span.faint", { style: { fontSize: "12px" } }, "Wartet …");
-      rows.append(h("div.up-row", h("span.ellipsis", f.name), st, bar));
-      if (isSecretFile(f.name)) { st.textContent = "Abgelehnt: Zugangsdaten"; st.style.color = "var(--bad)"; continue; }
-      try {
-        const r = await uploadFile(f, { projectId: sel.value, moduleId, relPath: pre ? `${pre}/${f.name}` : f.name,
-          onProgress: (p, t) => { bar.firstChild.style.width = Math.round(p * 100) + "%"; st.textContent = t; } });
-        st.textContent = r.state === "unchanged" ? "Unverändert" : r.state === "changed" ? `Neue Version v${r.version}` : "Hochgeladen";
-        bar.className = "meter ok"; ok++;
-      } catch (e) { st.textContent = errMsg(e); st.style.color = "var(--bad)"; bar.className = "meter bad"; }
-    }
-    busy = false;
-    if (ok) {
-      const p = list.find((x) => x.id === sel.value);
-      await sb.from("cc_activities").insert({ project_id: sel.value, kind: "file_upload", description: `${files.length} Datei(en) hochgeladen in ${p?.name ?? "Projekt"}` });
-      onDone?.();
-    }
-  }
-  modal("Dateien hochladen", h("div.stack", h("div.form", h("div.two", h("div.field", h("label", "Projekt"), sel), h("div.field", h("label", "Ordner"), prefix))), drop, fileIn, rows), { wide: true });
-}
-
-// KI-Assistent (lernt, recherchiert im Web, verbindet Schlüssel) – gemeinsame Oberfläche in lib/assistant.js
-// Ohne Angabe erkennt der Assistent selbst, wo du gerade bist (Projekt, Event, Lernatlas) und spezialisiert sich darauf.
-// „KI fragen“ von überall: springt in den einen Chat, mit Bezug auf das offene Projekt oder Event
-export function openAssistant(projectId = null, prefill = "", focus = null) {
-  if (!focus && projectId) focus = { type: "project", id: projectId, name: document.querySelector(".page-head h1")?.textContent || "" };
-  if (!focus && projectId === null) focus = focusFromRoute();
-  openChat({ prefill, focus, autoSend: !!prefill });
-}
-export function focusFromRoute() {
-  const p = location.hash.replace(/^#/, "").split("?")[0];
-  const name = () => document.querySelector("#main h1, .page-head h1, main h1")?.textContent?.trim() || "";
-  let m = p.match(/^\/projects\/([0-9a-f-]{36})$/); if (m) return { type: "project", id: m[1], name: name() };
-  m = p.match(/^\/events\/([0-9a-f-]{36})$/); if (m) return { type: "event", id: m[1], name: name() };
-  m = p.match(/^\/schule\/([0-9a-f-]{36})$/); if (m) return { type: "atlas", id: m[1], name: document.querySelector(".la-brand b")?.textContent?.replace(/^Lernatlas /, "") || "" };
-  return null;
-}
-
-// Datei im Browser erzeugen und herunterladen (CSV, ICS, JSON)
-export function download(name, content, type = "text/plain") {
-  const url = URL.createObjectURL(new Blob([content], { type: `${type};charset=utf-8` }));
-  const a = h("a", { href: url, download: name }); document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-
-export function syncHelp(slug) {
-  modal("Projekt synchronisieren", h("div.stack",
-    h("p", { style: { margin: 0 } }, "Projektdateien werden über den Claude-Skill „jopml-project-integrator“ abgeglichen. Er lädt nur geänderte Dateien hoch (SHA-256) und fragt vor jedem Löschen nach."),
-    h("div.field", h("label", "In Claude sagen:"), h("pre.mono", { style: { margin: 0, padding: "12px", background: "var(--bg-2)", borderRadius: "10px", border: "1px solid var(--line)", whiteSpace: "pre-wrap" } },
-      slug ? `Synchronisiere das Projekt „${slug}“ mit meinem JOPML Control Center.` : "Integriere dieses Projekt in mein JOPML Control Center.")),
-    h("p.faint", { style: { margin: 0, fontSize: "12.5px" } }, "Oder per Kommandozeile: python scripts/integrate.py <Ordner> --slug <slug>")));
-}
+import{openChat as A}from"./chatcore.js";import{cachedGroups as I,assignGroup as N,suggestOnName as P}from"./groups.js";import{suggestCategory as j,suggestGroup as T}from"./grouping.js";import{sb as w,q as D,rpc as L,projects as h,invalidateProjects as M,uploadFile as z,MAX_UPLOAD as R,isSecretFile as U}from"./api.js";import{h as n,icon as x,modal as S,formModal as v,toast as b,copyText as G,CATEGORIES as F,PROJECT_STATUS as H,EVENT_STATUS as W,meter as q,fmtBytes as K,errMsg as B}from"./ui.js";import{MODULE_TYPES as O}from"./modules.js";import{CONFIG as J}from"../config.js";import{eventTemplate as V}from"./vorlagen.js";const C=t=>{location.hash=t},Y=t=>t.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||"projekt";export async function newProject(t={}){const[a,e]=await Promise.all([I(),h(!0).catch(()=>[])]),r=o=>e.find(l=>`cc:${l.id}`===o)?.name,i=v("Neues Projekt",[{name:"name",label:"Name",required:!0,value:t.name,max:120},{name:"category",label:"Kategorie",type:"select",half:!0,value:t.category||"software",options:[...a.list.map(o=>[`g:${o.id}`,o.name]),...Object.entries(F).map(([o,l])=>[o,l[0]])]},{name:"status",label:"Status",type:"select",half:!0,value:"active",options:Object.entries(H).map(([o,l])=>[o,l[0]])},{name:"description",label:"Beschreibung",type:"textarea",max:4e3},{name:"tags",label:"Tags",hint:"Durch Komma getrennt",max:300},{name:"pinned",label:"In der Seitenleiste anheften",type:"checkbox"}],async o=>{const l=o.category.startsWith("g:")?o.category.slice(2):null,c=await L("cc_project_upsert",{p:{slug:await Z(Y(o.name)),name:o.name,category:l?j(o.name)||"other":o.category,status:o.status,description:o.description,tags:o.tags?o.tags.split(",").map(u=>u.trim()).filter(Boolean).slice(0,20):[],pinned:o.pinned,modules:[{name:"Übersicht",module_type:"dashboard",config:{widgets:[{type:"summary"},{type:"files"},{type:"activity"}]}}]}});l&&await N(a,`cc:${c.project_id}`,l),M(),b("Projekt erstellt"),window.dispatchEvent(new Event("cc:nav-refresh")),C(`#/projects/${c.project_id}`),o.category==="event"&&setTimeout(()=>newEvent({name:o.name,project_id:c.project_id}),600)},{submit:"Projekt erstellen"});t.category||P(i.el.querySelector(".form"),"category",o=>{const l=T(o,a.list,r);return l?`g:${l.id}`:j(o)}),t.name||i.el.querySelector(".form").prepend(V({close:i.close,keysHref:"#/verbindungen"}))}async function Z(t){const a=await h(!0);let e=t,r=2;for(;a.some(i=>i.slug===e);)e=`${t}-${r++}`;return e}export async function newModule(t){const a=await h();if(!a.length)return b("Lege zuerst ein Projekt an.","info");const e=Object.entries(O).filter(([,r])=>r.creatable!==!1).map(([r,i])=>[r,i.label]);v("Modul hinzufügen",[{name:"project",label:"Projekt",type:"select",value:t,options:a.map(r=>[r.id,r.name])},{name:"module_type",label:"Modultyp",type:"select",options:e,half:!0},{name:"name",label:"Name",required:!0,max:80,half:!0},{name:"config",label:"Konfiguration (optional)",type:"textarea",rows:3,hint:"Roblox: universe_id oder place_id · Links: eine URL pro Zeile · Server: Servername · Notizen: Text",full:!0,max:4e3}],async r=>{const i=O[r.module_type].parseConfig?.(r.config)??{},{error:o}=await w.from("cc_modules").insert({project_id:r.project,module_type:r.module_type,name:r.name,config:i});if(o)throw new Error(o.code==="23505"?"Ein Modul mit diesem Namen gibt es in dem Projekt schon.":o.message);b("Modul hinzugefügt"),location.hash===`#/projects/${r.project}`?window.dispatchEvent(new Event("hashchange")):C(`#/projects/${r.project}`)},{submit:"Hinzufügen"})}export async function connectServer(){const t=await h();v("Server verbinden",[{name:"name",label:"Servername",required:!0,max:80,placeholder:"z. B. jopml-prod"},{name:"project",label:"Projekt zuordnen (optional)",type:"select",options:[["","– keins –"],...t.map(a=>[a.id,a.name])]}],async a=>{const e=await L("cc_register_server",{p_name:a.name,p_project:a.project||null});showAgentInstall(e.server_id,e.token,a.name)},{submit:"Server anlegen"})}export function showAgentInstall(t,a,e){const r=`${J.supabaseUrl}/functions/v1/cc-api`,i=location.origin+location.pathname.replace(/[^/]*$/,""),o=`curl -fsSLO ${i}agent/cc_agent.py && curl -fsSLO "${i}agent/cc-agent-host@.service"`,l=`sudo mkdir -p /opt/cc-agent && sudo cp cc_agent.py /opt/cc-agent/
+sudo tee /etc/cc-agent.env >/dev/null <<'EOF'
+CC_API_URL=${r}
+CC_AGENT_KEY=${a}
+CC_HOSTING=1
+CC_FILES=1
+# CC_FILES_WRITE=1      # Dateien von der Website aufs Gerät legen
+# CC_ALLOW_COMMANDS=1   # nur wenn eigene Befehle/Docker erlaubt sein sollen
+EOF
+sudo chmod 600 /etc/cc-agent.env
+sudo cp "cc-agent-host@.service" /etc/systemd/system/ && sudo systemctl daemon-reload
+sudo systemctl enable --now "cc-agent-host@$USER"`,c=`# PowerShell (als normaler Nutzer). Voraussetzung: Python 3 (python.org)
+mkdir $HOME\\cc-agent -Force | Out-Null; cd $HOME\\cc-agent
+Invoke-WebRequest ${i}agent/cc_agent.py -OutFile cc_agent.py
+python -m pip install --user psutil
+$env:CC_API_URL="${r}"; $env:CC_AGENT_KEY="${a}"; $env:CC_HOSTING="1"; $env:CC_FILES="1"
+python cc_agent.py`,u=`# Optional: bei jeder Anmeldung automatisch im Hintergrund starten
+setx CC_API_URL "${r}"; setx CC_AGENT_KEY "${a}"; setx CC_HOSTING "1"; setx CC_FILES "1"
+schtasks /Create /SC ONLOGON /TN "JOPML Nexus Agent" /TR "pythonw.exe $HOME\\cc-agent\\cc_agent.py" /F`,f=`# Öffentliche Links ohne Router-Freigabe: cloudflared installieren
+#   Windows:  winget install --id Cloudflare.cloudflared
+#   Linux:    https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+# Eigene Startbefehle und Docker erlauben (nur auf eigenen Geräten):
+#   Windows:  setx CC_ALLOW_COMMANDS "1"   ·   Linux: CC_ALLOW_COMMANDS=1 in /etc/cc-agent.env
+# Dateien von der Website aufs Gerät legen:  CC_FILES_WRITE=1   ·   nur bestimmte Ordner zeigen:  CC_FILE_ROOTS=/home/pi/daten
+# Fester Link statt wechselndem (eigener Cloudflare-Tunnel):  CC_TUNNEL_TOKEN=<Token aus dem Cloudflare-Konto>
+# Eigene KI auf diesem PC (NVIDIA NIM, Ollama, LM Studio) im Nexus nutzen – nur für dich, Daten bleiben auf dem Gerät:
+#   NIM:     CC_AI_URL=http://127.0.0.1:8000/v1
+#   Ollama:  CC_AI_URL=http://127.0.0.1:11434/v1   (optional CC_AI_MODEL=llama3.1:8b)
+#   Windows: setx CC_AI_URL "http://127.0.0.1:8000/v1"   ·   Linux: CC_AI_URL=… in /etc/cc-agent.env
+#   Danach im KI-Assistenten oben das Modell „Mein PC (lokale KI)“ wählen.
+# Danach den Agenten neu starten.`,d=(_,s)=>n("div.field",n("div.row.between",n("label",_),n("button.btn.sm.ghost",{onclick:()=>G(s)},x("copy"),"Kopieren")),n("pre.mono",{style:{margin:0,padding:"12px",background:"var(--bg-2)",border:"1px solid var(--line)",borderRadius:"10px",overflowX:"auto",fontSize:"12px",whiteSpace:"pre"}},s));S(`Agent für „${e}“ installieren`,n("div.stack",n("div.na-note",x("key"),n("div","Dieser Schlüssel wird nur jetzt angezeigt und ist nur in der Datenbank als Hash gespeichert. Er darf ausschließlich Messwerte und Hosting-Zustand für dieses eine Gerät senden.")),d("Agent-Schlüssel",a),d("Windows (PowerShell)",c),d("Windows: Autostart (optional)",u),d("Linux: Dateien laden",o),d("Linux (systemd, mit Hosting)",l),d("Optional: öffentliche Links und eigene Befehle",f),n("p.faint",{style:{margin:0,fontSize:"12.5px"}},"Benötigt Python 3.8+ (psutil empfohlen). Sobald der erste Heartbeat ankommt, wechselt der Status auf „Online“. Auf der Geräteseite legst du unter „Hosting“ Apps an.")),{wide:!0,foot:[n("button.btn.primary",{onclick:()=>{document.querySelector(".overlay")?.remove(),C(`#/servers/${t}`)}},"Zum Gerät")]})}export function newEvent(t={}){import("./eventwizard.js").then(a=>a.eventWizard({admin:!0,prefill:t.name?{name:t.name}:{},projectId:t.project_id||null,quick:()=>quickEvent(t)})).catch(()=>quickEvent(t))}export function quickEvent(t={}){h().then(a=>v("Neues Event",[{name:"name",label:"Eventname",required:!0,max:120,value:t.name},{name:"event_date",label:"Datum & Uhrzeit",type:"datetime-local",half:!0},{name:"location",label:"Location",half:!0,max:160},{name:"budget",label:"Budget (€)",type:"number",step:"0.01",min:0,half:!0},{name:"expected_guests",label:"Erwartete Gäste",type:"number",min:0,half:!0},{name:"status",label:"Status",type:"select",value:"planning",options:Object.entries(W).map(([e,r])=>[e,r[0]]),half:!0},{name:"project_id",label:"Projekt",type:"select",half:!0,options:[["","– keins –"],...a.map(e=>[e.id,e.name])]},{name:"description",label:"Beschreibung",type:"textarea"}],async e=>{const r={name:e.name,location:e.location,status:e.status,description:e.description,event_date:e.event_date?new Date(e.event_date).toISOString():null,budget:e.budget===""?null:Number(e.budget),expected_guests:e.expected_guests===""?null:parseInt(e.expected_guests,10),project_id:e.project_id||null},i=await D(w.from("cc_events").insert(r).select("id").single());b("Event erstellt"),C(`#/events/${i.id}`)},{submit:"Event erstellen"}))}export async function uploadDialog({projectId:t,moduleId:a=null,onDone:e}={}){const r=await h();if(!r.length)return b("Lege zuerst ein Projekt an.","info");const i=n("select.input",r.map(s=>n("option",{value:s.id,selected:s.id===t},s.name))),o=n("input.input",{placeholder:"Unterordner (optional), z. B. docs",maxlength:200}),l=n("div"),c=n("input",{type:"file",multiple:!0,hidden:!0,onchange:()=>_([...c.files])}),u=n("div.drop",{tabindex:0,role:"button",onclick:()=>c.click(),onkeydown:s=>(s.key==="Enter"||s.key===" ")&&c.click(),ondragover:s=>{s.preventDefault(),u.classList.add("over")},ondragleave:()=>u.classList.remove("over"),ondrop:s=>{s.preventDefault(),u.classList.remove("over"),_([...s.dataTransfer.files])}},x("upload"),n("div",n("strong","Dateien hierher ziehen")," oder tippen zum Auswählen"),n("div.faint",{style:{fontSize:"12px",marginTop:"4px"}},`max. ${K(R)} pro Datei · identische Inhalte werden nur einmal gespeichert`));let f=!1,d=0;async function _(s){if(f||!s.length)return;f=!0;const k=o.value.trim().replace(/\\/g,"/").replace(/^\/+|\/+$/g,"").replace(/\.\.+/g,"");for(const p of s){const g=q(0),m=n("span.faint",{style:{fontSize:"12px"}},"Wartet …");if(l.append(n("div.up-row",n("span.ellipsis",p.name),m,g)),U(p.name)){m.textContent="Abgelehnt: Zugangsdaten",m.style.color="var(--bad)";continue}try{const y=await z(p,{projectId:i.value,moduleId:a,relPath:k?`${k}/${p.name}`:p.name,onProgress:(E,$)=>{g.firstChild.style.width=Math.round(E*100)+"%",m.textContent=$}});m.textContent=y.state==="unchanged"?"Unverändert":y.state==="changed"?`Neue Version v${y.version}`:"Hochgeladen",g.className="meter ok",d++}catch(y){m.textContent=B(y),m.style.color="var(--bad)",g.className="meter bad"}}if(f=!1,d){const p=r.find(g=>g.id===i.value);await w.from("cc_activities").insert({project_id:i.value,kind:"file_upload",description:`${s.length} Datei(en) hochgeladen in ${p?.name??"Projekt"}`}),e?.()}}S("Dateien hochladen",n("div.stack",n("div.form",n("div.two",n("div.field",n("label","Projekt"),i),n("div.field",n("label","Ordner"),o))),u,c,l),{wide:!0})}export function openAssistant(t=null,a="",e=null){!e&&t&&(e={type:"project",id:t,name:document.querySelector(".page-head h1")?.textContent||""}),!e&&t===null&&(e=focusFromRoute()),A({prefill:a,focus:e,autoSend:!!a})}export function focusFromRoute(){const t=location.hash.replace(/^#/,"").split("?")[0],a=()=>document.querySelector("#main h1, .page-head h1, main h1")?.textContent?.trim()||"";let e=t.match(/^\/projects\/([0-9a-f-]{36})$/);return e?{type:"project",id:e[1],name:a()}:(e=t.match(/^\/events\/([0-9a-f-]{36})$/),e?{type:"event",id:e[1],name:a()}:(e=t.match(/^\/schule\/([0-9a-f-]{36})$/),e?{type:"atlas",id:e[1],name:document.querySelector(".la-brand b")?.textContent?.replace(/^Lernatlas /,"")||""}:null))}export function download(t,a,e="text/plain"){const r=URL.createObjectURL(new Blob([a],{type:`${e};charset=utf-8`})),i=n("a",{href:r,download:t});document.body.append(i),i.click(),i.remove(),setTimeout(()=>URL.revokeObjectURL(r),2e3)}export function syncHelp(t){S("Projekt synchronisieren",n("div.stack",n("p",{style:{margin:0}},"Projektdateien werden über den Claude-Skill „jopml-project-integrator“ abgeglichen. Er lädt nur geänderte Dateien hoch (SHA-256) und fragt vor jedem Löschen nach."),n("div.field",n("label","In Claude sagen:"),n("pre.mono",{style:{margin:0,padding:"12px",background:"var(--bg-2)",borderRadius:"10px",border:"1px solid var(--line)",whiteSpace:"pre-wrap"}},t?`Synchronisiere das Projekt „${t}“ mit meinem JOPML Control Center.`:"Integriere dieses Projekt in mein JOPML Control Center.")),n("p.faint",{style:{margin:0,fontSize:"12.5px"}},"Oder per Kommandozeile: python scripts/integrate.py <Ordner> --slug <slug>")))}

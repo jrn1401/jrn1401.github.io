@@ -1,126 +1,13 @@
-// Recht & Formulare: KI-Rechtsfragen auf Basis aktueller Gesetzestexte, Event/Text prüfen lassen, Gesetze nachlesen, Formulare ausfüllen.
-// Keine Rechtsberatung – die KI zitiert die mitgegebenen Normen mit Link und sagt, wann man Fachleute fragen sollte.
-import { sb, q } from "../lib/api.js";
-import { h, icon, toast, toastErr, errMsg, md, copyText } from "../lib/ui.js";
-import { aiGen } from "../lib/aigen.js";
-import { LAWS, LAWS_FETCHED, findLaws } from "../lib/laws.js";
-import { FORMS } from "../lib/forms.js";
-import { kiLayout, modelCard, tipsCard, quickCard } from "../lib/kilayout.js";
-
-const TABS = [["frage", "Frag die KI", "sparkles"], ["pruefen", "Prüfen lassen", "check"], ["formulare", "Formulare", "edit"], ["gesetze", "Gesetzestexte", "book"]];
-const DISCLAIMER = "Allgemeine Information auf Basis der angezeigten Gesetzestexte – keine Rechtsberatung. Bei Unsicherheit: Ordnungsamt, Jugendamt, IHK oder eine Anwältin/ein Anwalt.";
-
-async function askLaw(question, extra = "") {
-  const laws = findLaws(`${question} ${extra.slice(0, 2000)}`, 7);
-  const r = await aiGen({ task: "recht", maxTokens: 3000, instructions: `Du hilfst bei Rechtsfragen rund um Events, Websites und kleine Projekte in Deutschland. Antworte auf Deutsch in Markdown:
+import{sb as b,q as k}from"../lib/api.js";import{h as e,icon as p,toast as w,toastErr as I,errMsg as z,md as D,copyText as P}from"../lib/ui.js";import{aiGen as L}from"../lib/aigen.js";import{LAWS as y,LAWS_FETCHED as S,findLaws as _}from"../lib/laws.js";import{FORMS as C}from"../lib/forms.js";import{kiLayout as R,modelCard as W,tipsCard as K,quickCard as N}from"../lib/kilayout.js";const E=[["frage","Frag die KI","sparkles"],["pruefen","Prüfen lassen","check"],["formulare","Formulare","edit"],["gesetze","Gesetzestexte","book"]],$="Allgemeine Information auf Basis der angezeigten Gesetzestexte – keine Rechtsberatung. Bei Unsicherheit: Ordnungsamt, Jugendamt, IHK oder eine Anwältin/ein Anwalt.";async function T(a,n=""){const i=_(`${a} ${n.slice(0,2e3)}`,7);return{text:(await L({task:"recht",maxTokens:3e3,instructions:`Du hilfst bei Rechtsfragen rund um Events, Websites und kleine Projekte in Deutschland. Antworte auf Deutsch in Markdown:
 **Kurz gesagt** (1–3 Sätze), **Was das Gesetz sagt** (mit Zitat der Norm in der Form „§ 5 Abs. 1 JuSchG“ und Link aus den Daten), **Was du konkret tun solltest** (Liste), **Achtung / unklar** (wenn etwas von Bundesland, Einzelfall oder Behörde abhängt).
-Stütze dich NUR auf die mitgegebenen GESETZESTEXTE. Wenn sie die Frage nicht abdecken, sag das ehrlich und nenne, wo man nachfragt (Ordnungsamt, Jugendamt, IHK, Finanzamt, Anwalt). Erfinde keine Paragraphen, Urteile oder Zahlen. Keine verbindliche Rechtsberatung.`,
-    input: `GESETZESTEXTE (Stand laut Quelle):\n${laws.map((l) => `### ${l.z} – ${l.t} (Stand ${l.stand}, ${l.url})\n${l.text}`).join("\n\n")}\n\n${extra ? `ZU PRÜFEN:\n${extra.slice(0, 9000)}\n\n` : ""}FRAGE: ${question}` });
-  return { text: r.text, laws };
-}
-const answerView = (r) => h("section.card", h("div.card-body.stack", { style: { gap: "10px" } }, h("div.md", md(r.text)),
-  h("div.faint", { style: { fontSize: "12.5px" } }, "Verwendete Gesetzestexte: ", ...r.laws.flatMap((l, i) => [i ? " · " : "", h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.z)])),
-  h("div.banner", icon("info"), h("div", DISCLAIMER))));
+Stütze dich NUR auf die mitgegebenen GESETZESTEXTE. Wenn sie die Frage nicht abdecken, sag das ehrlich und nenne, wo man nachfragt (Ordnungsamt, Jugendamt, IHK, Finanzamt, Anwalt). Erfinde keine Paragraphen, Urteile oder Zahlen. Keine verbindliche Rechtsberatung.`,input:`GESETZESTEXTE (Stand laut Quelle):
+${i.map(s=>`### ${s.z} – ${s.t} (Stand ${s.stand}, ${s.url})
+${s.text}`).join(`
 
-const howto = (title, text) => h("section.card.ki-empty", h("div.card-body", h("div.studio-ic", icon("book")), h("h3", title), h("p.faint", text),
-  h("div.ki-howto", h("div", h("b", "Kurz gesagt"), "Die Antwort in 1–3 Sätzen."), h("div", h("b", "Was das Gesetz sagt"), "Paragraph mit Link zum Nachlesen."),
-    h("div", h("b", "Was du tun solltest"), "Konkrete Schritte als Liste."), h("div", h("b", "Achtung / unklar"), "Was vom Bundesland oder Einzelfall abhängt."))));
-function frage() {
-  const out = h("div", howto("Stell deine Frage", "Tippe oben eine Frage ein oder nimm ein Beispiel. Die Antwort ist immer gleich aufgebaut:"));
-  const ta = h("textarea.input", { rows: 3, maxlength: 1500, "aria-label": "Rechtsfrage", placeholder: "z. B. „Dürfen 16-Jährige bis 1 Uhr auf meiner Party bleiben?“, „Brauche ich ein Impressum auf Instagram?“, „Darf ich Fotos von Gästen posten?“" });
-  const go = async () => {
-    if (ta.value.trim().length < 6) return toast("Bitte eine Frage eingeben.", "info");
-    out.replaceChildren(h("div.faint", h("span.spinner"), " Die KI liest die passenden Gesetze …"));
-    try { out.replaceChildren(answerView(await askLaw(ta.value.trim()))); } catch (e) { out.replaceChildren(h("div.banner.bad", errMsg(e))); }
-  };
-  const ex = ["Muttizettel – muss ich den annehmen?", "Darf ich an 16-Jährige Bier verkaufen?", "Brauche ich für meine Party-Website ein Impressum?", "Brauche ich einen Cookie-Banner?", "Muss ich ein Gewerbe anmelden, wenn ich regelmäßig Partys mache?", "Darf ich Fotos von Gästen auf Instagram posten?"];
-  return h("div.stack", h("section.card", h("div.card-body.stack", ta, h("div.row.wrap", { style: { gap: "6px" } }, ex.map((e) => h("button.chip", { type: "button", onclick: () => { ta.value = e; go(); } }, e))),
-    h("div.row", h("button.btn.primary", { onclick: go }, icon("sparkles"), "Fragen")))), out);
-}
+`)}
 
-function pruefen(ctx) {
-  const out = h("div", howto("Text oder Event prüfen", "Füge einen Text ein oder übernimm ein Event. Die KI prüft ihn gegen die passenden Gesetze und antwortet so:"));
-  const ta = h("textarea.input", { rows: 7, maxlength: 9000, "aria-label": "Text zum Prüfen", placeholder: "Text einfügen: Event-Beschreibung, Website-Text, Impressum, Hausordnung, Social-Post, Vertragsentwurf …" });
-  const sel = h("select.input", { "aria-label": "Event übernehmen", onchange: async (e) => {
-    const id = e.target.value; if (!id) return;
-    try {
-      const T = ctx.admin ? ["cc_events", "cc_event_items"] : ["nx_events", "nx_event_items"];
-      const [ev, items] = await Promise.all([q(sb.from(T[0]).select("*").eq("id", id).single()), q(sb.from(T[1]).select("kind,title,note,amount").eq("event_id", id).limit(200))]);
-      ta.value = [`EVENT: ${ev.name}`, `Datum: ${ev.event_date ? new Date(ev.event_date).toLocaleString("de-DE") : "?"}`, `Ort: ${ev.location || "?"}`, `Gäste/Plätze: ${ev.expected_guests ?? ev.capacity ?? "?"}`, `Beschreibung: ${ev.description || ""}`,
-        "Einträge:", ...items.map((i) => `- [${i.kind}] ${i.title}${i.note ? ` (${i.note.slice(0, 120)})` : ""}`)].join("\n").slice(0, 9000);
-    } catch (er) { toastErr(er); }
-  } }, h("option", { value: "" }, "– oder ein Event übernehmen –"));
-  q(sb.from(ctx.admin ? "cc_events" : "nx_events").select("id,name").order("event_date", { ascending: false }).limit(30)).then((l) => l.forEach((x) => sel.append(h("option", { value: x.id }, x.name)))).catch(() => {});
-  const go = async () => {
-    if (ta.value.trim().length < 20) return toast("Bitte Text einfügen oder ein Event wählen.", "info");
-    out.replaceChildren(h("div.faint", h("span.spinner"), " Die KI prüft …"));
-    try { out.replaceChildren(answerView(await askLaw("Prüfe den Text bzw. das Event auf rechtliche Probleme und fehlende Pflichtangaben (Jugendschutz, Alkohol, Impressum, Datenschutz, Fotos, Gewerbe/Steuer). Nenne jedes Problem mit Norm und konkreter Lösung.", ta.value))); }
-    catch (e) { out.replaceChildren(h("div.banner.bad", errMsg(e))); }
-  };
-  return h("div.stack", h("section.card", h("div.card-body.stack", sel, ta, h("div.row", h("button.btn.primary", { onclick: go }, icon("check"), "Rechtlich prüfen")))), out);
-}
+${n?`ZU PRÜFEN:
+${n.slice(0,9e3)}
 
-function formulare() {
-  const box = h("div");
-  const open = (f) => {
-    const key = `cc:form:${f.id}`;
-    let vals = {}; try { vals = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* */ }
-    const save = () => { try { localStorage.setItem(key, JSON.stringify(vals)); } catch { /* */ } };
-    const fields = f.fields.map(([k, label, type = "text", opts]) => {
-      const el = type === "area" ? h("textarea.input", { rows: 3, maxlength: 2000, oninput: (e) => { vals[k] = e.target.value; save(); } }, vals[k] || "")
-        : type === "select" ? h("select.input", { onchange: (e) => { vals[k] = e.target.value; save(); } }, opts.map((o) => h("option", { selected: vals[k] === o }, o)))
-          : type === "check" ? h("input", { type: "checkbox", checked: !!vals[k], onchange: (e) => { vals[k] = e.target.checked; save(); } })
-            : h("input.input", { type, value: vals[k] || "", maxlength: 200, oninput: (e) => { vals[k] = e.target.value; save(); } });
-      el.setAttribute("aria-label", label);
-      return type === "check" ? h("label.check", el, label) : h("div.field", h("label", label), el);
-    });
-    const outHtml = (blank) => f.render(blank ? {} : vals);
-    const prev = h("iframe.form-prev", { title: "Vorschau", sandbox: "" });
-    const upd = () => { prev.srcdoc = outHtml(false); };
-    setTimeout(upd, 0);
-    const dl = (blank) => { const a = h("a", { href: URL.createObjectURL(new Blob([outHtml(blank)], { type: "text/html" })), download: `${f.id}${blank ? "-leer" : ""}.html` }); document.body.append(a); a.click(); a.remove(); };
-    const print = (blank) => { const w = window.open("", "_blank"); if (!w) return toast("Pop-up blockiert – bitte „Herunterladen“ nutzen.", "info"); w.document.write(outHtml(blank)); w.document.close(); w.focus(); setTimeout(() => w.print(), 300); };
-    box.replaceChildren(h("section.card", h("div.card-head", h("h3", f.title), h("button.btn.ghost.sm", { onclick: () => box.replaceChildren(list) }, "← Alle Formulare")),
-      h("div.card-body.stack", h("p.muted", { style: { margin: 0 } }, f.desc),
-        h("div.form-split", h("div.stack", { style: { gap: "8px" }, oninput: () => setTimeout(upd, 0), onchange: () => setTimeout(upd, 0) }, fields), h("div", h("div.faint", { style: { fontSize: "12px", marginBottom: "4px" } }, "Vorschau – so wird es gedruckt"), prev)),
-        h("div.row.wrap", { style: { gap: "8px" } }, h("button.btn.primary", { onclick: () => print(false) }, icon("download"), "Ausgefüllt drucken / PDF"), h("button.btn", { onclick: () => dl(false) }, "Herunterladen"),
-          f.copy ? h("button.btn", { onclick: () => copyText(f.copy(vals)) }, icon("copy"), "Text kopieren") : null, h("button.btn.ghost", { onclick: () => print(true) }, "Leer drucken")),
-        h("div.faint", { style: { fontSize: "12.5px" } }, "Eingaben bleiben nur auf diesem Gerät. Vorlage – keine Rechtsberatung."))));
-  };
-  const list = h("div.grid.g-2", FORMS.map((f) => h("button.evw-opt", { type: "button", onclick: () => open(f) }, h("span.studio-ic", icon(f.icon || "edit")), h("span", h("b", f.title), h("small", f.desc)))));
-  box.append(list);
-  return box;
-}
-
-function gesetze() {
-  const listBox = h("div.list");
-  const draw = (term = "") => listBox.replaceChildren(...LAWS.filter((l) => !term || `${l.z} ${l.t} ${l.tags} ${l.text}`.toLowerCase().includes(term.toLowerCase())).map((l) =>
-    h("details.list-item", { style: { display: "block" } }, h("summary", h("b", l.z), " – ", l.t, h("span.faint", { style: { fontSize: "12px", marginLeft: "8px" } }, `Stand ${l.stand}`)),
-      h("p", { style: { whiteSpace: "pre-wrap", fontSize: "14px", lineHeight: 1.55 } }, l.text), h("a", { href: l.url, target: "_blank", rel: "noopener" }, "Vollständiger Text ↗"))));
-  draw();
-  return h("div.stack", h("p.faint", { style: { margin: 0, fontSize: "13px" } }, `Amtlicher Wortlaut (gekürzt auf die relevanten Absätze), abgerufen am ${LAWS_FETCHED}. Die KI nutzt diese Texte als Grundlage.`),
-    h("input.input", { placeholder: "Suchen: Alkohol, Impressum, Fotos …", "aria-label": "Gesetze durchsuchen", oninput: (e) => draw(e.target.value) }), listBox);
-}
-
-export async function rechtPage(sub = "", ctx = {}) {
-  const tab = TABS.some((t) => t[0] === sub) ? sub : "frage";
-  let body = { frage, pruefen, formulare, gesetze }[tab](ctx);
-  if (tab === "frage" || tab === "pruefen") {
-    body = kiLayout(body, modelCard(),
-      quickCard("Weiter mit", [["Formulare ausfüllen", () => { location.hash = "#/recht/formulare"; }, "Muttizettel, Foto-Einwilligung, Hausordnung"],
-        ["Gesetzestexte nachlesen", () => { location.hash = "#/recht/gesetze"; }, `${LAWS.length} Normen, Stand ${LAWS_FETCHED}`],
-        tab === "frage" ? ["Text prüfen lassen", () => { location.hash = "#/recht/pruefen"; }, "Event, Website-Text, Impressum"] : ["Frage stellen", () => { location.hash = "#/recht/frage"; }, "z. B. Jugendschutz, Impressum"]], "book"),
-      tipsCard("So arbeitet die KI hier", ["Sie sucht passende Paragraphen aus amtlichen Gesetzestexten heraus.", "Jede Antwort nennt die Norm mit Link zum Nachlesen.", "Deckt der Text die Frage nicht ab, sagt sie das und nennt eine Stelle zum Nachfragen.", DISCLAIMER], "check"));
-  }
-  const base = ctx.admin === undefined || ctx.adminRoute ? "#/recht" : "#/recht";
-  return h("div",
-    h("div.page-head", h("div", h("h1", "Recht & Formulare"), h("p.sub", "Rechtsfragen mit KI auf Basis aktueller Gesetzestexte, Events prüfen lassen, Formulare wie den Muttizettel direkt ausfüllen."))),
-    h("div.row.wrap", { style: { gap: "6px", marginBottom: "14px" } }, TABS.map(([k, t, ic]) => h("a.chip", { href: `${base}/${k}`, class: k === tab ? "on" : "" }, icon(ic), t))),
-    body);
-}
-
-export default async function ({ args }) {
-  let admin = true;
-  try { const { data } = await sb.rpc("cc_is_admin"); admin = data === true; } catch { /* */ }
-  return rechtPage(args?.[0] || "", { admin, adminRoute: true });
-}
+`:""}FRAGE: ${a}`})).text,laws:i}}const F=a=>e("section.card",e("div.card-body.stack",{style:{gap:"10px"}},e("div.md",D(a.text)),e("div.faint",{style:{fontSize:"12.5px"}},"Verwendete Gesetzestexte: ",...a.laws.flatMap((n,i)=>[i?" · ":"",e("a",{href:n.url,target:"_blank",rel:"noopener"},n.z)])),e("div.banner",p("info"),e("div",$)))),A=(a,n)=>e("section.card.ki-empty",e("div.card-body",e("div.studio-ic",p("book")),e("h3",a),e("p.faint",n),e("div.ki-howto",e("div",e("b","Kurz gesagt"),"Die Antwort in 1–3 Sätzen."),e("div",e("b","Was das Gesetz sagt"),"Paragraph mit Link zum Nachlesen."),e("div",e("b","Was du tun solltest"),"Konkrete Schritte als Liste."),e("div",e("b","Achtung / unklar"),"Was vom Bundesland oder Einzelfall abhängt."))));function J(){const a=e("div",A("Stell deine Frage","Tippe oben eine Frage ein oder nimm ein Beispiel. Die Antwort ist immer gleich aufgebaut:")),n=e("textarea.input",{rows:3,maxlength:1500,"aria-label":"Rechtsfrage",placeholder:"z. B. „Dürfen 16-Jährige bis 1 Uhr auf meiner Party bleiben?“, „Brauche ich ein Impressum auf Instagram?“, „Darf ich Fotos von Gästen posten?“"}),i=async()=>{if(n.value.trim().length<6)return w("Bitte eine Frage eingeben.","info");a.replaceChildren(e("div.faint",e("span.spinner")," Die KI liest die passenden Gesetze …"));try{a.replaceChildren(F(await T(n.value.trim())))}catch(s){a.replaceChildren(e("div.banner.bad",z(s)))}};return e("div.stack",e("section.card",e("div.card-body.stack",n,e("div.row.wrap",{style:{gap:"6px"}},["Muttizettel – muss ich den annehmen?","Darf ich an 16-Jährige Bier verkaufen?","Brauche ich für meine Party-Website ein Impressum?","Brauche ich einen Cookie-Banner?","Muss ich ein Gewerbe anmelden, wenn ich regelmäßig Partys mache?","Darf ich Fotos von Gästen auf Instagram posten?"].map(s=>e("button.chip",{type:"button",onclick:()=>{n.value=s,i()}},s))),e("div.row",e("button.btn.primary",{onclick:i},p("sparkles"),"Fragen")))),a)}function H(a){const n=e("div",A("Text oder Event prüfen","Füge einen Text ein oder übernimm ein Event. Die KI prüft ihn gegen die passenden Gesetze und antwortet so:")),i=e("textarea.input",{rows:7,maxlength:9e3,"aria-label":"Text zum Prüfen",placeholder:"Text einfügen: Event-Beschreibung, Website-Text, Impressum, Hausordnung, Social-Post, Vertragsentwurf …"}),t=e("select.input",{"aria-label":"Event übernehmen",onchange:async r=>{const c=r.target.value;if(c)try{const m=a.admin?["cc_events","cc_event_items"]:["nx_events","nx_event_items"],[d,f]=await Promise.all([k(b.from(m[0]).select("*").eq("id",c).single()),k(b.from(m[1]).select("kind,title,note,amount").eq("event_id",c).limit(200))]);i.value=[`EVENT: ${d.name}`,`Datum: ${d.event_date?new Date(d.event_date).toLocaleString("de-DE"):"?"}`,`Ort: ${d.location||"?"}`,`Gäste/Plätze: ${d.expected_guests??d.capacity??"?"}`,`Beschreibung: ${d.description||""}`,"Einträge:",...f.map(h=>`- [${h.kind}] ${h.title}${h.note?` (${h.note.slice(0,120)})`:""}`)].join(`
+`).slice(0,9e3)}catch(m){I(m)}}},e("option",{value:""},"– oder ein Event übernehmen –"));return k(b.from(a.admin?"cc_events":"nx_events").select("id,name").order("event_date",{ascending:!1}).limit(30)).then(r=>r.forEach(c=>t.append(e("option",{value:c.id},c.name)))).catch(()=>{}),e("div.stack",e("section.card",e("div.card-body.stack",t,i,e("div.row",e("button.btn.primary",{onclick:async()=>{if(i.value.trim().length<20)return w("Bitte Text einfügen oder ein Event wählen.","info");n.replaceChildren(e("div.faint",e("span.spinner")," Die KI prüft …"));try{n.replaceChildren(F(await T("Prüfe den Text bzw. das Event auf rechtliche Probleme und fehlende Pflichtangaben (Jugendschutz, Alkohol, Impressum, Datenschutz, Fotos, Gewerbe/Steuer). Nenne jedes Problem mit Norm und konkreter Lösung.",i.value)))}catch(r){n.replaceChildren(e("div.banner.bad",z(r)))}}},p("check"),"Rechtlich prüfen")))),n)}function M(){const a=e("div"),n=t=>{const s=`cc:form:${t.id}`;let r={};try{r=JSON.parse(localStorage.getItem(s))||{}}catch{}const c=()=>{try{localStorage.setItem(s,JSON.stringify(r))}catch{}},m=t.fields.map(([o,l,g="text",G])=>{const v=g==="area"?e("textarea.input",{rows:3,maxlength:2e3,oninput:u=>{r[o]=u.target.value,c()}},r[o]||""):g==="select"?e("select.input",{onchange:u=>{r[o]=u.target.value,c()}},G.map(u=>e("option",{selected:r[o]===u},u))):g==="check"?e("input",{type:"checkbox",checked:!!r[o],onchange:u=>{r[o]=u.target.checked,c()}}):e("input.input",{type:g,value:r[o]||"",maxlength:200,oninput:u=>{r[o]=u.target.value,c()}});return v.setAttribute("aria-label",l),g==="check"?e("label.check",v,l):e("div.field",e("label",l),v)}),d=o=>t.render(o?{}:r),f=e("iframe.form-prev",{title:"Vorschau",sandbox:""}),h=()=>{f.srcdoc=d(!1)};setTimeout(h,0);const B=o=>{const l=e("a",{href:URL.createObjectURL(new Blob([d(o)],{type:"text/html"})),download:`${t.id}${o?"-leer":""}.html`});document.body.append(l),l.click(),l.remove()},x=o=>{const l=window.open("","_blank");if(!l)return w("Pop-up blockiert – bitte „Herunterladen“ nutzen.","info");l.document.write(d(o)),l.document.close(),l.focus(),setTimeout(()=>l.print(),300)};a.replaceChildren(e("section.card",e("div.card-head",e("h3",t.title),e("button.btn.ghost.sm",{onclick:()=>a.replaceChildren(i)},"← Alle Formulare")),e("div.card-body.stack",e("p.muted",{style:{margin:0}},t.desc),e("div.form-split",e("div.stack",{style:{gap:"8px"},oninput:()=>setTimeout(h,0),onchange:()=>setTimeout(h,0)},m),e("div",e("div.faint",{style:{fontSize:"12px",marginBottom:"4px"}},"Vorschau – so wird es gedruckt"),f)),e("div.row.wrap",{style:{gap:"8px"}},e("button.btn.primary",{onclick:()=>x(!1)},p("download"),"Ausgefüllt drucken / PDF"),e("button.btn",{onclick:()=>B(!1)},"Herunterladen"),t.copy?e("button.btn",{onclick:()=>P(t.copy(r))},p("copy"),"Text kopieren"):null,e("button.btn.ghost",{onclick:()=>x(!0)},"Leer drucken")),e("div.faint",{style:{fontSize:"12.5px"}},"Eingaben bleiben nur auf diesem Gerät. Vorlage – keine Rechtsberatung."))))},i=e("div.grid.g-2",C.map(t=>e("button.evw-opt",{type:"button",onclick:()=>n(t)},e("span.studio-ic",p(t.icon||"edit")),e("span",e("b",t.title),e("small",t.desc)))));return a.append(i),a}function V(){const a=e("div.list"),n=(i="")=>a.replaceChildren(...y.filter(t=>!i||`${t.z} ${t.t} ${t.tags} ${t.text}`.toLowerCase().includes(i.toLowerCase())).map(t=>e("details.list-item",{style:{display:"block"}},e("summary",e("b",t.z)," – ",t.t,e("span.faint",{style:{fontSize:"12px",marginLeft:"8px"}},`Stand ${t.stand}`)),e("p",{style:{whiteSpace:"pre-wrap",fontSize:"14px",lineHeight:1.55}},t.text),e("a",{href:t.url,target:"_blank",rel:"noopener"},"Vollständiger Text ↗"))));return n(),e("div.stack",e("p.faint",{style:{margin:0,fontSize:"13px"}},`Amtlicher Wortlaut (gekürzt auf die relevanten Absätze), abgerufen am ${S}. Die KI nutzt diese Texte als Grundlage.`),e("input.input",{placeholder:"Suchen: Alkohol, Impressum, Fotos …","aria-label":"Gesetze durchsuchen",oninput:i=>n(i.target.value)}),a)}export async function rechtPage(a="",n={}){const i=E.some(r=>r[0]===a)?a:"frage";let t={frage:J,pruefen:H,formulare:M,gesetze:V}[i](n);(i==="frage"||i==="pruefen")&&(t=R(t,W(),N("Weiter mit",[["Formulare ausfüllen",()=>{location.hash="#/recht/formulare"},"Muttizettel, Foto-Einwilligung, Hausordnung"],["Gesetzestexte nachlesen",()=>{location.hash="#/recht/gesetze"},`${y.length} Normen, Stand ${S}`],i==="frage"?["Text prüfen lassen",()=>{location.hash="#/recht/pruefen"},"Event, Website-Text, Impressum"]:["Frage stellen",()=>{location.hash="#/recht/frage"},"z. B. Jugendschutz, Impressum"]],"book"),K("So arbeitet die KI hier",["Sie sucht passende Paragraphen aus amtlichen Gesetzestexten heraus.","Jede Antwort nennt die Norm mit Link zum Nachlesen.","Deckt der Text die Frage nicht ab, sagt sie das und nennt eine Stelle zum Nachfragen.",$],"check")));const s=(n.admin===void 0||n.adminRoute,"#/recht");return e("div",e("div.page-head",e("div",e("h1","Recht & Formulare"),e("p.sub","Rechtsfragen mit KI auf Basis aktueller Gesetzestexte, Events prüfen lassen, Formulare wie den Muttizettel direkt ausfüllen."))),e("div.row.wrap",{style:{gap:"6px",marginBottom:"14px"}},E.map(([r,c,m])=>e("a.chip",{href:`${s}/${r}`,class:r===i?"on":""},p(m),c))),t)}export default async function({args:a}){let n=!0;try{const{data:i}=await b.rpc("cc_is_admin");n=i===!0}catch{}return rechtPage(a?.[0]||"",{admin:n,adminRoute:!0})}

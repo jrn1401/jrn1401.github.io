@@ -588,7 +588,7 @@
         "pnpm check grün"
       ],
       "output": "PR im Repo jrn1401/creator-suite mit Statusbegriffen.",
-      "limits": "Windows-Verhalten nur auf JARON-DESKTOP2 prüfbar."
+      "limits": "Windows-Verhalten nur auf dem echten PC prüfbar."
     },
     {
       "id": "drawing-wissensgraph",

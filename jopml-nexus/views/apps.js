@@ -1,146 +1,14 @@
-// App-Zentrale: alle eigenen Apps (Creator Suite, Makro-Launcher, …) an einem Ort.
-// Übersicht mit Status/Heartbeat, Detailseite mit Kennzahlen, Prozessen, Befehlen, Logs, Daten, Schlüsseln und Einbau.
-// Lesen per RLS (nur eigene Zeilen), Schreiben nur über die RPCs nx_app_* (prüfen den Besitzer).
-import { sb, q, rpc } from "../lib/api.js";
-import { CONFIG } from "../config.js";
-import { h, icon, clear, fmtAgo, fmtDateTime, fmtNum, empty, stat, toast, toastErr, modal, confirmDialog, formModal, copyText } from "../lib/ui.js";
-import { sparkline } from "../lib/charts.js";
+import{sb as h,q as b,rpc as f}from"../lib/api.js";import{CONFIG as Z}from"../config.js";import{h as e,icon as p,clear as B,fmtAgo as x,fmtDateTime as T,fmtNum as g,empty as Q,stat as y,toast as w,toastErr as S,modal as L,confirmDialog as E,formModal as D,copyText as ee}from"../lib/ui.js";import{sparkline as ne}from"../lib/charts.js";const j=`${Z.supabaseUrl}/functions/v1/nx-apps`,W="https://jrn1401.github.io/jopml-nexus/sdk/nexus-app.js",H="https://jrn1401.github.io/jopml-nexus/sdk/nexus_app.py",F=[["heartbeat","Heartbeat, Kennzahlen, Prozesse"],["logs","Logs senden"],["data","Daten speichern"],["commands","Befehle empfangen"]],te={debug:["Debug","idle"],info:["Info","ok"],warn:["Warnung","warn"],error:["Fehler","bad"]},ie={offen:["Wartet","b-idle"],abgeholt:["Läuft","b-pri"],ok:["Erledigt","b-ok"],fehler:["Fehler","b-bad"],abgelehnt:["Abgelehnt","b-warn"],abgelaufen:["Abgelaufen","b-idle"],abgebrochen:["Abgebrochen","b-idle"]};let A="overview",I="prompt",q="all",K="";export function liveStatus(n){return n.last_seen?Date.now()-new Date(n.last_seen).getTime()>Math.max((n.poll_seconds||30)*3,90)*1e3||n.status==="offline"?{key:"offline",label:"Offline",cls:"b-bad",dot:"bad"}:n.status==="fehler"?{key:"fehler",label:"Fehler",cls:"b-bad",dot:"bad"}:n.status==="warnung"?{key:"warnung",label:"Warnung",cls:"b-warn",dot:"warn"}:{key:"online",label:"Online",cls:"b-ok",dot:"ok"}:{key:"neu",label:"Noch nicht verbunden",cls:"b-idle",dot:"idle"}}const V=n=>{const t=liveStatus(n);return e("span.badge",{class:t.cls},t.label)};export default async function ae({args:n}){return n?.[0]?pe(n[0]):se()}async function se(){const n=new Date(Date.now()-864e5).toISOString(),[t,i,a]=await Promise.all([b(h.from("nx_apps").select("id,name,description,status,status_text,version,platform,host,capabilities,metrics,processes,poll_seconds,last_seen,calibrated_at,created_at").order("name")),b(h.from("nx_app_logs").select("app_id").eq("level","error").gt("at",n).limit(1e3)),b(h.from("nx_app_commands").select("app_id").in("status",["offen","abgeholt"]).limit(1e3))]),d=J(i),o=J(a),c=t.filter(l=>["online","warnung"].includes(liveStatus(l).key)).length,s=e("div.page-head",e("div",e("h1","Apps"),e("p","Alle verbundenen Apps an einem Ort: Status, Prozesse, Logs, Daten und Befehle.")),e("div.row",e("button.btn.primary",{onclick:()=>M()},p("plus"),"App verbinden")));return t.length?e("div.stack",{style:{gap:"16px"}},s,e("div.grid",{style:{gridTemplateColumns:"repeat(auto-fill, minmax(min(100%, 190px), 1fr))"}},y("Apps",g(t.length),{ic:"box"}),y("Online",`${c} / ${t.length}`,{ic:"activity",sub:t.length-c?`${t.length-c} offline oder neu`:"alle erreichbar"}),y("Fehler (24 h)",g(i.length),{ic:"alert",sub:i.length?"in den Logs":"keine"}),y("Offene Befehle",g(a.length),{ic:"terminal"})),e("div.grid",{style:{gridTemplateColumns:"repeat(auto-fill, minmax(min(100%, 320px), 1fr))"}},t.map(l=>re(l,d[l.id]||0,o[l.id]||0))),U(!0)):e("div",s,e("div.card",Q("box","Noch keine App verbunden","Lege eine App an. Du bekommst einen Verbindungsschlüssel und einen fertigen Einbau-Prompt für Claude Code. Sobald die App läuft, meldet sie sich hier und zeigt, was sie kann.",e("button.btn.primary",{onclick:()=>M()},p("plus"),"Erste App verbinden"))),U())}const J=n=>n.reduce((t,i)=>(t[i.app_id]=(t[i.app_id]||0)+1,t),{});function re(n,t,i){const a=n.capabilities||{},d=Object.entries(n.metrics||{}).filter(([,o])=>typeof o=="number"||typeof o=="string").slice(0,3);return e("a.card",{href:`#/apps/${n.id}`,style:{display:"block",padding:"16px",textDecoration:"none",color:"inherit"}},e("div.row.between",e("div.row",{style:{gap:"10px",minWidth:0}},e("span.dot",{class:liveStatus(n).dot}),e("strong.ellipsis",n.name)),V(n)),e("div.faint",{style:{fontSize:"12.5px",marginTop:"6px"}},[n.last_seen?`Heartbeat ${x(n.last_seen)}`:"Wartet auf die erste Anmeldung",n.version?`v${n.version}`:null,n.platform].filter(Boolean).join(" · ")),n.status_text?e("div.muted",{style:{fontSize:"12.5px",marginTop:"6px"}},n.status_text):null,d.length?e("div.row",{style:{gap:"14px",marginTop:"10px",flexWrap:"wrap"}},d.map(([o,c])=>e("div",e("div.faint",{style:{fontSize:"11px"}},o),e("strong",typeof c=="number"?g(c):String(c).slice(0,24))))):null,e("div.row",{style:{gap:"12px",marginTop:"10px",fontSize:"12px",flexWrap:"wrap"}},e("span.muted",p("terminal"),` ${(a.commands||[]).length} Befehle`),e("span.muted",p("cpu"),` ${(n.processes||[]).length} Prozesse`),t?e("span",{style:{color:"var(--bad)"}},p("alert"),` ${t} Fehler/24 h`):null,i?e("span.muted",p("clock"),` ${i} offen`):null))}function U(n=!1){const t=e("ol",{style:{margin:"0",paddingLeft:"20px",lineHeight:1.7,fontSize:"13.5px"}},e("li",e("b","App anlegen")," – du bekommst einen Verbindungsschlüssel (",e("code","nxk_…"),"). Er wird nur einmal angezeigt und nur als Hash gespeichert."),e("li",e("b","Einbauen")," – den Einbau-Prompt in Claude Code einfügen oder das SDK (JavaScript/Python) selbst einbinden."),e("li",e("b","Kalibrieren")," – beim Start meldet die App, was sie kann: Befehle, Kennzahlen, Daten. Nexus passt die Ansicht daran an."),e("li",e("b","Steuern")," – hier siehst du Heartbeat, Prozesse, Logs und Daten und schickst Befehle. Die App holt sie beim nächsten Heartbeat ab."),e("li",e("b","Sicher")," – Sitzungs-Tokens gelten 24 h und erneuern sich selbst; der Verbindungsschlüssel rotiert alle 30 Tage, wenn die App ihn speichern darf. Widerrufen geht jederzeit."));return n?e("details.card",{style:{padding:"14px 16px"}},e("summary",{style:{cursor:"pointer",fontWeight:600}},"So funktioniert die App-Zentrale"),e("div",{style:{marginTop:"10px"}},t)):e("section.card",e("div.card-head",e("h3","So funktioniert es")),e("div.card-body",t))}function M(){D("App verbinden",[{name:"name",label:"Name",required:!0,placeholder:"z. B. Creator Suite",max:80},{name:"description",label:"Beschreibung",type:"textarea",rows:2,max:500,ai:!1},...F.map(([n,t])=>({name:"s_"+n,label:`Recht: ${t}`,type:"checkbox",value:!0})),{name:"auto",label:"Verbindungsschlüssel automatisch rotieren (alle 30 Tage, wenn die App ihn speichern darf)",type:"checkbox",value:!0}],async n=>{const t=F.map(([a])=>a).filter(a=>n["s_"+a]);if(!t.length)throw new Error("Mindestens ein Recht auswählen");const i=await f("nx_app_create",{p_name:n.name,p_description:n.description||null,p_scopes:t,p_auto_rotate:!!n.auto});R({id:i.app_id,name:n.name},i.key,()=>{location.hash=`#/apps/${i.app_id}`})},{submit:"Schlüssel erzeugen"})}function R(n,t,i){const a=L(`Verbindungsschlüssel für ${n.name}`,e("div.stack",{style:{gap:"12px"}},e("div.banner.warn",p("lock"),e("div",e("b","Nur jetzt sichtbar. "),"Nexus speichert nur einen Hash. Kopiere den Schlüssel oder den Einbau-Prompt jetzt. Verloren? Einfach einen neuen erzeugen.")),z("Schlüssel",t),X(n,t)),{wide:!0,onClose:i,foot:[e("button.btn.primary",{onclick:()=>a.close()},"Fertig")]})}function z(n,t){return e("div",e("div.row.between",{style:{marginBottom:"6px"}},e("strong",{style:{fontSize:"13px"}},n),e("button.btn.sm",{onclick:()=>ee(t)},p("copy"),"Kopieren")),e("pre.code",{style:{maxHeight:"320px",overflow:"auto"}},t))}function X(n,t){const i=t||"nxk_…  (unter „Schlüssel“ einen neuen erzeugen – er wird nur einmal angezeigt)",a=[["prompt","Prompt für Claude Code",()=>le(n,i)],["js","JavaScript",()=>oe()],["py","Python",()=>de()],["env",".env",()=>`NEXUS_APP_KEY=${i}
+`],["curl","Test mit curl",()=>ce(i)]],d=e("div"),o=e("div.tabs"),c=s=>{I=s,o.querySelectorAll("button").forEach(r=>r.classList.toggle("on",r.dataset.id===s));const l=a.find(r=>r[0]===s);B(d,z(l[1],l[2]()))};return a.forEach(([s,l])=>o.append(e("button",{type:"button",dataset:{id:s},onclick:()=>c(s)},l))),c(I),e("div",o,d)}function le(n,t){return`Verbinde diese App mit meiner App-Zentrale in JOPML Nexus, damit ich sie von dort überwachen und steuern kann.
 
-const API = `${CONFIG.supabaseUrl}/functions/v1/nx-apps`;
-const SDK_JS = "https://jrn1401.github.io/jopml-nexus/sdk/nexus-app.js";
-const SDK_PY = "https://jrn1401.github.io/jopml-nexus/sdk/nexus_app.py";
-const SCOPES = [["heartbeat", "Heartbeat, Kennzahlen, Prozesse"], ["logs", "Logs senden"], ["data", "Daten speichern"], ["commands", "Befehle empfangen"]];
-const LEVEL = { debug: ["Debug", "idle"], info: ["Info", "ok"], warn: ["Warnung", "warn"], error: ["Fehler", "bad"] };
-const CMD_STATUS = { offen: ["Wartet", "b-idle"], abgeholt: ["Läuft", "b-pri"], ok: ["Erledigt", "b-ok"], fehler: ["Fehler", "b-bad"], abgelehnt: ["Abgelehnt", "b-warn"], abgelaufen: ["Abgelaufen", "b-idle"], abgebrochen: ["Abgebrochen", "b-idle"] };
-let lastTab = "overview", embedTab = "prompt", logLevel = "all", logText = "";
-
-export function liveStatus(a) {
-  if (!a.last_seen) return { key: "neu", label: "Noch nicht verbunden", cls: "b-idle", dot: "idle" };
-  const stale = Date.now() - new Date(a.last_seen).getTime() > Math.max((a.poll_seconds || 30) * 3, 90) * 1000;
-  if (stale || a.status === "offline") return { key: "offline", label: "Offline", cls: "b-bad", dot: "bad" };
-  if (a.status === "fehler") return { key: "fehler", label: "Fehler", cls: "b-bad", dot: "bad" };
-  if (a.status === "warnung") return { key: "warnung", label: "Warnung", cls: "b-warn", dot: "warn" };
-  return { key: "online", label: "Online", cls: "b-ok", dot: "ok" };
-}
-const badgeFor = (a) => { const s = liveStatus(a); return h("span.badge", { class: s.cls }, s.label); };
-
-export default async function appsView({ args }) {
-  return args?.[0] ? detail(args[0]) : list();
-}
-
-// ---------------- Übersicht ----------------
-async function list() {
-  const since = new Date(Date.now() - 86400_000).toISOString();
-  const [apps, errs, open] = await Promise.all([
-    q(sb.from("nx_apps").select("id,name,description,status,status_text,version,platform,host,capabilities,metrics,processes,poll_seconds,last_seen,calibrated_at,created_at").order("name")),
-    q(sb.from("nx_app_logs").select("app_id").eq("level", "error").gt("at", since).limit(1000)),
-    q(sb.from("nx_app_commands").select("app_id").in("status", ["offen", "abgeholt"]).limit(1000)),
-  ]);
-  const errBy = count(errs), openBy = count(open);
-  const online = apps.filter((a) => ["online", "warnung"].includes(liveStatus(a).key)).length;
-  const head = h("div.page-head", h("div", h("h1", "Apps"), h("p", "Alle verbundenen Apps an einem Ort: Status, Prozesse, Logs, Daten und Befehle.")),
-    h("div.row", h("button.btn.primary", { onclick: () => createApp() }, icon("plus"), "App verbinden")));
-  if (!apps.length) {
-    return h("div", head, h("div.card", empty("box", "Noch keine App verbunden",
-      "Lege eine App an. Du bekommst einen Verbindungsschlüssel und einen fertigen Einbau-Prompt für Claude Code. Sobald die App läuft, meldet sie sich hier und zeigt, was sie kann.",
-      h("button.btn.primary", { onclick: () => createApp() }, icon("plus"), "Erste App verbinden"))), howItWorks());
-  }
-  return h("div.stack", { style: { gap: "16px" } }, head,
-    h("div.grid", { style: { gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 190px), 1fr))" } },
-      stat("Apps", fmtNum(apps.length), { ic: "box" }),
-      stat("Online", `${online} / ${apps.length}`, { ic: "activity", sub: apps.length - online ? `${apps.length - online} offline oder neu` : "alle erreichbar" }),
-      stat("Fehler (24 h)", fmtNum(errs.length), { ic: "alert", sub: errs.length ? "in den Logs" : "keine" }),
-      stat("Offene Befehle", fmtNum(open.length), { ic: "terminal" })),
-    h("div.grid", { style: { gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))" } }, apps.map((a) => appCard(a, errBy[a.id] || 0, openBy[a.id] || 0))),
-    howItWorks(true));
-}
-const count = (rows) => rows.reduce((m, r) => ((m[r.app_id] = (m[r.app_id] || 0) + 1), m), {});
-
-function appCard(a, errs, open) {
-  const caps = a.capabilities || {};
-  const m = Object.entries(a.metrics || {}).filter(([, v]) => typeof v === "number" || typeof v === "string").slice(0, 3);
-  return h("a.card", { href: `#/apps/${a.id}`, style: { display: "block", padding: "16px", textDecoration: "none", color: "inherit" } },
-    h("div.row.between", h("div.row", { style: { gap: "10px", minWidth: 0 } }, h("span.dot", { class: liveStatus(a).dot }), h("strong.ellipsis", a.name)), badgeFor(a)),
-    h("div.faint", { style: { fontSize: "12.5px", marginTop: "6px" } },
-      [a.last_seen ? `Heartbeat ${fmtAgo(a.last_seen)}` : "Wartet auf die erste Anmeldung", a.version ? `v${a.version}` : null, a.platform].filter(Boolean).join(" · ")),
-    a.status_text ? h("div.muted", { style: { fontSize: "12.5px", marginTop: "6px" } }, a.status_text) : null,
-    m.length ? h("div.row", { style: { gap: "14px", marginTop: "10px", flexWrap: "wrap" } }, m.map(([k, v]) => h("div", h("div.faint", { style: { fontSize: "11px" } }, k), h("strong", typeof v === "number" ? fmtNum(v) : String(v).slice(0, 24))))) : null,
-    h("div.row", { style: { gap: "12px", marginTop: "10px", fontSize: "12px", flexWrap: "wrap" } },
-      h("span.muted", icon("terminal"), ` ${(caps.commands || []).length} Befehle`),
-      h("span.muted", icon("cpu"), ` ${(a.processes || []).length} Prozesse`),
-      errs ? h("span", { style: { color: "var(--bad)" } }, icon("alert"), ` ${errs} Fehler/24 h`) : null,
-      open ? h("span.muted", icon("clock"), ` ${open} offen`) : null));
-}
-
-function howItWorks(collapsed = false) {
-  const body = h("ol", { style: { margin: "0", paddingLeft: "20px", lineHeight: 1.7, fontSize: "13.5px" } },
-    h("li", h("b", "App anlegen"), " – du bekommst einen Verbindungsschlüssel (", h("code", "nxk_…"), "). Er wird nur einmal angezeigt und nur als Hash gespeichert."),
-    h("li", h("b", "Einbauen"), " – den Einbau-Prompt in Claude Code einfügen oder das SDK (JavaScript/Python) selbst einbinden."),
-    h("li", h("b", "Kalibrieren"), " – beim Start meldet die App, was sie kann: Befehle, Kennzahlen, Daten. Nexus passt die Ansicht daran an."),
-    h("li", h("b", "Steuern"), " – hier siehst du Heartbeat, Prozesse, Logs und Daten und schickst Befehle. Die App holt sie beim nächsten Heartbeat ab."),
-    h("li", h("b", "Sicher"), " – Sitzungs-Tokens gelten 24 h und erneuern sich selbst; der Verbindungsschlüssel rotiert alle 30 Tage, wenn die App ihn speichern darf. Widerrufen geht jederzeit."));
-  return collapsed ? h("details.card", { style: { padding: "14px 16px" } }, h("summary", { style: { cursor: "pointer", fontWeight: 600 } }, "So funktioniert die App-Zentrale"), h("div", { style: { marginTop: "10px" } }, body))
-    : h("section.card", h("div.card-head", h("h3", "So funktioniert es")), h("div.card-body", body));
-}
-
-// ---------------- Neue App ----------------
-function createApp() {
-  formModal("App verbinden", [
-    { name: "name", label: "Name", required: true, placeholder: "z. B. Creator Suite", max: 80 },
-    { name: "description", label: "Beschreibung", type: "textarea", rows: 2, max: 500, ai: false },
-    ...SCOPES.map(([k, t]) => ({ name: "s_" + k, label: `Recht: ${t}`, type: "checkbox", value: true })),
-    { name: "auto", label: "Verbindungsschlüssel automatisch rotieren (alle 30 Tage, wenn die App ihn speichern darf)", type: "checkbox", value: true },
-  ], async (v) => {
-    const scopes = SCOPES.map(([k]) => k).filter((k) => v["s_" + k]);
-    if (!scopes.length) throw new Error("Mindestens ein Recht auswählen");
-    const r = await rpc("nx_app_create", { p_name: v.name, p_description: v.description || null, p_scopes: scopes, p_auto_rotate: !!v.auto });
-    showKey({ id: r.app_id, name: v.name }, r.key, () => { location.hash = `#/apps/${r.app_id}`; });
-  }, { submit: "Schlüssel erzeugen" });
-}
-
-// Zeigt einen frisch erzeugten Schlüssel genau einmal – mit Einbau-Prompt und Code
-function showKey(app, key, after) {
-  const m = modal(`Verbindungsschlüssel für ${app.name}`, h("div.stack", { style: { gap: "12px" } },
-    h("div.banner.warn", icon("lock"), h("div", h("b", "Nur jetzt sichtbar. "), "Nexus speichert nur einen Hash. Kopiere den Schlüssel oder den Einbau-Prompt jetzt. Verloren? Einfach einen neuen erzeugen.")),
-    codeBlock("Schlüssel", key),
-    embedTabs(app, key)), {
-    wide: true, onClose: after,
-    foot: [h("button.btn.primary", { onclick: () => m.close() }, "Fertig")],
-  });
-}
-
-function codeBlock(title, text) {
-  return h("div", h("div.row.between", { style: { marginBottom: "6px" } }, h("strong", { style: { fontSize: "13px" } }, title),
-    h("button.btn.sm", { onclick: () => copyText(text) }, icon("copy"), "Kopieren")), h("pre.code", { style: { maxHeight: "320px", overflow: "auto" } }, text));
-}
-
-function embedTabs(app, key) {
-  const k = key || "nxk_…  (unter „Schlüssel“ einen neuen erzeugen – er wird nur einmal angezeigt)";
-  const tabs = [["prompt", "Prompt für Claude Code", () => claudePrompt(app, k)], ["js", "JavaScript", () => jsSnippet()], ["py", "Python", () => pySnippet()], ["env", ".env", () => `NEXUS_APP_KEY=${k}\n`], ["curl", "Test mit curl", () => curlSnippet(k)]];
-  const box = h("div");
-  const bar = h("div.tabs");
-  const show = (id) => {
-    embedTab = id;
-    bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
-    const t = tabs.find((x) => x[0] === id);
-    clear(box, codeBlock(t[1], t[2]()));
-  };
-  tabs.forEach(([id, label]) => bar.append(h("button", { type: "button", dataset: { id }, onclick: () => show(id) }, label)));
-  show(embedTab);
-  return h("div", bar, box);
-}
-
-function claudePrompt(app, key) {
-  return `Verbinde diese App mit meiner App-Zentrale in JOPML Nexus, damit ich sie von dort überwachen und steuern kann.
-
-App in Nexus: ${app.name}${app.id ? ` (ID ${app.id})` : ""}
-API: ${API}
-Verbindungsschlüssel: ${key}
+App in Nexus: ${n.name}${n.id?` (ID ${n.id})`:""}
+API: ${j}
+Verbindungsschlüssel: ${t}
 
 1. Schlüssel sicher ablegen: als Umgebungsvariable NEXUS_APP_KEY (z. B. in .env, die in .gitignore steht, oder im Secret-Speicher der Plattform). Nie in Code, Repo, Logs oder Fehlermeldungen schreiben.
 2. SDK einbinden (keine Abhängigkeiten):
-   - JavaScript/TypeScript: ${SDK_JS} ins Projekt kopieren (z. B. src/lib/nexus-app.js)
-   - Python: ${SDK_PY} ins Projekt kopieren
+   - JavaScript/TypeScript: ${W} ins Projekt kopieren (z. B. src/lib/nexus-app.js)
+   - Python: ${H} ins Projekt kopieren
    - andere Sprachen: die HTTP-API unten direkt nutzen.
 3. Kalibrieren: Untersuche den Code und melde beim Start (connect) alles, was ich in Nexus sehen und steuern soll:
    - commands: die wichtigsten sicheren Aktionen der App (z. B. Dienst neu starten, Cache leeren, Job starten/stoppen, Wartungsmodus) mit Beschreibung und Parametern ({name: {type: string|number|boolean|json, required, description, options}}). Riskante Aktionen mit danger: true. Keine Befehle, die beliebigen Code, Shell-Befehle oder Dateipfade von außen ausführen.
@@ -151,7 +19,7 @@ Verbindungsschlüssel: ${key}
 5. Status: setStatus("warnung" | "fehler", "kurzer Grund") bei Problemen, sonst "online". Beim Beenden stop() aufrufen.
 6. Rotation: Wenn die App eine Datei schreiben darf, saveKey (JS) bzw. key_file (Python) auf z. B. .nexus-key setzen (in .gitignore). Dann erneuert Nexus den Verbindungsschlüssel alle 30 Tage automatisch.
 7. Robustheit: Ist Nexus nicht erreichbar, läuft die App normal weiter (das SDK wiederholt mit Backoff). Die Nexus-Anbindung darf den Start nie blockieren oder abbrechen.
-8. Test: App starten. In Nexus unter Apps → ${app.name} muss sie „Online“ sein, Kennzahlen und Prozesse zeigen, und der Befehl „ping“ muss mit „Erledigt“ beantwortet werden.
+8. Test: App starten. In Nexus unter Apps → ${n.name} muss sie „Online“ sein, Kennzahlen und Prozesse zeigen, und der Befehl „ping“ muss mit „Erledigt“ beantwortet werden.
 
 HTTP-API (alle Antworten JSON, Fehler als {error, code}):
 - POST /connect        Authorization: Bearer <nxk_…>  Body {"manifest": {version, platform, host, poll_seconds, commands, metrics, data}, "can_store_key": bool}
@@ -163,11 +31,7 @@ HTTP-API (alle Antworten JSON, Fehler als {error, code}):
 - GET  /commands       → {commands: [...]}
 - POST /commands/<id>/result  {status: ok|fehler|abgelehnt, message, result}
 - POST /disconnect
-Bei HTTP 401 mit code token_expired/token_invalid erneut /connect aufrufen. Der Befehl „ping“ ist immer erlaubt und soll {pong: true} liefern.`;
-}
-
-function jsSnippet() {
-  return `// npm: nichts nötig – Datei kopieren: ${SDK_JS}
+Bei HTTP 401 mit code token_expired/token_invalid erneut /connect aufrufen. Der Befehl „ping“ ist immer erlaubt und soll {pong: true} liefern.`}function oe(){return`// npm: nichts nötig – Datei kopieren: ${W}
 import { NexusApp } from "./nexus-app.js";
 import fs from "node:fs";
 
@@ -186,11 +50,7 @@ const nexus = new NexusApp({
 await nexus.start();
 nexus.log("info", "App gestartet");
 process.on("SIGTERM", () => nexus.stop());
-`;
-}
-
-function pySnippet() {
-  return `# Datei kopieren: ${SDK_PY}
+`}function de(){return`# Datei kopieren: ${H}
 import os, atexit
 from nexus_app import NexusApp
 
@@ -209,242 +69,13 @@ def cache_clear(params):
 nexus.start()
 nexus.log("info", "App gestartet")
 atexit.register(nexus.stop)
-`;
-}
-
-function curlSnippet(key) {
-  return `# 1) Anmelden + kalibrieren → liefert "token": "nxa_…"
-curl -s -X POST ${API}/connect \\
-  -H "Authorization: Bearer ${key}" -H "Content-Type: application/json" \\
+`}function ce(n){return`# 1) Anmelden + kalibrieren → liefert "token": "nxa_…"
+curl -s -X POST ${j}/connect \\
+  -H "Authorization: Bearer ${n}" -H "Content-Type: application/json" \\
   -d '{"manifest":{"version":"0.0.1","platform":"curl","commands":[{"name":"hallo","description":"Test"}]}}'
 
 # 2) Heartbeat mit dem Token aus Schritt 1
-curl -s -X POST ${API}/heartbeat -H "Authorization: Bearer nxa_…" \\
+curl -s -X POST ${j}/heartbeat -H "Authorization: Bearer nxa_…" \\
   -d '{"metrics":{"test":1},"processes":[{"name":"curl","status":"läuft"}]}'
-`;
-}
-
-// ---------------- Detailseite ----------------
-async function detail(id) {
-  const since = new Date(Date.now() - 6 * 3600_000).toISOString();
-  const [app, keys, cmds, logs, data, hist] = await Promise.all([
-    q(sb.from("nx_apps").select("*").eq("id", id).maybeSingle()),
-    q(sb.from("nx_app_keys").select("id,kind,prefix,scopes,auto_rotate,parent_id,created_at,expires_at,last_used_at,revoked_at").eq("app_id", id).order("created_at", { ascending: false }).limit(60)),
-    q(sb.from("nx_app_commands").select("id,action,params,status,message,result,created_at,picked_at,done_at").eq("app_id", id).order("created_at", { ascending: false }).limit(50)),
-    q(sb.from("nx_app_logs").select("id,at,level,source,message,data").eq("app_id", id).order("at", { ascending: false }).limit(300)),
-    q(sb.from("nx_app_data").select("key,value,updated_at").eq("app_id", id).order("key")),
-    q(sb.from("nx_app_metrics").select("at,data").eq("app_id", id).gt("at", since).order("at").limit(400)),
-  ]);
-  if (!app) return h("div", h("div.page-head", h("div", h("h1", "App nicht gefunden"))), h("a.btn", { href: "#/apps" }, icon("chevronL"), "Zur Übersicht"));
-  const st = liveStatus(app);
-  const caps = app.capabilities || {};
-  const errs24 = logs.filter((l) => l.level === "error" && Date.now() - new Date(l.at).getTime() < 86400_000).length;
-  const openCmds = cmds.filter((c) => ["offen", "abgeholt"].includes(c.status)).length;
-
-  const head = h("div.page-head",
-    h("div", h("a.faint", { href: "#/apps", style: { fontSize: "12.5px" } }, "← Apps"),
-      h("h1", { style: { display: "flex", alignItems: "center", gap: "10px" } }, app.name, badgeFor(app)),
-      h("p", [app.description, app.last_seen ? `Heartbeat ${fmtAgo(app.last_seen)}` : "Noch nie verbunden", app.version ? `v${app.version}` : null, app.platform, app.host].filter(Boolean).join(" · "))),
-    h("div.row", { style: { flexWrap: "wrap" } },
-      /creator suite/i.test(app.name || "") ? h("a.btn.primary", { href: "#/kinetz" }, icon("cpu"), "KI-Netz · Creator Suite") : null,
-      h("button.btn", { onclick: () => sendCommand(app, { name: "ping", description: "Erreichbarkeit prüfen", params: {} }) }, icon("zap"), "Ping"),
-      h("button.btn", { onclick: () => editApp(app) }, icon("edit"), "Bearbeiten"),
-      h("button.btn", { onclick: () => lockApp(app) }, icon("lock"), "Notaus"),
-      h("button.btn.danger", { onclick: () => deleteApp(app) }, icon("trash"))));
-
-  const tabs = [
-    ["overview", "Übersicht", () => overview(app, hist, errs24, openCmds)],
-    ["commands", `Befehle${openCmds ? ` (${openCmds})` : ""}`, () => commandsTab(app, cmds)],
-    ["logs", `Logs${errs24 ? ` (${errs24} Fehler)` : ""}`, () => logsTab(logs)],
-    ["data", `Daten (${data.length})`, () => dataTab(data, caps)],
-    ["keys", "Schlüssel", () => keysTab(app, keys)],
-    ["embed", "Einbau", () => h("section.card", h("div.card-body.stack", { style: { gap: "12px" } },
-      h("p.muted", { style: { margin: 0 } }, "Den Prompt in Claude Code im Projekt der App einfügen. Den Schlüssel bekommst du unter „Schlüssel“ (neu erzeugen), weil Nexus ihn nur einmal anzeigt."),
-      embedTabs(app, null)))],
-  ];
-  if (!tabs.some((t) => t[0] === lastTab)) lastTab = "overview";
-  const body = h("div");
-  const bar = h("div.tabs");
-  const show = (tid) => { lastTab = tid; bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === tid)); clear(body, tabs.find((t) => t[0] === tid)[2]()); };
-  tabs.forEach(([tid, label]) => bar.append(h("button", { type: "button", dataset: { id: tid }, onclick: () => show(tid) }, label)));
-  show(lastTab);
-  return h("div", head,
-    st.key === "neu" ? h("div.banner", icon("info"), h("div", "Die App hat sich noch nicht gemeldet. Unter „Einbau“ findest du den Prompt für Claude Code, unter „Schlüssel“ erzeugst du bei Bedarf einen neuen Schlüssel.")) : null,
-    st.key === "offline" && app.last_seen ? h("div.banner.bad", icon("alert"), h("div", `Kein Heartbeat seit ${fmtAgo(app.last_seen)}. ${app.status_text || "App beendet, abgestürzt oder ohne Netz."}`)) : null,
-    app.status_text && ["warnung", "fehler"].includes(st.key) ? h("div.banner", { class: st.key === "fehler" ? "bad" : "warn" }, icon("alert"), h("div", app.status_text)) : null,
-    h("div", bar, body));
-}
-
-function overview(app, hist, errs24, openCmds) {
-  const caps = app.capabilities || {};
-  const defs = Object.fromEntries((caps.metrics || []).map((m) => [m.name, m]));
-  const metrics = Object.entries(app.metrics || {});
-  const procs = Array.isArray(app.processes) ? app.processes : [];
-  const series = (k) => hist.map((x) => Number(x.data?.[k])).filter((v) => Number.isFinite(v));
-  return h("div.stack", { style: { gap: "16px" } },
-    h("div.grid", { style: { gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 180px), 1fr))" } },
-      stat("Status", liveStatus(app).label, { ic: "activity", sub: app.last_seen ? `zuletzt ${fmtAgo(app.last_seen)}` : "" }),
-      stat("Takt", `${app.poll_seconds} s`, { ic: "clock", sub: app.calibrated_at ? `kalibriert ${fmtAgo(app.calibrated_at)}` : "nicht kalibriert" }),
-      stat("Fehler (24 h)", fmtNum(errs24), { ic: "alert" }),
-      stat("Offene Befehle", fmtNum(openCmds), { ic: "terminal", sub: `${(caps.commands || []).length} bekannt` })),
-    h("section.card", h("div.card-head", h("h3", "Kennzahlen"), h("span.faint", { style: { fontSize: "12px" } }, "Verlauf: letzte 6 Stunden")),
-      h("div.card-body", metrics.length ? h("div.grid", { style: { gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))" } }, metrics.map(([k, v]) => {
-        const d = defs[k] || {};
-        const s = typeof v === "number" ? series(k) : [];
-        return h("div.card", { style: { padding: "12px" } }, h("div.faint", { style: { fontSize: "12px" } }, d.label || k),
-          h("div", { style: { fontSize: "20px", fontWeight: 650 } }, fmtVal(v), d.unit ? h("small.faint", ` ${d.unit}`) : null),
-          s.length > 1 ? sparkline(s, { height: 30 }) : null);
-      })) : h("div.faint", "Noch keine Kennzahlen gemeldet."))),
-    h("div.grid", { style: { gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 360px), 1fr))" } },
-      h("section.card", h("div.card-head", h("h3", `Prozesse (${procs.length})`)), h("div.card-body.list", procs.length ? procs.map((p) =>
-        h("div.list-item", h("span.dot", { class: /fehler|error|dead|stop|crash/i.test(String(p.status)) ? "bad" : /warn|wait|wart|idle|paus/i.test(String(p.status)) ? "warn" : "ok" }),
-          h("div.li-main", h("div.li-title", String(p.name ?? "?")),
-            h("div.li-sub", [p.status, p.pid ? `PID ${p.pid}` : null, p.cpu != null ? `CPU ${p.cpu} %` : null, p.memoryMb != null ? `${fmtNum(p.memoryMb)} MB` : null, p.detail].filter(Boolean).join(" · "))))) : [h("div.faint", "Keine Prozesse gemeldet.")])),
-      h("section.card", h("div.card-head", h("h3", "Fähigkeiten (kalibriert)")), h("div.card-body.stack", { style: { gap: "10px" } },
-        h("div", h("div.faint", { style: { fontSize: "12px" } }, "Befehle"), (caps.commands || []).length ? h("div.row", { style: { flexWrap: "wrap", gap: "6px", marginTop: "4px" } }, caps.commands.map((c) => h("span.chip", { title: c.description || "" }, c.name))) : h("div.faint", "keine")),
-        h("div", h("div.faint", { style: { fontSize: "12px" } }, "Kennzahlen"), h("div", (caps.metrics || []).map((m) => m.label || m.name).join(", ") || "–")),
-        h("div", h("div.faint", { style: { fontSize: "12px" } }, "Daten"), h("div", (caps.data || []).map((m) => m.label || m.name).join(", ") || "–")),
-        (caps.links || []).length ? h("div.row", { style: { flexWrap: "wrap", gap: "8px" } }, caps.links.map((l) => h("a.btn.sm", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, icon("external"), l.label || "Link"))) : null))));
-}
-const fmtVal = (v) => (typeof v === "number" ? (Number.isInteger(v) ? fmtNum(v) : v.toLocaleString("de-DE", { maximumFractionDigits: 2 })) : typeof v === "boolean" ? (v ? "ja" : "nein") : v === null ? "–" : typeof v === "object" ? JSON.stringify(v).slice(0, 40) : String(v).slice(0, 40));
-
-// ---------------- Befehle ----------------
-function commandsTab(app, cmds) {
-  const known = [{ name: "ping", description: "Erreichbarkeit prüfen (immer verfügbar)", params: {} }, ...((app.capabilities || {}).commands || [])];
-  return h("div.stack", { style: { gap: "16px" } },
-    h("section.card", h("div.card-head", h("h3", "Befehl senden")), h("div.card-body.list", known.map((c) =>
-      h("div.list-item", icon(c.danger ? "alert" : "terminal"), h("div.li-main", h("div.li-title", c.name), h("div.li-sub", c.description || (Object.keys(c.params || {}).length ? `Parameter: ${Object.keys(c.params).join(", ")}` : ""))),
-        h("button.btn.sm", { class: c.danger ? "danger" : "", onclick: () => sendCommand(app, c) }, icon("send"), "Ausführen"))))),
-    h("section.card", h("div.card-head", h("h3", "Verlauf")), h("div.card-body.list", cmds.length ? cmds.map((c) => {
-      const [t, cls] = CMD_STATUS[c.status] || [c.status, "b-idle"];
-      return h("div.list-item", h("span.badge", { class: cls }, t),
-        h("div.li-main", h("div.li-title", c.action, Object.keys(c.params || {}).length ? h("span.faint", ` ${JSON.stringify(c.params).slice(0, 80)}`) : null),
-          h("div.li-sub", [fmtDateTime(c.created_at), c.message, c.result != null ? `Ergebnis: ${JSON.stringify(c.result).slice(0, 160)}` : null].filter(Boolean).join(" · "))),
-        c.status === "offen" ? h("button.btn.sm.ghost", { onclick: async () => { try { await rpc("nx_app_command_cancel", { p_id: c.id }); toast("Abgebrochen"); refresh(); } catch (e) { toastErr(e); } } }, "Abbrechen") : null);
-    }) : [h("div.faint", "Noch keine Befehle gesendet.")])));
-}
-
-function sendCommand(app, c) {
-  const params = Object.entries(c.params || {});
-  const go = async (p) => {
-    await rpc("nx_app_command", { p_app: app.id, p_action: c.name, p_params: p, p_ttl_minutes: 60 });
-    toast(`„${c.name}“ gesendet – die App holt ihn beim nächsten Heartbeat ab (alle ${app.poll_seconds} s)`, "ok", 5000);
-    lastTab = "commands"; refresh();
-  };
-  if (!params.length && !c.danger) return go({}).catch(toastErr);
-  formModal(`Befehl „${c.name}“`, [
-    ...params.map(([k, d]) => d.options?.length
-      ? { name: k, label: k, type: "select", options: d.options.map((o) => [String(o), String(o)]), value: d.default ?? "", hint: d.description, required: d.required }
-      : d.type === "boolean" ? { name: k, label: `${k}${d.description ? ` – ${d.description}` : ""}`, type: "checkbox", value: !!d.default }
-      : { name: k, label: k, type: d.type === "json" ? "textarea" : d.type === "number" ? "number" : "text", value: d.default ?? "", hint: d.description, required: d.required, max: 4000, ai: false }),
-    ...(c.danger ? [{ name: "__ok", label: "Ich weiß, dass dieser Befehl etwas Wichtiges verändert", type: "checkbox" }] : []),
-  ], async (v) => {
-    if (c.danger && !v.__ok) throw new Error("Bitte bestätigen");
-    const p = {};
-    for (const [k, d] of params) {
-      let x = v[k];
-      if (d.type === "number") x = x === "" ? null : Number(x);
-      if (d.type === "json" && x) { try { x = JSON.parse(x); } catch { throw new Error(`${k}: kein gültiges JSON`); } }
-      if (x !== "" && x !== null) p[k] = x;
-    }
-    await go(p);
-  }, { submit: "Senden" });
-}
-
-// ---------------- Logs ----------------
-function logsTab(logs) {
-  let level = logLevel, text = logText;
-  const listBox = h("div.card-body.list");
-  const render = () => {
-    const f = logs.filter((l) => (level === "all" || l.level === level) && (!text || `${l.message} ${l.source || ""}`.toLowerCase().includes(text)));
-    clear(listBox, f.length ? f.slice(0, 300).map((l) => {
-      const [t, d] = LEVEL[l.level] || [l.level, "idle"];
-      return h("div.list-item", { title: t }, h("span.dot", { class: d }),
-        h("div.li-main", h("div.li-title", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, l.message),
-          h("div.li-sub", [fmtDateTime(l.at), l.source, l.data ? JSON.stringify(l.data).slice(0, 200) : null].filter(Boolean).join(" · "))));
-    }) : [h("div.faint", "Keine Logs.")]);
-  };
-  const seg = h("div.seg", [["all", "Alle"], ["error", "Fehler"], ["warn", "Warnungen"], ["info", "Info"], ["debug", "Debug"]].map(([k, t]) =>
-    h("button", { type: "button", class: k === level ? "on" : "", onclick: (e) => { level = logLevel = k; seg.querySelectorAll("button").forEach((b) => b.classList.remove("on")); e.currentTarget.classList.add("on"); render(); } }, t)));
-  const search = h("input.input", { placeholder: "Logs durchsuchen …", value: logText, dataset: { restored: "" }, style: { maxWidth: "260px" }, oninput: (e) => { text = logText = e.target.value.toLowerCase(); render(); } });
-  render();
-  return h("section.card", h("div.card-head", h("h3", "Logs"), h("div.row", { style: { gap: "8px", flexWrap: "wrap" } }, seg, search)), listBox,
-    h("div.faint", { style: { fontSize: "12px", padding: "0 16px 12px" } }, "Logs werden 14 Tage aufbewahrt."));
-}
-
-// ---------------- Daten ----------------
-function dataTab(rows, caps) {
-  const defs = Object.fromEntries((caps.data || []).map((d) => [d.name, d]));
-  return h("section.card", h("div.card-head", h("h3", "Daten der App")), h("div.card-body.list", rows.length ? rows.map((r) =>
-    h("details.list-item", { style: { display: "block" } },
-      h("summary", { style: { cursor: "pointer", display: "flex", gap: "10px", alignItems: "baseline" } }, h("strong", defs[r.key]?.label || r.key),
-        h("span.faint", { style: { fontSize: "12px" } }, `${typeof r.value === "object" && r.value !== null ? (Array.isArray(r.value) ? `${r.value.length} Einträge` : "Objekt") : fmtVal(r.value)} · ${fmtAgo(r.updated_at)}`)),
-      h("pre.code", { style: { marginTop: "8px", maxHeight: "300px", overflow: "auto" } }, JSON.stringify(r.value, null, 2)))) : [h("div.faint", "Die App hat noch keine Daten gespeichert.")]));
-}
-
-// ---------------- Schlüssel ----------------
-function keysTab(app, keys) {
-  const now = Date.now();
-  const state = (k) => k.revoked_at ? ["Widerrufen", "b-bad"] : k.expires_at && new Date(k.expires_at).getTime() < now ? ["Abgelaufen", "b-idle"] : k.expires_at && k.kind === "connect" ? ["Läuft aus", "b-warn"] : ["Aktiv", "b-ok"];
-  const connect = keys.filter((k) => k.kind === "connect");
-  const sessions = keys.filter((k) => k.kind === "session" && !k.revoked_at && (!k.expires_at || new Date(k.expires_at).getTime() > now));
-  const row = (k) => {
-    const [t, cls] = state(k);
-    return h("div.list-item", icon("key"), h("div.li-main", h("div.li-title", h("code", `${k.prefix}…`), " ", h("span.badge", { class: cls }, t)),
-      h("div.li-sub", [`erstellt ${fmtDateTime(k.created_at)}`, k.expires_at ? `gültig bis ${fmtDateTime(k.expires_at)}` : "ohne Ablauf", k.last_used_at ? `genutzt ${fmtAgo(k.last_used_at)}` : "noch nie genutzt", `Rechte: ${k.scopes.join(", ")}`, k.kind === "connect" && k.auto_rotate ? "rotiert automatisch" : null].filter(Boolean).join(" · "))),
-      !k.revoked_at && !(k.expires_at && new Date(k.expires_at).getTime() < now) ? h("button.btn.sm.danger", { onclick: () => revokeKey(k) }, "Widerrufen") : null);
-  };
-  return h("div.stack", { style: { gap: "16px" } },
-    h("section.card", h("div.card-head", h("h3", "Verbindungsschlüssel"),
-      h("div.row", h("button.btn.sm.primary", { onclick: () => rotateKey(app) }, icon("refresh"), "Neuen Schlüssel erzeugen"))),
-      h("div.card-body", h("p.muted", { style: { marginTop: 0, fontSize: "13px" } }, "Der Verbindungsschlüssel steht in der App (NEXUS_APP_KEY). Ein neuer Schlüssel ersetzt den alten; der alte gilt auf Wunsch noch eine Übergangszeit, damit die App ohne Ausfall umgestellt werden kann."),
-        h("div.list", connect.length ? connect.map(row) : [h("div.faint", "Kein Schlüssel.")]))),
-    h("section.card", h("div.card-head", h("h3", "Display-Schlüssel (nur lesen)"),
-      h("div.row", h("button.btn.sm", { onclick: () => displayKey(app) }, icon("plus"), "Display-Schlüssel erzeugen"))),
-      h("div.card-body", h("p.muted", { style: { marginTop: 0, fontSize: "13px" } }, "Für Anzeigen wie das Claude-Status-Display: liest Status, Kennzahlen, Prozesse und Hinweise dieser App, kann aber nichts senden oder steuern. Erscheint oben bei den Verbindungsschlüsseln mit dem Recht „display“ und lässt sich dort widerrufen."))),
-    h("section.card", h("div.card-head", h("h3", `Aktive Sitzungen (${sessions.length})`)),
-      h("div.card-body", h("p.muted", { style: { marginTop: 0, fontSize: "13px" } }, "Sitzungs-Tokens (nxa_…) entstehen beim Anmelden, gelten 24 Stunden und erneuern sich beim Heartbeat selbst."),
-        h("div.list", sessions.length ? sessions.slice(0, 10).map(row) : [h("div.faint", "Keine aktive Sitzung.")]))));
-}
-
-function rotateKey(app) {
-  formModal("Neuen Verbindungsschlüssel erzeugen", [
-    { name: "grace", label: "Alter Schlüssel gilt noch", type: "select", value: "24", options: [["0", "nicht mehr (sofort sperren)"], ["1", "1 Stunde"], ["24", "24 Stunden"], ["168", "7 Tage"]] },
-  ], async (v) => {
-    const r = await rpc("nx_app_key_rotate", { p_app: app.id, p_grace_hours: Number(v.grace) });
-    showKey(app, r.key, refresh);
-  }, { submit: "Erzeugen" });
-}
-async function displayKey(app) {
-  try {
-    const r = await rpc("nx_app_display_key", { p_app: app.id });
-    const url = `https://jrn1401.github.io/jopml-nexus/claude-display/#key=${r.key}`;
-    const m = modal(`Display-Schlüssel für ${app.name}`, h("div.stack", { style: { gap: "12px" } },
-      h("div.banner.warn", icon("lock"), h("div", h("b", "Nur jetzt sichtbar. "), "Der Schlüssel kann nur lesen. Trotzdem nicht öffentlich teilen.")),
-      codeBlock("Display-Schlüssel", r.key),
-      codeBlock("Web-Anzeige (Handy, Tablet, Browser)", url),
-      codeBlock("ESP32 (secrets.h)", `#define NEXUS_DISPLAY_KEY "${r.key}"\n`)), {
-      wide: true, onClose: refresh,
-      foot: [h("a.btn", { href: url, target: "_blank", rel: "noopener noreferrer" }, icon("external"), "Anzeige öffnen"), h("button.btn.primary", { onclick: () => m.close() }, "Fertig")],
-    });
-  } catch (e) { toastErr(e); }
-}
-async function revokeKey(k) {
-  if (!(await confirmDialog("Schlüssel widerrufen?", k.kind === "connect" ? "Die App kann sich mit diesem Schlüssel nicht mehr anmelden. Alle daraus entstandenen Sitzungen enden sofort." : "Die Sitzung endet sofort. Die App meldet sich mit ihrem Verbindungsschlüssel neu an.", { ok: "Widerrufen" }))) return;
-  try { await rpc("nx_app_key_revoke", { p_key: k.id }); toast("Widerrufen"); refresh(); } catch (e) { toastErr(e); }
-}
-async function lockApp(app) {
-  if (!(await confirmDialog("Notaus: App sperren?", "Alle Schlüssel und Sitzungen dieser App werden sofort widerrufen. Die App kann Nexus nicht mehr erreichen, bis du einen neuen Schlüssel erzeugst und einbaust.", { ok: "Sperren" }))) return;
-  try { await rpc("nx_app_lock", { p_app: app.id }); toast("App gesperrt"); refresh(); } catch (e) { toastErr(e); }
-}
-function editApp(app) {
-  formModal("App bearbeiten", [
-    { name: "name", label: "Name", value: app.name, required: true, max: 80 },
-    { name: "description", label: "Beschreibung", type: "textarea", rows: 2, value: app.description || "", max: 500, ai: false },
-  ], async (v) => { await rpc("nx_app_update", { p_app: app.id, p_name: v.name, p_description: v.description }); refresh(); });
-}
-async function deleteApp(app) {
-  if (!(await confirmDialog(`„${app.name}“ löschen?`, "Die App, alle Schlüssel, Logs, Daten und Befehle werden endgültig gelöscht.", { ok: "Löschen" }))) return;
-  try { await q(sb.from("nx_apps").delete().eq("id", app.id)); toast("Gelöscht"); location.hash = "#/apps"; } catch (e) { toastErr(e); }
-}
-const refresh = () => window.dispatchEvent(new Event("hashchange"));
+`}async function pe(n){const t=new Date(Date.now()-216e5).toISOString(),[i,a,d,o,c,s]=await Promise.all([b(h.from("nx_apps").select("*").eq("id",n).maybeSingle()),b(h.from("nx_app_keys").select("id,kind,prefix,scopes,auto_rotate,parent_id,created_at,expires_at,last_used_at,revoked_at").eq("app_id",n).order("created_at",{ascending:!1}).limit(60)),b(h.from("nx_app_commands").select("id,action,params,status,message,result,created_at,picked_at,done_at").eq("app_id",n).order("created_at",{ascending:!1}).limit(50)),b(h.from("nx_app_logs").select("id,at,level,source,message,data").eq("app_id",n).order("at",{ascending:!1}).limit(300)),b(h.from("nx_app_data").select("key,value,updated_at").eq("app_id",n).order("key")),b(h.from("nx_app_metrics").select("at,data").eq("app_id",n).gt("at",t).order("at").limit(400))]);if(!i)return e("div",e("div.page-head",e("div",e("h1","App nicht gefunden"))),e("a.btn",{href:"#/apps"},p("chevronL"),"Zur Übersicht"));const l=liveStatus(i),r=i.capabilities||{},u=o.filter(m=>m.level==="error"&&Date.now()-new Date(m.at).getTime()<864e5).length,v=d.filter(m=>["offen","abgeholt"].includes(m.status)).length,$=e("div.page-head",e("div",e("a.faint",{href:"#/apps",style:{fontSize:"12.5px"}},"← Apps"),e("h1",{style:{display:"flex",alignItems:"center",gap:"10px"}},i.name,V(i)),e("p",[i.description,i.last_seen?`Heartbeat ${x(i.last_seen)}`:"Noch nie verbunden",i.version?`v${i.version}`:null,i.platform,i.host].filter(Boolean).join(" · "))),e("div.row",{style:{flexWrap:"wrap"}},/creator suite/i.test(i.name||"")?e("a.btn.primary",{href:"#/kinetz"},p("cpu"),"KI-Netz · Creator Suite"):null,e("button.btn",{onclick:()=>G(i,{name:"ping",description:"Erreichbarkeit prüfen",params:{}})},p("zap"),"Ping"),e("button.btn",{onclick:()=>_e(i)},p("edit"),"Bearbeiten"),e("button.btn",{onclick:()=>xe(i)},p("lock"),"Notaus"),e("button.btn.danger",{onclick:()=>ke(i)},p("trash")))),P=[["overview","Übersicht",()=>ue(i,s,u,v)],["commands",`Befehle${v?` (${v})`:""}`,()=>me(i,d)],["logs",`Logs${u?` (${u} Fehler)`:""}`,()=>he(o)],["data",`Daten (${c.length})`,()=>be(c,r)],["keys","Schlüssel",()=>fe(i,a)],["embed","Einbau",()=>e("section.card",e("div.card-body.stack",{style:{gap:"12px"}},e("p.muted",{style:{margin:0}},"Den Prompt in Claude Code im Projekt der App einfügen. Den Schlüssel bekommst du unter „Schlüssel“ (neu erzeugen), weil Nexus ihn nur einmal anzeigt."),X(i,null)))]];P.some(m=>m[0]===A)||(A="overview");const C=e("div"),N=e("div.tabs"),O=m=>{A=m,N.querySelectorAll("button").forEach(k=>k.classList.toggle("on",k.dataset.id===m)),B(C,P.find(k=>k[0]===m)[2]())};return P.forEach(([m,k])=>N.append(e("button",{type:"button",dataset:{id:m},onclick:()=>O(m)},k))),O(A),e("div",$,l.key==="neu"?e("div.banner",p("info"),e("div","Die App hat sich noch nicht gemeldet. Unter „Einbau“ findest du den Prompt für Claude Code, unter „Schlüssel“ erzeugst du bei Bedarf einen neuen Schlüssel.")):null,l.key==="offline"&&i.last_seen?e("div.banner.bad",p("alert"),e("div",`Kein Heartbeat seit ${x(i.last_seen)}. ${i.status_text||"App beendet, abgestürzt oder ohne Netz."}`)):null,i.status_text&&["warnung","fehler"].includes(l.key)?e("div.banner",{class:l.key==="fehler"?"bad":"warn"},p("alert"),e("div",i.status_text)):null,e("div",N,C))}function ue(n,t,i,a){const d=n.capabilities||{},o=Object.fromEntries((d.metrics||[]).map(r=>[r.name,r])),c=Object.entries(n.metrics||{}),s=Array.isArray(n.processes)?n.processes:[],l=r=>t.map(u=>Number(u.data?.[r])).filter(u=>Number.isFinite(u));return e("div.stack",{style:{gap:"16px"}},e("div.grid",{style:{gridTemplateColumns:"repeat(auto-fill, minmax(min(100%, 180px), 1fr))"}},y("Status",liveStatus(n).label,{ic:"activity",sub:n.last_seen?`zuletzt ${x(n.last_seen)}`:""}),y("Takt",`${n.poll_seconds} s`,{ic:"clock",sub:n.calibrated_at?`kalibriert ${x(n.calibrated_at)}`:"nicht kalibriert"}),y("Fehler (24 h)",g(i),{ic:"alert"}),y("Offene Befehle",g(a),{ic:"terminal",sub:`${(d.commands||[]).length} bekannt`})),e("section.card",e("div.card-head",e("h3","Kennzahlen"),e("span.faint",{style:{fontSize:"12px"}},"Verlauf: letzte 6 Stunden")),e("div.card-body",c.length?e("div.grid",{style:{gridTemplateColumns:"repeat(auto-fill, minmax(min(100%, 200px), 1fr))"}},c.map(([r,u])=>{const v=o[r]||{},$=typeof u=="number"?l(r):[];return e("div.card",{style:{padding:"12px"}},e("div.faint",{style:{fontSize:"12px"}},v.label||r),e("div",{style:{fontSize:"20px",fontWeight:650}},Y(u),v.unit?e("small.faint",` ${v.unit}`):null),$.length>1?ne($,{height:30}):null)})):e("div.faint","Noch keine Kennzahlen gemeldet."))),e("div.grid",{style:{gridTemplateColumns:"repeat(auto-fill, minmax(min(100%, 360px), 1fr))"}},e("section.card",e("div.card-head",e("h3",`Prozesse (${s.length})`)),e("div.card-body.list",s.length?s.map(r=>e("div.list-item",e("span.dot",{class:/fehler|error|dead|stop|crash/i.test(String(r.status))?"bad":/warn|wait|wart|idle|paus/i.test(String(r.status))?"warn":"ok"}),e("div.li-main",e("div.li-title",String(r.name??"?")),e("div.li-sub",[r.status,r.pid?`PID ${r.pid}`:null,r.cpu!=null?`CPU ${r.cpu} %`:null,r.memoryMb!=null?`${g(r.memoryMb)} MB`:null,r.detail].filter(Boolean).join(" · "))))):[e("div.faint","Keine Prozesse gemeldet.")])),e("section.card",e("div.card-head",e("h3","Fähigkeiten (kalibriert)")),e("div.card-body.stack",{style:{gap:"10px"}},e("div",e("div.faint",{style:{fontSize:"12px"}},"Befehle"),(d.commands||[]).length?e("div.row",{style:{flexWrap:"wrap",gap:"6px",marginTop:"4px"}},d.commands.map(r=>e("span.chip",{title:r.description||""},r.name))):e("div.faint","keine")),e("div",e("div.faint",{style:{fontSize:"12px"}},"Kennzahlen"),e("div",(d.metrics||[]).map(r=>r.label||r.name).join(", ")||"–")),e("div",e("div.faint",{style:{fontSize:"12px"}},"Daten"),e("div",(d.data||[]).map(r=>r.label||r.name).join(", ")||"–")),(d.links||[]).length?e("div.row",{style:{flexWrap:"wrap",gap:"8px"}},d.links.map(r=>e("a.btn.sm",{href:r.url,target:"_blank",rel:"noopener noreferrer"},p("external"),r.label||"Link"))):null))))}const Y=n=>typeof n=="number"?Number.isInteger(n)?g(n):n.toLocaleString("de-DE",{maximumFractionDigits:2}):typeof n=="boolean"?n?"ja":"nein":n===null?"–":typeof n=="object"?JSON.stringify(n).slice(0,40):String(n).slice(0,40);function me(n,t){const i=[{name:"ping",description:"Erreichbarkeit prüfen (immer verfügbar)",params:{}},...(n.capabilities||{}).commands||[]];return e("div.stack",{style:{gap:"16px"}},e("section.card",e("div.card-head",e("h3","Befehl senden")),e("div.card-body.list",i.map(a=>e("div.list-item",p(a.danger?"alert":"terminal"),e("div.li-main",e("div.li-title",a.name),e("div.li-sub",a.description||(Object.keys(a.params||{}).length?`Parameter: ${Object.keys(a.params).join(", ")}`:""))),e("button.btn.sm",{class:a.danger?"danger":"",onclick:()=>G(n,a)},p("send"),"Ausführen"))))),e("section.card",e("div.card-head",e("h3","Verlauf")),e("div.card-body.list",t.length?t.map(a=>{const[d,o]=ie[a.status]||[a.status,"b-idle"];return e("div.list-item",e("span.badge",{class:o},d),e("div.li-main",e("div.li-title",a.action,Object.keys(a.params||{}).length?e("span.faint",` ${JSON.stringify(a.params).slice(0,80)}`):null),e("div.li-sub",[T(a.created_at),a.message,a.result!=null?`Ergebnis: ${JSON.stringify(a.result).slice(0,160)}`:null].filter(Boolean).join(" · "))),a.status==="offen"?e("button.btn.sm.ghost",{onclick:async()=>{try{await f("nx_app_command_cancel",{p_id:a.id}),w("Abgebrochen"),_()}catch(c){S(c)}}},"Abbrechen"):null)}):[e("div.faint","Noch keine Befehle gesendet.")])))}function G(n,t){const i=Object.entries(t.params||{}),a=async d=>{await f("nx_app_command",{p_app:n.id,p_action:t.name,p_params:d,p_ttl_minutes:60}),w(`„${t.name}“ gesendet – die App holt ihn beim nächsten Heartbeat ab (alle ${n.poll_seconds} s)`,"ok",5e3),A="commands",_()};if(!i.length&&!t.danger)return a({}).catch(S);D(`Befehl „${t.name}“`,[...i.map(([d,o])=>o.options?.length?{name:d,label:d,type:"select",options:o.options.map(c=>[String(c),String(c)]),value:o.default??"",hint:o.description,required:o.required}:o.type==="boolean"?{name:d,label:`${d}${o.description?` – ${o.description}`:""}`,type:"checkbox",value:!!o.default}:{name:d,label:d,type:o.type==="json"?"textarea":o.type==="number"?"number":"text",value:o.default??"",hint:o.description,required:o.required,max:4e3,ai:!1}),...t.danger?[{name:"__ok",label:"Ich weiß, dass dieser Befehl etwas Wichtiges verändert",type:"checkbox"}]:[]],async d=>{if(t.danger&&!d.__ok)throw new Error("Bitte bestätigen");const o={};for(const[c,s]of i){let l=d[c];if(s.type==="number"&&(l=l===""?null:Number(l)),s.type==="json"&&l)try{l=JSON.parse(l)}catch{throw new Error(`${c}: kein gültiges JSON`)}l!==""&&l!==null&&(o[c]=l)}await a(o)},{submit:"Senden"})}function he(n){let t=q,i=K;const a=e("div.card-body.list"),d=()=>{const s=n.filter(l=>(t==="all"||l.level===t)&&(!i||`${l.message} ${l.source||""}`.toLowerCase().includes(i)));B(a,s.length?s.slice(0,300).map(l=>{const[r,u]=te[l.level]||[l.level,"idle"];return e("div.list-item",{title:r},e("span.dot",{class:u}),e("div.li-main",e("div.li-title",{style:{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}},l.message),e("div.li-sub",[T(l.at),l.source,l.data?JSON.stringify(l.data).slice(0,200):null].filter(Boolean).join(" · "))))}):[e("div.faint","Keine Logs.")])},o=e("div.seg",[["all","Alle"],["error","Fehler"],["warn","Warnungen"],["info","Info"],["debug","Debug"]].map(([s,l])=>e("button",{type:"button",class:s===t?"on":"",onclick:r=>{t=q=s,o.querySelectorAll("button").forEach(u=>u.classList.remove("on")),r.currentTarget.classList.add("on"),d()}},l))),c=e("input.input",{placeholder:"Logs durchsuchen …",value:K,dataset:{restored:""},style:{maxWidth:"260px"},oninput:s=>{i=K=s.target.value.toLowerCase(),d()}});return d(),e("section.card",e("div.card-head",e("h3","Logs"),e("div.row",{style:{gap:"8px",flexWrap:"wrap"}},o,c)),a,e("div.faint",{style:{fontSize:"12px",padding:"0 16px 12px"}},"Logs werden 14 Tage aufbewahrt."))}function be(n,t){const i=Object.fromEntries((t.data||[]).map(a=>[a.name,a]));return e("section.card",e("div.card-head",e("h3","Daten der App")),e("div.card-body.list",n.length?n.map(a=>e("details.list-item",{style:{display:"block"}},e("summary",{style:{cursor:"pointer",display:"flex",gap:"10px",alignItems:"baseline"}},e("strong",i[a.key]?.label||a.key),e("span.faint",{style:{fontSize:"12px"}},`${typeof a.value=="object"&&a.value!==null?Array.isArray(a.value)?`${a.value.length} Einträge`:"Objekt":Y(a.value)} · ${x(a.updated_at)}`)),e("pre.code",{style:{marginTop:"8px",maxHeight:"300px",overflow:"auto"}},JSON.stringify(a.value,null,2)))):[e("div.faint","Die App hat noch keine Daten gespeichert.")]))}function fe(n,t){const i=Date.now(),a=s=>s.revoked_at?["Widerrufen","b-bad"]:s.expires_at&&new Date(s.expires_at).getTime()<i?["Abgelaufen","b-idle"]:s.expires_at&&s.kind==="connect"?["Läuft aus","b-warn"]:["Aktiv","b-ok"],d=t.filter(s=>s.kind==="connect"),o=t.filter(s=>s.kind==="session"&&!s.revoked_at&&(!s.expires_at||new Date(s.expires_at).getTime()>i)),c=s=>{const[l,r]=a(s);return e("div.list-item",p("key"),e("div.li-main",e("div.li-title",e("code",`${s.prefix}…`)," ",e("span.badge",{class:r},l)),e("div.li-sub",[`erstellt ${T(s.created_at)}`,s.expires_at?`gültig bis ${T(s.expires_at)}`:"ohne Ablauf",s.last_used_at?`genutzt ${x(s.last_used_at)}`:"noch nie genutzt",`Rechte: ${s.scopes.join(", ")}`,s.kind==="connect"&&s.auto_rotate?"rotiert automatisch":null].filter(Boolean).join(" · "))),!s.revoked_at&&!(s.expires_at&&new Date(s.expires_at).getTime()<i)?e("button.btn.sm.danger",{onclick:()=>ve(s)},"Widerrufen"):null)};return e("div.stack",{style:{gap:"16px"}},e("section.card",e("div.card-head",e("h3","Verbindungsschlüssel"),e("div.row",e("button.btn.sm.primary",{onclick:()=>ge(n)},p("refresh"),"Neuen Schlüssel erzeugen"))),e("div.card-body",e("p.muted",{style:{marginTop:0,fontSize:"13px"}},"Der Verbindungsschlüssel steht in der App (NEXUS_APP_KEY). Ein neuer Schlüssel ersetzt den alten; der alte gilt auf Wunsch noch eine Übergangszeit, damit die App ohne Ausfall umgestellt werden kann."),e("div.list",d.length?d.map(c):[e("div.faint","Kein Schlüssel.")]))),e("section.card",e("div.card-head",e("h3","Display-Schlüssel (nur lesen)"),e("div.row",e("button.btn.sm",{onclick:()=>ye(n)},p("plus"),"Display-Schlüssel erzeugen"))),e("div.card-body",e("p.muted",{style:{marginTop:0,fontSize:"13px"}},"Für Anzeigen wie das Claude-Status-Display: liest Status, Kennzahlen, Prozesse und Hinweise dieser App, kann aber nichts senden oder steuern. Erscheint oben bei den Verbindungsschlüsseln mit dem Recht „display“ und lässt sich dort widerrufen."))),e("section.card",e("div.card-head",e("h3",`Aktive Sitzungen (${o.length})`)),e("div.card-body",e("p.muted",{style:{marginTop:0,fontSize:"13px"}},"Sitzungs-Tokens (nxa_…) entstehen beim Anmelden, gelten 24 Stunden und erneuern sich beim Heartbeat selbst."),e("div.list",o.length?o.slice(0,10).map(c):[e("div.faint","Keine aktive Sitzung.")]))))}function ge(n){D("Neuen Verbindungsschlüssel erzeugen",[{name:"grace",label:"Alter Schlüssel gilt noch",type:"select",value:"24",options:[["0","nicht mehr (sofort sperren)"],["1","1 Stunde"],["24","24 Stunden"],["168","7 Tage"]]}],async t=>{const i=await f("nx_app_key_rotate",{p_app:n.id,p_grace_hours:Number(t.grace)});R(n,i.key,_)},{submit:"Erzeugen"})}async function ye(n){try{const t=await f("nx_app_display_key",{p_app:n.id}),i=`https://jrn1401.github.io/jopml-nexus/claude-display/#key=${t.key}`,a=L(`Display-Schlüssel für ${n.name}`,e("div.stack",{style:{gap:"12px"}},e("div.banner.warn",p("lock"),e("div",e("b","Nur jetzt sichtbar. "),"Der Schlüssel kann nur lesen. Trotzdem nicht öffentlich teilen.")),z("Display-Schlüssel",t.key),z("Web-Anzeige (Handy, Tablet, Browser)",i),z("ESP32 (secrets.h)",`#define NEXUS_DISPLAY_KEY "${t.key}"
+`)),{wide:!0,onClose:_,foot:[e("a.btn",{href:i,target:"_blank",rel:"noopener noreferrer"},p("external"),"Anzeige öffnen"),e("button.btn.primary",{onclick:()=>a.close()},"Fertig")]})}catch(t){S(t)}}async function ve(n){if(await E("Schlüssel widerrufen?",n.kind==="connect"?"Die App kann sich mit diesem Schlüssel nicht mehr anmelden. Alle daraus entstandenen Sitzungen enden sofort.":"Die Sitzung endet sofort. Die App meldet sich mit ihrem Verbindungsschlüssel neu an.",{ok:"Widerrufen"}))try{await f("nx_app_key_revoke",{p_key:n.id}),w("Widerrufen"),_()}catch(t){S(t)}}async function xe(n){if(await E("Notaus: App sperren?","Alle Schlüssel und Sitzungen dieser App werden sofort widerrufen. Die App kann Nexus nicht mehr erreichen, bis du einen neuen Schlüssel erzeugst und einbaust.",{ok:"Sperren"}))try{await f("nx_app_lock",{p_app:n.id}),w("App gesperrt"),_()}catch(t){S(t)}}function _e(n){D("App bearbeiten",[{name:"name",label:"Name",value:n.name,required:!0,max:80},{name:"description",label:"Beschreibung",type:"textarea",rows:2,value:n.description||"",max:500,ai:!1}],async t=>{await f("nx_app_update",{p_app:n.id,p_name:t.name,p_description:t.description}),_()})}async function ke(n){if(await E(`„${n.name}“ löschen?`,"Die App, alle Schlüssel, Logs, Daten und Befehle werden endgültig gelöscht.",{ok:"Löschen"}))try{await b(h.from("nx_apps").delete().eq("id",n.id)),w("Gelöscht"),location.hash="#/apps"}catch(t){S(t)}}const _=()=>window.dispatchEvent(new Event("hashchange"));

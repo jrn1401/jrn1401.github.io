@@ -1,13 +1,1 @@
-// Ansicht „Zahlen“ oder „Diagramme“ – gilt für Dashboard, Projekt-Module und Nutzerbereich (pro Gerät gespeichert)
-import { local } from "./api.js";
-import { h, icon } from "./ui.js";
-
-export const viewMode = () => (local.get("viewmode", "charts") === "numbers" ? "numbers" : "charts");
-export const charts = () => viewMode() === "charts";
-
-export function viewToggle() {
-  const cur = viewMode();
-  return h("div.seg", { role: "group", "aria-label": "Ansicht" }, [["numbers", "Zahlen", "note"], ["charts", "Diagramme", "chart"]].map(([v, t, ic]) =>
-    h("button", { class: v === cur ? "on" : "", title: `Ansicht: ${t}`, onclick: () => { if (v === viewMode()) return; local.set("viewmode", v); dispatchEvent(new Event("hashchange")); dispatchEvent(new Event("viewmode")); } },
-      icon(ic), h("span.hide-sm", ` ${t}`))));
-}
+import{local as r}from"./api.js";import{h as t,icon as c}from"./ui.js";export const viewMode=()=>r.get("viewmode","charts")==="numbers"?"numbers":"charts",charts=()=>viewMode()==="charts";export function viewToggle(){const o=viewMode();return t("div.seg",{role:"group","aria-label":"Ansicht"},[["numbers","Zahlen","note"],["charts","Diagramme","chart"]].map(([e,n,s])=>t("button",{class:e===o?"on":"",title:`Ansicht: ${n}`,onclick:()=>{e!==viewMode()&&(r.set("viewmode",e),dispatchEvent(new Event("hashchange")),dispatchEvent(new Event("viewmode")))}},c(s),t("span.hide-sm",` ${n}`))))}

@@ -47,7 +47,7 @@ Ergebnisse immer mit genau einem Status melden: geplant · implementiert · gete
 Nie behaupten, etwas laufe, wenn es nicht ausgeführt und geprüft wurde.
 
 ## 12. Grenzen
-Windows-Verhalten nur auf JARON-DESKTOP2 prüfbar.
+Windows-Verhalten nur auf dem echten PC prüfbar.
 
 ## 13. Pflege
 Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
