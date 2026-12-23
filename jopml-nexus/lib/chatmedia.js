@@ -23,6 +23,11 @@ const TEXT_FILE = /\.(txt|md|csv|tsv|json|xml|html?|css|js|mjs|ts|tsx|jsx|py|sql
 export const isTextFile = (f) => /^text\//.test(f.type) || TEXT_FILE.test(f.name);
 export const DOC_MAX = 8000;
 
+const VIEWABLE = /^(image\/(png|jpeg|webp|heic|heif)|application\/pdf)$/;
+export const isViewable = (f) => VIEWABLE.test(f.type);
+/** Welche gewählte KI Bilder und PDFs ansehen kann: Automatisch und Gemini (der Server rechnet sie mit Gemini). */
+export const canSee = (source) => source === "auto" || source.startsWith("gemini:");
+
 /** Textdateien lesen und gemeinsam auf DOC_MAX Zeichen begrenzen. */
 export async function readDocs(files) {
   let left = DOC_MAX, out = "", cut = false;

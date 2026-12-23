@@ -27,7 +27,7 @@ Regeln:
 - Leere Listen statt erfundener Werte.`;
 
 // Datei → { mime, data(base64) } oder { text }; Fotos werden verkleinert
-async function readFile(f) {
+export async function readFile(f) {
   const name = f.name || "Datei";
   if (/^text\/|\.(csv|txt|md|ics)$/i.test(f.type || name)) return { text: (await f.text()).slice(0, 20000) };
   if (/^image\//.test(f.type)) {

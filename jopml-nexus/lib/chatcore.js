@@ -20,7 +20,8 @@ import { currentChat, touchChat } from "./chats.js";
 import { chatSide } from "./chatside.js";
 import { pushChat } from "./chatsync.js";
 import { askSuite, taskCards } from "./suitechat.js";
-import { composerExtras, createIntent, createMedia, mediaView, engine, isTextFile, readDocs, withDocs, KINDS } from "./chatmedia.js";
+import { readFile } from "./eventdocs.js";
+import { composerExtras, isViewable, canSee, createIntent, createMedia, mediaView, engine, isTextFile, readDocs, withDocs, KINDS } from "./chatmedia.js";
 import { AUFTRAG_INSTRUCTIONS, parseAuftrag, auftragBloecke, auftragText } from "./auftrag.js";
 import { loadMine } from "../views/kinetz-mine.js";
 import { faqFor, looksLikeBug, isExpectedError } from "./supportfaq.js";
@@ -201,6 +202,12 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     return { text: r.text, model: `${ownOnly ? "Mein PC" : "KI-Netz"} · ${chosen}`, src: ownOnly ? "chat-mein-pc" : "chat-netz" };
   }
   async function viaCloud(question, prior, stand, account, extra) {
+    if (extra.file) {
+      status("Die KI sieht sich den Anhang an …");
+      const r = await nx("gen", { task: "chat", instructions: INSTRUCTIONS, input: buildInput({ konto: account ? formatOverview(account) : "", stand, history: prior, question }), file: extra.file, max_tokens: 4000 });
+      if (!r.text) throw new Error("Die KI hat nichts geantwortet.");
+      return { text: r.text, model: `${r.provider} · ${r.model}`, src: "chat-cloud", remaining: r.remaining };
+    }
     status(extra.research ? "Ich recherchiere im Web …" : "Die KI denkt nach …");
     const by = (r) => `${r.provider} · ${r.model}${r.own_key ? " · eigener Schlüssel" : ""}`;
     // Lange Texte passen nicht in den Assistenten (3000 Zeichen): dann die reine Text-Route mit größerem Eingang
@@ -230,7 +237,7 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     if (source.startsWith("kinetz:")) return viaNet(input(source), question, false);
     try { return await viaCloud(question, prior, stand, account, extra); }
     catch (e) {
-      if (source !== "auto" || !member || !isLimitError(e) || !(await kinetzModels()).length) throw e;
+      if (source !== "auto" || extra.file || !member || !isLimitError(e) || !(await kinetzModels()).length) throw e;
       toast(mayAttachData("kinetz:", mine?.me) ? "Cloud-KI am Limit, das KI-Netz übernimmt" : "Cloud-KI am Limit, das KI-Netz übernimmt (ohne Konto und Vault)", "info");
       return viaNet(input("kinetz:"), question, false);
     }
@@ -292,29 +299,39 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     local.set("ws:did-ai", true);
     question ||= "Schau dir den Anhang an.";
     const texts = files.filter(isTextFile), rest = files.filter((f) => !isTextFile(f));
-    const bad = rest.find((f) => !/^(image|video|audio)\//.test(f.type));
+    const bad = rest.find((f) => !/^(image|video|audio)\//.test(f.type) && !isViewable(f));
     if (bad || (guest && rest.length)) {
       extras.add(files); fill(question);
-      return toast(bad ? `„${bad.name}“ kann der Chat noch nicht lesen. Möglich sind Textdateien, Bilder, Videos und Audio.` : "Bilder, Videos und Audio kannst du mit Anmeldung anhängen.", "err");
+      return toast(bad ? `„${bad.name}“ kann der Chat noch nicht lesen. Möglich sind Textdateien, PDF, Bilder, Videos und Audio.` : "Bilder, Videos und Audio kannst du mit Anmeldung anhängen.", "err");
     }
     const { doc, cut } = texts.length ? await readDocs(texts) : { doc: "", cut: false };
     if (cut) toast("Der Anhang ist lang, die KI bekommt nur den Anfang.", "info");
-    const media = [];
-    if (rest.length) {
+    const kind = mode || (guest ? null : createIntent(question));
+    // Bild oder PDF zum Ansehen: geht direkt an die Cloud-KI, dafür muss der PC nicht an sein
+    const look = !kind && canSee(source) ? rest.find(isViewable) : null;
+    let file = null;
+    if (look) { try { file = await readFile(look); } catch (e) { extras.add(files); fill(question); return toastErr(e); } }
+    else if (!kind && rest.some(isViewable)) toast("Deine gewählte KI kann keine Bilder ansehen. Wähle „Automatisch“ oder ein Gemini-Modell.", "info");
+    const media = [], store = rest.filter((f) => f.type !== "application/pdf");
+    if (store.length) {
       st.busy = { text: "Anhang wird in deine Mediathek geladen …" }; st.redraw();
       try {
         const pc = engine();
-        for (const f of rest) { const a = await pc.upload(f); media.push({ id: a.id, kind: a.kind, name: f.name }); }
-      } catch (e) { st.busy = null; st.redraw(); extras.add(files); fill(question); return toastErr(e); }
+        for (const f of store) { const a = await pc.upload(f); media.push({ id: a.id, kind: a.kind, name: f.name }); }
+      } catch (e) {
+        // Zum Ansehen reicht die Cloud-KI; sonst braucht der Anhang den PC
+        if (!file || store.some((f) => f !== look)) { st.busy = null; st.redraw(); extras.add(files); fill(question); return toastErr(e); }
+      }
       st.busy = null;
     }
-    st.history.push({ role: "user", text: scrub(question), ...(doc ? { doc: scrub(doc) } : {}), ...(media.length ? { media } : {}), ...(texts.length ? { files: texts.map((f) => f.name) } : {}) });   // Schlüssel nie im Browser-Verlauf speichern
+    const names = [...texts, ...rest.filter((f) => f.type === "application/pdf" || !media.some((m) => m.name === f.name))].map((f) => f.name);
+    st.history.push({ role: "user", text: scrub(question), ...(doc ? { doc: scrub(doc) } : {}), ...(media.length ? { media } : {}), ...(names.length ? { files: names } : {}) });   // Schlüssel nie im Browser-Verlauf speichern
     inp.value = st.draft = "";
-    const kind = mode || (guest ? null : createIntent(question));
     if (kind === "suite") return create(kind, `${question}${doc}${media.length ? `\n[Angehängt, in der Mediathek: ${media.map((m) => `${m.name} (ID ${m.id})`).join(", ")}]` : ""}`, null);
     if (kind) return create(kind, question, kind === "image" ? media.find((m) => m.kind === "image")?.id : null);
-    const unseen = media.length ? `\n\n[Angehängt und in der Mediathek gespeichert: ${media.map((m) => m.name).join(", ")}. Du kannst den Inhalt dieser Dateien nicht sehen; sag das, falls es darauf ankommt.]` : "";
-    await run(question, prior, {}, `${doc}${unseen}`);
+    const hidden = rest.filter((f) => f !== look).map((f) => f.name);
+    const unseen = hidden.length ? `\n\n[Ebenfalls angehängt: ${hidden.join(", ")}. Den Inhalt dieser Dateien kannst du nicht sehen; sag das, falls es darauf ankommt.]` : "";
+    await run(question, prior, file ? { file: { mime: file.mime, data: file.data } } : {}, `${doc}${unseen}`);
   }
   // Große Aufgabe auf mehrere KIs verteilen: erst der Plan mit geschätztem Verbrauch, dann rechnen
   const netGen = (ownOnly) => async (system, input, model) => {
