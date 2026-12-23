@@ -9,7 +9,7 @@ export const engine = () => {
   return createEngine({ base: engineBase(stored), token: async () => (await sb.auth.getSession()).data.session?.access_token });
 };
 
-export const KINDS = { image: ["sparkles", "Bild erstellen", "ein Bild"], music: ["volume", "Musik erstellen", "Musik"], video: ["film", "Video erstellen", "ein Video"] };
+export const KINDS = { image: ["sparkles", "Bild erstellen", "ein Bild"], music: ["volume", "Musik erstellen", "Musik"], video: ["film", "Video erstellen", "ein Video"], suite: ["zap", "Schnitt, Audio & Abläufe", "was deine Creator Suite tun soll"] };
 const NOUN = { image: "bild|foto|grafik|logo|poster|flyer-?motiv|wallpaper", music: "song|beat|musik|lied|track|jingle", video: "video|clip|animation" };
 
 /** „Erstelle mir ein Bild von …“ → "image". Nur klare Bitten, sonst null (dann antwortet der Chat normal). */
@@ -70,9 +70,9 @@ export async function createMedia(kind, prompt, { status, refImage = null, pc = 
 // Vorschau: erst beim Anzeigen vom PC geholt, je Sitzung einmal
 const urls = new Map();
 export function mediaView(list) {
-  return h("div.chat-media", list.map(({ id, kind, name }) => {
+  return h("div.chat-media", list.map(({ id, kind, name, path }) => {
     const box = h("figure.chat-media-item", h("span.spinner.sm"));
-    if (!urls.has(id)) urls.set(id, engine().blob(id).then((b) => URL.createObjectURL(b)).catch((e) => { urls.delete(id); throw e; }));
+    if (!urls.has(id)) urls.set(id, engine().blob(id, path).then((b) => URL.createObjectURL(b)).catch((e) => { urls.delete(id); throw e; }));
     urls.get(id).then((src) => {
       const el = kind === "image" ? h("img", { src, alt: name || "Erzeugtes Bild" }) : kind === "video" ? h("video", { src, controls: true, playsinline: true }) : h("audio", { src, controls: true });
       box.replaceChildren(el, h("a.linklike", { href: src, download: name || `nexus-${kind}-${id.slice(-6)}` }, "Herunterladen"));
@@ -100,6 +100,7 @@ export function composerExtras({ guest, onChange }) {
     add: (more) => { files = [...files, ...more].slice(0, 5); draw(); },
     get mode() { return mode; },
     get files() { return files; },
-    take() { const t = { mode, files }; mode = null; files = []; draw(); onChange(null); return t; },
+    // Der Suite-Modus bleibt an, damit Folgefragen im selben Gespräch der Suite landen
+    take() { const t = { mode, files }; mode = mode === "suite" ? mode : null; files = []; draw(); onChange(mode); return t; },
   };
 }

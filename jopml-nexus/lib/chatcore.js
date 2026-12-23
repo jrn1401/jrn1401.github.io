@@ -19,6 +19,7 @@ import { videoBildModus } from "./suitemodus.js";
 import { currentChat, touchChat } from "./chats.js";
 import { chatSide } from "./chatside.js";
 import { pushChat } from "./chatsync.js";
+import { askSuite, taskCards } from "./suitechat.js";
 import { composerExtras, createIntent, createMedia, mediaView, engine, isTextFile, readDocs, withDocs, KINDS } from "./chatmedia.js";
 import { AUFTRAG_INSTRUCTIONS, parseAuftrag, auftragBloecke, auftragText } from "./auftrag.js";
 import { loadMine } from "../views/kinetz-mine.js";
@@ -154,6 +155,7 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     const b = h("div.bubble", { class: m.role === "user" ? "me" : "ai" }, m.role === "user" || m.error ? m.text : md(m.text));
     if (m.files?.length) b.append(h("div.row.wrap.chat-files", m.files.map((name) => h("span.tag", icon("file"), name))));
     if (m.media?.length) b.append(mediaView(m.media));
+    if (m.tasks?.length) b.append(taskCards(m.tasks, () => { save(st); if (chat) { touchChat(uid, st.key, local); if (!guest) pushChat(uid, st.key); } st.redraw(); }));
     if (m.error) {
       b.style.color = "var(--bad)";
       return isExpectedError(m.text) ? b : h("div.chat-turn", b, supportOffer({ error: m.text, question: prevQuestion(i) }));
@@ -276,7 +278,7 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
   async function create(kind, question, refImage) {
     st.busy = { text: "Dein PC wird gefragt …" }; save(st); st.redraw(); toEnd();
     try {
-      const r = await createMedia(kind, question, { status, refImage });
+      const r = kind === "suite" ? await askSuite(question, { history: st.history, status }) : await createMedia(kind, question, { status, refImage });
       st.history.push(r ? { role: "assistant", ...r } : { role: "assistant", text: "Abgebrochen. Es wurde nichts erstellt und nichts berechnet." });
       if (r && local.get("chat:log", true)) await rpc("nx_ai_import", { p_src: "chat-mein-pc", p_entries: shortEntry(scrub(question), r.text) }).catch((e) => toast(`Nicht in den Vault eingetragen: ${errMsg(e)}`, "err"));
     } catch (e) { st.history.push({ role: "assistant", text: errMsg(e), error: true }); st.draft = scrub(question); }
@@ -309,6 +311,7 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     st.history.push({ role: "user", text: scrub(question), ...(doc ? { doc: scrub(doc) } : {}), ...(media.length ? { media } : {}), ...(texts.length ? { files: texts.map((f) => f.name) } : {}) });   // Schlüssel nie im Browser-Verlauf speichern
     inp.value = st.draft = "";
     const kind = mode || (guest ? null : createIntent(question));
+    if (kind === "suite") return create(kind, `${question}${doc}${media.length ? `\n[Angehängt, in der Mediathek: ${media.map((m) => `${m.name} (ID ${m.id})`).join(", ")}]` : ""}`, null);
     if (kind) return create(kind, question, kind === "image" ? media.find((m) => m.kind === "image")?.id : null);
     const unseen = media.length ? `\n\n[Angehängt und in der Mediathek gespeichert: ${media.map((m) => m.name).join(", ")}. Du kannst den Inhalt dieser Dateien nicht sehen; sag das, falls es darauf ankommt.]` : "";
     await run(question, prior, {}, `${doc}${unseen}`);

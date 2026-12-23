@@ -49,7 +49,7 @@ export function createEngine({ fetchFn = (...a) => fetch(...a), base, store = ()
   const json = async (path, opts) => (await send(path, opts)).json();
   return {
     json,
-    blob: async (assetId) => (await send(`/assets/${encodeURIComponent(assetId)}/file`, { timeout: 300000 })).blob(),
+    blob: async (assetId, path) => (await send(path || `/assets/${encodeURIComponent(assetId)}/file`, { timeout: 300000 })).blob(),
     async upload(file) {
       const body = new globalThis.FormData();
       body.append("file", file, file.name);
