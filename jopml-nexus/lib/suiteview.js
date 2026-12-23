@@ -7,9 +7,13 @@ export const VIEWS = {
   dj: ["/dj", "DJ-Pult"], audio: ["/audio", "Audio-Studio"], beats: ["/beats", "Beats"], motion: ["/motion", "Animationen"],
   workflows: ["/workflows", "Abläufe"], automations: ["/automations", "Automationen"], assets: ["/assets", "Mediathek"],
   cut: ["/projects", "Feinschnitt"], ki: ["/ai", "KI-Modelle und Schlüssel"],
+  renders: ["/renders", "Exporte"], overview: ["/dashboard", "Übersicht der Suite"], code: ["/code", "Code-Werkzeug"],
+  ops: ["/betrieb", "Betrieb"], settings: ["/settings", "Suite-Einstellungen"], memory: ["/chat", "Suite-Gespräche und Gedächtnis"],
 };
 const WORDS = [["dj", /dj|mischpult/], ["cut", /feinschnitt|schnitt(programm|fenster)?|timeline|editor/], ["audio", /audio(-| )?studio|stems/],
-  ["beats", /beat(-| )?(maker|editor)/], ["motion", /animationen|motion/], ["automations", /automationen/], ["workflows", /workflows?|abläufe/], ["assets", /mediathek/]];
+  ["beats", /beat(-| )?(maker|editor)/], ["motion", /animationen|motion/], ["automations", /automationen/], ["workflows", /workflows?|abläufe/], ["assets", /mediathek/],
+  ["renders", /exporte|render/], ["overview", /(übersicht|dashboard).*suite|suite.*(übersicht|dashboard)/], ["code", /code-?werkzeug/], ["ops", /betrieb/],
+  ["settings", /suite-?einstellungen/], ["memory", /gedächtnis|suite-?gespräche/], ["ki", /ki-?(modelle|schlüssel|hub)/]];
 
 /** „Öffne das DJ-Pult“ → "dj". Nur kurze, klare Bitten ums Öffnen, sonst null. */
 export function openIntent(text) {
