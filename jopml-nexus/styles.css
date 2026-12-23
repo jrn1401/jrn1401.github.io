@@ -1440,6 +1440,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 .chat-media audio { max-width: 100%; }
 .chat-extras { gap: 6px; }
 .chat-tasks { gap: 8px; margin-top: 8px; }
+.suite-view { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--bg); }
+.suite-view-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line-2); }
+.suite-frame { flex: 1; width: 100%; border: 0; }
 .chat-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 16px; align-items: start; }
 .chat-side { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 10px; }
 .chat-side summary { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 13px; color: var(--text-2); }

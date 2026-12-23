@@ -20,6 +20,7 @@ import { currentChat, touchChat } from "./chats.js";
 import { chatSide } from "./chatside.js";
 import { pushChat } from "./chatsync.js";
 import { askSuite, taskCards } from "./suitechat.js";
+import { openIntent, openSuiteView, viewButton, VIEWS } from "./suiteview.js";
 import { readFile } from "./eventdocs.js";
 import { composerExtras, isViewable, canSee, createIntent, createMedia, mediaView, engine, isTextFile, readDocs, withDocs, KINDS } from "./chatmedia.js";
 import { AUFTRAG_INSTRUCTIONS, parseAuftrag, auftragBloecke, auftragText } from "./auftrag.js";
@@ -156,6 +157,8 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
     const b = h("div.bubble", { class: m.role === "user" ? "me" : "ai" }, m.role === "user" || m.error ? m.text : md(m.text));
     if (m.files?.length) b.append(h("div.row.wrap.chat-files", m.files.map((name) => h("span.tag", icon("file"), name))));
     if (m.media?.length) b.append(mediaView(m.media));
+    if (m.view && VIEWS[m.view]) b.append(h("div.row.wrap", viewButton(m.view)));
+    else if (m.media?.some((x) => x.kind === "music") && m.role === "assistant") b.append(h("div.row.wrap", viewButton("dj")));
     if (m.tasks?.length) b.append(taskCards(m.tasks, () => { save(st); if (chat) { touchChat(uid, st.key, local); if (!guest) pushChat(uid, st.key); } st.redraw(); }));
     if (m.error) {
       b.style.color = "var(--bad)";
@@ -294,6 +297,13 @@ export async function chatPanel({ admin = false, examples = null } = {}) {
   async function send() {
     let question = inp.value.trim();
     if ((!question && !extras.files.length) || st.busy) return;
+    // „Öffne das DJ-Pult“: die Ansicht kommt aus dem Gespräch, ohne KI-Anfrage
+    const view = !guest && !extras.files.length ? openIntent(question) : null;
+    if (view) {
+      st.history.push({ role: "user", text: question }, { role: "assistant", text: `${VIEWS[view][1]} aus deiner Creator Suite.`, view });
+      inp.value = st.draft = ""; done();
+      return openSuiteView(VIEWS[view][0], VIEWS[view][1]);
+    }
     const { mode, files } = extras.take();
     const prior = st.history.slice();
     local.set("ws:did-ai", true);

@@ -1,6 +1,7 @@
 // Schnitt, Audio und Abläufe im Chat: Die Nachricht geht an den Assistenten der Creator Suite auf dem eigenen PC.
 // Er schlägt Aktionen vor; ausgeführt wird erst auf Klick (Kosten vorher sichtbar).
 import { h, icon, errMsg, toast, confirmDialog } from "./ui.js";
+import { viewButton } from "./suiteview.js";
 import { engine, mediaView } from "./chatmedia.js";
 
 const slim = (a) => ({ id: a.id, type: a.type, title: a.title, description: a.description, usd: a.estimate?.usd || 0, status: a.status });
@@ -71,6 +72,7 @@ export function taskCards(tasks, changed) {
         h("button.btn.sm.ghost", { type: "button", onclick: reject }, "Ablehnen"))
         : h("div.row", h("span.badge", { class: t.status === "executed" ? "b-ok" : "b-idle" }, t.status === "executed" ? "Ausgeführt" : "Abgelehnt"),
           t.projectId && !t.media ? h("button.btn.sm", { type: "button", onclick: () => go(renderTask) }, icon("film"), "Als Video rendern") : null,
-          t.projectId ? h("a.btn.sm.ghost", { href: "studio/" }, "Im Studio bearbeiten") : null));
+          t.projectId ? viewButton("cut", `/projects/${encodeURIComponent(t.projectId)}/edit`, "Feinschnitt öffnen") : null,
+          t.media?.some((m) => m.kind === "music") ? viewButton("dj") : null));
   }));
 }

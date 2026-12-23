@@ -1,5 +1,6 @@
 // „Was ist neu“: kurze Einträge in einfacher Sprache, neueste zuerst. Ausführlich steht alles im CHANGELOG.md.
 export const NEWS = [
+  ["23.12.2026", "DJ-Pult und Feinschnitt im Chat", ["Schreib „Öffne das DJ-Pult“ oder „Feinschnitt öffnen“, oder klick bei einem Ergebnis darauf. Die Ansicht öffnet sich über dem Gespräch, ohne zweites Anmelden."]],
   ["23.12.2026", "Der Chat sieht Bilder und PDFs", ["Hänge ein Foto oder PDF an und frag danach. Das geht mit „Automatisch“ und den Gemini-Modellen, auch wenn dein PC aus ist."]],
   ["23.12.2026", "Schnitt, Audio und Abläufe im Chat", ["„Schnitt, Audio & Abläufe“ unter dem Eingabefeld wählen: Deine Creator Suite schlägt die Schritte vor, du führst sie mit einem Klick aus. Neue Videoprojekte kannst du direkt im Chat rendern und ansehen."]],
   ["23.12.2026", "Bilder, Musik, Videos und Anhänge im Chat", ["Unter dem Eingabefeld: Datei anhängen, Bild, Musik oder Video erstellen. Gerechnet wird in deiner Creator Suite auf deinem PC, das Ergebnis erscheint im Gespräch. Kostet ein Video Geld, fragt Nexus vorher."]],
