@@ -1,0 +1,447 @@
+// Eigener Bereich für jeden angemeldeten Nutzer: verknüpfte Projekte (Websites, Repos, Events, KI …),
+// Verbinden-Assistent, KI-Assistent über die eigenen Daten, Geteiltes, Design und Datenschutz.
+// Alles läuft über RLS (owner_id = auth.uid()) bzw. die Edge Function nx-api – keine fremden Daten sichtbar.
+import { teamHome } from "../lib/team.js";
+import { openBaukasten } from "../lib/baukasten.js";
+import { progressLine } from "../lib/projectkit.js";
+import { suggestCard } from "../lib/relations.js";
+import { loadAccess, accessBanner, codeCard, linkGoogleCard, isCodeAccount, bellButton } from "../lib/access.js";
+import { linkedEvents } from "../lib/evlink.js";
+import { securityCard } from "../lib/kontosec.js";
+import { dailyBriefing } from "../lib/aiassist.js";
+import { launcherButton, appButton } from "../lib/topextras.js";
+import { sb, q, rpc, nx, local } from "../lib/api.js";
+import { h, icon, clear, toast, toastErr, fmtAgo, fmtDateTime, fmtEUR, empty, errMsg, confirmDialog, formModal, debounce, stat, modal, errorHelp, setErrorFixer } from "../lib/ui.js";
+import { USER_HUBS, BOTTOM, PROFILE, allPages, visibleHubs, hubFor, hubTarget, hubBar, navArrows, newAddress, openHref, functionSearch } from "../lib/hubs.js";
+import { connectDialog, connectionsList, PROVIDERS } from "../lib/connect.js";
+import { designPanel } from "../lib/design.js";
+import { legalLinks, legalPage, LEGAL_PAGES } from "./legal.js";
+import { renderShared } from "./guest.js";
+import { CONFIG } from "../config.js";
+import { donateListItem } from "../lib/donate.js";
+import { eventTemplate } from "../lib/vorlagen.js";
+import { webCockpit, webList, siteFor } from "../lib/web.js";
+import { openShareDialog } from "../lib/share.js";
+import { memoryDialog } from "../lib/assistant.js";
+import { openChat } from "../lib/chatcore.js";
+import { transition } from "../lib/motion.js";
+import { viewToggle, charts } from "../lib/viewmode.js";
+import { donut, PALETTE } from "../lib/charts.js";
+import { tasksPage, tasksCard, firstSteps, helpPage, interestsCard, getModules, ROUTE_MODULE } from "./wsextra.js";
+import { aiDialog, newUserEvent, eventPage } from "./wsevents.js";
+import { loadGroups, cachedGroups, groupedList, newGroupDialog, assignGroup, suggestOnName } from "../lib/groups.js";
+import { suggestCategory, suggestGroup } from "../lib/grouping.js";
+import { eventPanel, pickEvents } from "../lib/evpanel.js";
+import { projectPage, importDialog } from "./wsproject.js";
+
+const KINDS = { all: ["Alle", "dashboard"], website: ["Websites", "globe"], repo: ["Repositories", "code"], event: ["Eventpläne", "calendar"], ai: ["KI", "sparkles"], database: ["Datenbanken", "server"], app: ["Apps", "box"], other: ["Sonstiges", "folder"] };
+const STATUS = { active: ["Aktiv", "b-ok"], error: ["Fehler", "b-bad"], building: ["Wird gebaut", "b-pri"], paused: ["Pausiert", "b-warn"], archived: ["Archiviert", "b-idle"] };
+const PNAME = Object.fromEntries(PROVIDERS.map((p) => [p[0], p[1]]));
+
+export async function renderWorkspace(root, who) {
+  const guest = !!who.anonymous;
+  const connect = (cb) => guest ? guestHint() : connectDialog(cb);
+  const guestHint = () => toast("Als Gast kannst du keine Dienste verbinden – melde dich mit Google an, um API-Schlüssel sicher zu speichern.", "err", 6000);
+  const account = (await sb.auth.getUser()).data.user;
+  const meta = account?.user_metadata || {};
+  const first = (meta.full_name || meta.name || who.email || "").split(/[\s@]/)[0];
+  const avatar = meta.avatar_url ? h("img.avatar", { src: meta.avatar_url, alt: "", referrerpolicy: "no-referrer" }) : h("div.avatar", (first || "?")[0].toUpperCase());
+  const body = h("main.content", { id: "content", tabindex: -1 });
+  // Vom Admin gesteuert: Funktionsschalter und Ankündigung (fehlt die Funktion noch, gilt: alles an)
+  const pub = await rpc("cc_public_config").catch(() => null);
+  const mods = guest ? null : getModules(meta);
+  const access = who.preview ? null : await loadAccess(); // Sperren und Aktionen (null, solange die SQL-Datei fehlt)
+  const FMOD = { tasks: "tasks", websites: "web", connections: "web", shares: "shares" };
+  const feat = (k) => pub?.features?.[k] !== false && (!mods || !FMOD[k] || mods.includes(FMOD[k]));
+  // Eigenes Modul „Events“ nur für Konten, die der Admin freigeschaltet hat; alle anderen nutzen die Vorlage „Eventplan“ unter Projekte
+  const evModule = !!account?.id && !!pub?.features?.events_users?.includes(account.id);
+  const EV_ROUTES = ["#/pflichten"];
+  const ann = pub?.announcement;
+  const annKey = ann ? `ws:ann:${ann.at || ann.text}` : null;
+  const banner = h("div", { role: "status" },
+    who.preview ? h("div.banner", { style: { margin: "0 0 12px" } }, icon("eye"), h("div", { style: { flex: 1 } }, "Vorschau: So sieht ein normales Konto die Website (mit deinen eigenen privaten Daten)."),
+      h("button.btn.sm.primary", { onclick: () => { local.set("asuser", false); location.hash = "#/users"; location.reload(); } }, "Zurück zur Admin-Ansicht")) : null,
+    ann && !local.get(annKey, false) ? h(`div.banner${ann.level === "warn" ? ".warn" : ann.level === "ok" ? ".ok" : ""}`, { style: { margin: "0 0 12px" } }, icon(ann.level === "warn" ? "alert" : "bell"),
+      h("div", { style: { flex: 1 } }, ann.text), h("button.btn.sm.ghost", { "aria-label": "Ankündigung schließen", onclick: (e) => { local.set(annKey, true); e.currentTarget.closest(".banner").remove(); } }, "OK")) : null,
+    accessBanner(access));
+  // Bereiche – gefiltert nach Admin-Schaltern, Gastmodus und den gewählten Interessen („Wofür nutzt du Nexus?“)
+  const FEAT = { "#/aufgaben": "tasks", "#/websites": "websites", "#/verbindungen": "connections", "#/geteilt": "shares", "#/studio": "ai", "#/studio/ki": "ai", "#/hilfe": "help", "#/kinetz": "ai", "#/ki-link": "ai", "#/verbrauch": "ai" };
+  // Optionale Seiten erst zeigen, wenn es sie gibt (werden von anderen Teilen nachgeliefert)
+  const OPTIONAL = { "#/ki-link": "./kilink.js" };
+  const have = {};
+  await Promise.all(Object.entries(OPTIONAL).map(async ([r, f]) => { have[r] = await fetch(new URL(f, import.meta.url), { method: "HEAD" }).then((x) => x.ok).catch(() => false); }));
+  const allowed = (r) => !(guest && ["#/verbindungen", "#/apps", "#/kinetz", "#/ki-link", "#/automationen", "#/dateien", "#/cloud", "#/links", "#/tarif", "#/module"].includes(r)) && (!FEAT[r] || feat(FEAT[r])) && (!EV_ROUTES.includes(r) || evModule) && (!mods || !ROUTE_MODULE[r] || mods.includes(ROUTE_MODULE[r])) && (!(r in OPTIONAL) || have[r]);
+  const HUBS = visibleHubs(USER_HUBS, allowed);
+  const menu = PROFILE.filter(([href]) => allowed(href));
+  const goHub = (hub) => (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); openHref(hubTarget(hub)); };
+  const row = ([href, t, ic, d], close) => h("a.list-item", { href, onclick: close }, icon(ic), h("div.li-main", h("div.li-title", t), d ? h("div.li-sub", d) : null));
+  const signOut = async () => { await sb.auth.signOut({ scope: "local" }); location.hash = ""; location.reload(); };
+  const profileMenu = () => {
+    const m = modal("Profil", h("div.stack", h("div.muted", who.email || "Gast"),
+      h("nav.list", { "aria-label": "Profilmenü" }, menu.map((x) => row(x, () => m.close()))),
+      h("button.btn", { onclick: signOut }, icon("logout"), "Abmelden")));
+  };
+  const search = () => functionSearch([...allPages(HUBS), ...menu].map(([href, title, ic, sub]) => ({ href, title, icon: ic, sub })));
+  // Handy: unten Chat, Projekte, Ablage und „Mehr“
+  const tabbar = h("nav.ws-tabbar", { "aria-label": "Bereiche" },
+    BOTTOM.map((id) => HUBS.find((x) => x.id === id)).filter(Boolean).map((hub) => h("a", { href: hub.tabs[0][0], dataset: { hub: hub.id }, onclick: goHub(hub) }, icon(hub.icon), h("span", hub.label))),
+    h("button", { type: "button", onclick: () => {
+      const m = modal("Mehr", h("div.list",
+        HUBS.filter((x) => !BOTTOM.includes(x.id)).map((hub) => [h("div.nav-label", hub.label), [...hub.tabs, ...hub.more].map((x) => row(x, () => m.close()))]),
+        h("div.nav-label", "Profil"), menu.map((x) => row(x, () => m.close())),
+        h("button.list-item", { onclick: () => { m.close(); giveFeedback(); } }, icon("send"), h("div.li-main", h("div.li-title", "Rückmeldung geben"))),
+        h("a.list-item", { href: "#/download", onclick: (e) => { e.preventDefault(); m.close(); location.hash = "#/download"; location.reload(); } }, icon("download"), h("div.li-main", h("div.li-title", "JOPML Launcher herunterladen")))));
+    } }, icon("menu"), h("span", "Mehr")));
+  const top = h("header.guest-top",
+    h("a.brand", { href: "#/" }, h("div.brand-mark", icon("logo")), h("div.brand-text", CONFIG.appName, h("small", "Mein Bereich"))),
+    h("nav.ws-nav", { "aria-label": "Bereiche" }, HUBS.map((hub) => h("a", { href: hub.tabs[0][0], dataset: { hub: hub.id }, title: hub.hint || hub.label, onclick: goHub(hub) }, hub.label))),
+    h("div.spacer"), navArrows(), h("button.icon-btn", { title: "Suchen (Strg K)", "aria-label": "Suchen", onclick: search }, icon("search")), appButton(), launcherButton(), guest ? null : bellButton(),
+    h("button.icon-btn.fb-btn", { title: "Rückmeldung geben", "aria-label": "Rückmeldung geben", onclick: () => giveFeedback() }, icon("send")),
+    h("button.icon-btn", { title: who.email, "aria-label": "Profil", style: { padding: 0 }, onclick: profileMenu }, avatar));
+  const giveFeedback = () => import("../lib/feedback.js").then((m) => m.feedbackDialog({ route: location.hash })).catch(toastErr);
+  setErrorFixer((text) => (feat("ai") ? aiDrawer(text) : null));
+  clear(root, h("a.skip-link", { href: "#content", onclick: (e) => { e.preventDefault(); body.focus(); } }, "Zum Inhalt springen"), h("div.guest-wrap", top, body, tabbar));
+
+  let seq = 0;
+  async function show() {
+    const moved = newAddress(location.hash);
+    if (moved) { location.replace(moved); return; }
+    if (location.hash === "#/neues-event") { location.replace("#/projects?gruppe=events"); setTimeout(() => Promise.resolve().then(() => Promise.all([import("../lib/eventwizard.js"), import("./wsevents.js")]).then(([w, e]) => w.eventWizard({ admin: false, quick: () => e.eventForm(null, (x) => { location.hash = `#/events/${x.id}`; }) }))), 500); return; }
+    const hash = (location.hash || "#/").split("?")[0];
+    const s = ++seq;
+    const alias = hash.startsWith("#/g/") ? "#/geteilt" : hash.startsWith("#/p/") ? "#/projects" : !evModule && /^#\/(events|pflichten)(\/|$)/.test(hash) ? "#/projects" : hash;
+    const curHub = hubFor(HUBS, alias)?.hub.id;
+    root.querySelectorAll(".ws-nav a, .ws-tabbar a").forEach((a) => { const on = a.dataset.hub === curHub; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    body.replaceChildren(h("div.skel", { style: { height: "160px" } }));
+    try {
+      let node;
+      const g = hash.match(/^#\/g\/([0-9a-f-]{36})$/);
+      const leg = hash.match(/^#\/(impressum|datenschutz|nutzung|agb|inhalte|ki|cookies|barrierefreiheit|veranstalter|sicherheit|melden|widerrufen|kuendigen)$/);
+      if (leg) node = await legalPage(leg[1]);
+      else if (g) { const p = await rpc("cc_guest_open", { p_share: g[1] }); node = h("div", h("div.crumb", h("a", { href: "#/geteilt" }, "Mit dir geteilt"), icon("chevronR"), h("span", p.event?.name || p.project?.name || p.file?.name)), renderShared(p, { shareId: g[1] }, null)); }
+      else if (hash === "#/verbindungen" && feat("connections")) node = await connectionsPage();
+      else if (hash === "#/websites" && feat("websites")) node = h("div", h("div.page-head", h("div", h("h1", "Websites"), h("p", "Live-Besucher, Erreichbarkeit und Netlify-Daten deiner Websites"))), await webList((r) => `#/websites/${r.id}`));
+      else if (/^#\/websites\/[0-9a-f-]{36}$/.test(hash)) node = await sitePage(hash.slice(11));
+      else if (hash === "#/projects") node = await projectsPage();
+      else if (hash === "#/tarif" && allowed("#/tarif")) node = await planPage();
+      else if (hash === "#/geteilt" && feat("shares")) node = await sharedPage();
+      else if (hash === "#/aufgaben" && feat("tasks")) node = await tasksPage();
+      else if (/^#\/module(\/[\w-]+)?$/.test(hash) && !guest) node = await (await import("./module.js")).default({ args: [hash.slice(9) || undefined], user: who });
+      else if (/^#\/p\/[0-9a-f-]{36}$/.test(hash)) node = await projectPage(hash.slice(4), { ask: feat("ai") ? (t) => aiDrawer(t) : null });
+      else if (/^#\/events\/[0-9a-f-]{36}$/.test(hash)) node = await eventPage(hash.slice(9));
+      else if (/^#\/scan\/nx\/[0-9a-f-]{36}$/.test(hash)) { const m = await import("./scan.js"); node = await m.default({ args: ["nx", hash.slice(10)] }); }
+      else if (hash === "#/hilfe" && feat("help")) node = helpPage((t) => aiDrawer(t));
+      else if (hash === "#/einstellungen") node = settingsPage();
+      else if (hash === "#/feedback") { const m = await import("./feedback.js"); node = await m.default({ admin: false }); }
+      else if (hash === "#/neu") { const m = await import("./neu.js"); node = await m.default(); }
+      else if (/^#\/erweitern(\/\w+)?$/.test(hash)) { const m = await import("./center.js"); node = await m.default({ args: [hash.split("/")[2]].filter(Boolean), admin: false }); }
+      else if (/^#\/wissen(\/[\w-]+)?$/.test(hash)) { const m = await import("./wissen.js"); node = await m.default({ args: [hash.split("/")[2]].filter(Boolean) }); }
+      else if (hash === "#/automationen" && allowed("#/automationen")) { const m = await import("./automations.js"); node = await m.default(); }
+      else if (hash === "#/gaming") { const m = await import("./gaming.js"); node = await m.default(); }
+      else if (hash === "#/pflichten") { const m = await import("./pflichten.js"); node = await m.default({ admin: false }); }
+      else if (hash === "#/schule") { const m = await import("./schule.js"); node = await m.userSchoolPage(); }
+      else if (hash === "#/dateien" && allowed("#/dateien")) { const m = await import("./wsfiles.js"); node = await m.userFilesPage({ query: new URLSearchParams(location.hash.split("?")[1] || "") }); }
+      else if (hash === "#/cloud" && allowed("#/cloud")) { const m = await import("./cloud.js"); node = await m.default(); }
+      else if (hash === "#/links" && allowed("#/links")) { const m = await import("./links.js"); node = await m.default({ user: true }); }
+      else if (hash === "#/verbrauch" && feat("ai")) { const m = await import("./wsusage.js"); node = await m.userUsagePage(); }
+      else if (hash === "#/netz") { const m = await import("./netz.js"); node = await m.default({ admin: false }); }
+      else if (/^#\/apps(\/[0-9a-f-]{36})?$/.test(hash) && allowed("#/apps")) { const m = await import("./apps.js"); node = await m.default({ args: [hash.split("/")[2]].filter(Boolean), query: new URLSearchParams(location.hash.split("?")[1] || "") }); }
+      else if (/^#\/(kinetz|creator)(\/\w+)?$/.test(hash) && allowed("#/kinetz")) { const m = await import("./creator.js"); node = await m.default({ args: [hash.split("/")[2]].filter(Boolean), query: new URLSearchParams(location.hash.split("?")[1] || ""), user: null }); }
+      else if ((hash === "#/" || hash === "#" ) && feat("ai")) { const m = await import("./chat.js"); node = await m.default({ args: [], user: null }); }
+      else if (/^#\/ki-link(\/\w+)?$/.test(hash) && allowed("#/ki-link")) { const m = await import("./kilink.js"); node = await m.default({ args: [hash.split("/")[2]].filter(Boolean), query: new URLSearchParams(location.hash.split("?")[1] || ""), user: null }); }
+      else if (/^#\/recht(\/\w+)?$/.test(hash)) { const { rechtPage } = await import("./recht.js"); node = await rechtPage(hash.split("/")[2] || "", { admin: !!who.admin }); }
+      else if (/^#\/studio(\/\w+)?$/.test(hash)) { const { studioPage } = await import("./studio.js"); node = await studioPage(hash.split("/")[2] || "", { admin: !!who.admin, uid: who.id }); }
+      else node = await overview();
+      if (s !== seq) return;
+      transition(() => {
+        if (s !== seq) return;
+        body.replaceChildren(...[banner, leg ? null : hubBar(HUBS, alias), node, leg ? null : legalLinks()].filter(Boolean));
+        document.title = `${leg ? LEGAL_PAGES[leg[1]] : (node.querySelector?.("h1")?.textContent || top.querySelector(".ws-nav a.on")?.textContent || "Mein Bereich")} · ${CONFIG.appName}`;
+        if (location.hash !== "#/" && document.activeElement?.closest?.(".ws-nav")) body.focus({ preventScroll: true });
+      });
+    } catch (e) {
+      if (s === seq) body.replaceChildren(empty("alert", "Konnte nicht geladen werden", /not_shared/.test(errMsg(e)) ? "Diese Freigabe gibt es nicht mehr." : errMsg(e), errorHelp(e, show)));
+    }
+  }
+
+  // ---------- Übersicht ----------
+  async function overview() {
+    const [projects, conns, shared, usage, allEvents] = await Promise.all([
+      q(sb.from("nx_projects").select("*").order("pinned", { ascending: false }).order("updated_at", { ascending: false }).limit(500)),
+      q(sb.from("cc_connections").select("id,provider,status,last_sync")),
+      rpc("cc_guest_list").catch(() => []),
+      nx("usage").catch(() => null),
+      q(sb.from("nx_events").select("id,name,event_date,tickets,nx_project_id,created_at").order("event_date").limit(200)).catch(() => [])]);
+    const myEvents = allEvents.filter((e) => e.event_date && new Date(e.event_date) > Date.now() - 86400_000).slice(0, 30);
+    const hasEvents = evModule || allEvents.length > 0;
+    const err = conns.filter((c) => c.status === "error").length;
+    const hour = new Date().getHours();
+    const web = guest ? [] : await rpc("cc_web_overview").catch(() => []);
+    const live = web.reduce((a, w) => a + (w.live || 0), 0);
+    // Startseite anpassen: Bereiche ein-/ausblenden (pro Gerät)
+    const hide = local.get("ws:hide", {});
+    const evCfg = local.get("ws:ev", null);
+    const statSel = local.get("ws:stats", null) || ["projects", "conns", "web", "ai"];
+    const wsStats = WS_STATS.filter(([k]) => hasEvents || !["events", "tickets", "revenue"].includes(k));
+    const customize = () => {
+      const opts = [["stats", "Kennzahlen"], ...(hasEvents ? [["events", "Event-Prognose"]] : []), ["brief", "KI-Briefing"], ["quick", "„Was möchtest du tun?“"], ["steps", "Erste Schritte"], ["tasks", "Aufgaben & Schnellzugriff"]];
+      const st = new Set(statSel);
+      let ev = Array.isArray(evCfg) ? [...evCfg] : null;
+      const box = h("div.stack", { style: { gap: "14px" } });
+      const chip = (on, l, fn) => h("button.chip", { type: "button", class: on ? "on" : "", "aria-pressed": String(on), onclick: fn }, l);
+      const draw2 = () => box.replaceChildren(
+        h("div", h("h4.dc-h", "Bereiche"), ...opts.map(([k, t]) => h("label.check", h("input", { type: "checkbox", checked: !hide[k], onchange: (e) => { hide[k] = !e.target.checked; } }), t))),
+        h("div", h("h4.dc-h", "Kennzahlen oben"), h("div.row.wrap", { style: { gap: "6px" } }, ...wsStats.map(([k, l]) => chip(st.has(k), l, () => { st.has(k) ? st.delete(k) : st.add(k); draw2(); })))),
+        !hasEvents ? null : h("div", h("h4.dc-h", "Event-Prognose – welche Events?"),
+          h("label.check", h("input", { type: "checkbox", checked: ev === null, onchange: (e) => { ev = e.target.checked ? null : myEvents.slice(0, 1).map((x) => x.id); draw2(); } }), "Automatisch das nächste Event"),
+          ev === null ? null : myEvents.length ? h("div.row.wrap", { style: { gap: "6px", marginTop: "6px" } }, ...myEvents.map((x) => chip(ev.includes(x.id), x.name, () => { ev = ev.includes(x.id) ? ev.filter((y) => y !== x.id) : [...ev, x.id]; draw2(); }))) : h("p.faint", "Noch keine anstehenden Events."),
+          h("p.faint", { style: { fontSize: "12.5px", margin: "6px 0 0" } }, "Welche Zahlen und Prognosen je Event (Ergebnis, Break-even, Pro Gast …) erscheinen, wählst du am Zahnrad der Event-Leiste.")));
+      draw2();
+      const m = modal("Startseite anpassen", box, { foot: [
+        h("button.btn.ghost", { onclick: () => { local.set("ws:hide", {}); local.set("ws:stats", null); local.set("ws:ev", null); m.close(); show(); } }, icon("refresh"), "Standard"),
+        h("button.btn.primary", { onclick: () => { local.set("ws:hide", hide); local.set("ws:stats", WS_STATS.map(([k]) => k).filter((k) => st.has(k))); local.set("ws:ev", ev && ev.length ? ev : null); m.close(); show(); } }, icon("check"), "Speichern")] });
+    };
+    const tk = myEvents.reduce((a, e) => { a.sold += Number(e.tickets?.sold) || 0; a.rev += Number(e.tickets?.revenue) || 0; return a; }, { sold: 0, rev: 0 });
+    const STATB = {
+      projects: () => statBox("Projekte", projects.length, "folder"),
+      conns: () => statBox("Verbindungen", conns.length, "link", err ? `${err} mit Fehler` : null),
+      web: () => web.length ? statBox("Websites live", h("span.row", { style: { gap: "10px" } }, h("span.live-dot", { class: live ? "on" : "" }), String(live)), "globe", `${web.reduce((a, w) => a + (w.today_uv || 0), 0)} Besucher heute`) : statBox("Mit dir geteilt", shared.length, "users"),
+      ai: () => statBox("KI-Fragen heute", usage ? `${usage.requests_today}${usage.limit ? ` / ${usage.limit}` : ""}` : "–", "sparkles", usage?.limit ? "eigener KI-Schlüssel = ohne Limit" : null),
+      events: () => statBox("Anstehende Events", myEvents.length, "calendar", myEvents[0] ? `nächstes: ${myEvents[0].name}` : null),
+      tickets: () => statBox("Tickets verkauft", tk.sold, "ticket", "alle anstehenden Events"),
+      revenue: () => statBox("Ticket-Einnahmen", fmtEUR(tk.rev), "zap", "alle anstehenden Events"),
+      shared: () => statBox("Mit dir geteilt", shared.length, "users"),
+    };
+    const shownEvents = hasEvents && !hide.events ? pickEvents(myEvents, evCfg, 1) : [];
+    return h("div",
+      guest ? h("div.banner", { style: { marginBottom: "14px", alignItems: "center" } }, icon("info"),
+        h("div", { style: { flex: 1 } }, "Du bist als Gast angemeldet – alles wird nach 7 Tagen gelöscht. Sichere dein Konto mit Google: deine Projekte und das KI-Wissen bleiben erhalten, und du kannst Dienste verbinden, Websites live sehen und teilen."),
+        h("button.btn.primary", { onclick: async (e) => { const ct = e.currentTarget; ct.disabled = true; const { secureGuest } = await import("../lib/upgrade.js"); await secureGuest(); ct.disabled = false; } }, icon("lock"), "Mit Google sichern")) : null,
+      h("section.hero",
+        h("div", h("h1", `${hour < 11 ? "Guten Morgen" : hour < 18 ? "Hallo" : "Guten Abend"}${first ? `, ${first}` : ""}`),
+          h("p", conns.length ? `${projects.length} Projekte aus ${conns.length} Verbindung${conns.length === 1 ? "" : "en"} · stündlich aktualisiert` : "Füge einen API-Schlüssel ein – dein Bereich füllt sich automatisch.")),
+        h("div.row.wrap", { style: { gap: "8px" } }, h("button.btn.ghost", { title: "Startseite anpassen", "aria-label": "Startseite anpassen", onclick: customize }, icon("settings")), guest ? h("button.btn.primary", { onclick: () => editProject() }, icon("plus"), "Projekt anlegen") : h("button.btn.primary", { onclick: () => connect(show) }, icon("link"), "Verbinden"))),
+      hide.stats ? null : h("div.grid.g-4", { style: { marginBottom: "18px" } }, ...statSel.filter((k) => STATB[k] && wsStats.some(([x]) => x === k)).map((k) => STATB[k]())),
+      ...shownEvents.map((e) => h("div", { style: { marginBottom: "16px" } }, eventPanel(e.id, { admin: false, name: e.name }))),
+      feat("ai") && !hide.brief && projects.length ? h("div", { style: { marginBottom: "16px" } }, dailyBriefing({ key: "brief-ws", onOpen: () => aiDrawer("Was soll ich heute als Erstes tun – und warum?") })) : null,
+      hide.quick ? null : h("section.card.quick-studio", h("div.card-head", h("h3", "Was möchtest du tun?")),
+        h("div.card-body.qs-grid", [["bogen", "check", "Projekt planen", "Bogen ausfüllen – Plan + Rechts-Check"], ["web", "external", "Website bauen", "Projekt-, Link- oder Push-Seite"],
+          ["marketing", "zap", "Werbung machen", "QR, Visitenkarten, Shirts, Posts"], ["summary", "book", "Zusammenfassen", "Stand aller Projekte"]].map(([k, ic, t, d]) =>
+          h("a.qs-item", { href: `#/studio/${k}` }, h("span.studio-ic", icon(ic)), h("span", h("b", t), h("small", d)))))),
+      guest ? null : interestsCard({ current: mods }),
+      hide.steps ? null : firstSteps({ projects: projects.length, conns: conns.length, guest, shared: shared.length || 0 }),
+      hide.tasks ? null : h("div.grid.g-2", { style: { marginBottom: "16px" } }, feat("tasks") ? await tasksCard() : null, h("section.card", h("div.card-head", h("h3", "Schnellzugriff")), h("div.card-body", h("div.list",
+        h("a.list-item", { href: "#/aufgaben" }, icon("check"), h("div.li-main", h("div.li-title", "Aufgabe notieren"))),
+        h("button.list-item", { onclick: () => importDialog() }, icon("sparkles"), h("div.li-main", h("div.li-title", "Aus Claude oder Text einfügen"), h("div.li-sub", "Notizen, Zahlen, Tabellen → übersichtliche Kacheln"))),
+        h("a.list-item", { href: "#/skills", onclick: (e) => { e.preventDefault(); location.hash = "#/skills"; location.reload(); } }, icon("bot"), h("div.li-main", h("div.li-title", "Claude-Skills für Nexus"), h("div.li-sub", "Anleitung, Download und Prompt"))),
+        h("a.list-item", { href: "#/download", onclick: (e) => { e.preventDefault(); location.hash = "#/download"; location.reload(); } }, icon("download"), h("div.li-main", h("div.li-title", "JOPML Launcher herunterladen"))),
+        h("a.list-item", { href: "#/hilfe" }, icon("info"), h("div.li-main", h("div.li-title", "Hilfe & Anleitungen"))),
+        donateListItem())))),
+      err ? h("div.banner.bad", { style: { marginBottom: "14px" } }, icon("alert"), h("div", `${err} Verbindung${err === 1 ? "" : "en"} mit Fehler – `, h("a", { href: "#/verbindungen" }, "ansehen"))) : null,
+      projects.length ? h("section.card", { style: { marginBottom: "16px" } }, h("div.card-head", h("h3", "Weitermachen"), h("a.btn.sm.ghost", { href: "#/projects" }, "Alle Projekte", icon("chevronR"))),
+        h("div.card-body", h("div.list", projects.slice(0, 4).map((p) => h("a.list-item", { href: `#/p/${p.id}` }, icon(KINDS[p.kind]?.[1] || "folder"), h("div.li-main", h("div.li-title", p.name), h("div.li-sub", `aktualisiert ${fmtAgo(p.updated_at)}`)))))))
+        : h("div.card", { style: { marginBottom: "16px" } }, empty("folder", "Noch keine Projekte", "Lege dein erstes an oder verbinde einen Dienst.", h("a.btn.primary", { href: "#/projects" }, icon("plus"), "Zu den Projekten"))));
+  }
+
+  // ---------- Projekte ----------
+  async function projectsPage() {
+    const [projects, allEvents, myTasks, store] = await Promise.all([
+      q(sb.from("nx_projects").select("*").order("pinned", { ascending: false }).order("updated_at", { ascending: false }).limit(500)),
+      q(sb.from("nx_events").select("id,name,event_date,tickets,nx_project_id,created_at").order("event_date").limit(200)).catch(() => []),
+      q(sb.from("nx_tasks").select("title,done").limit(500)).catch(() => []),
+      loadGroups()]);
+    // Aufgaben gehören über den Titel „Projekt: …“ zu einem Projekt
+    const progressOf = (name) => { const x = myTasks.filter((t) => t.title.startsWith(`${name}: `)); return [x.filter((t) => t.done).length, x.length]; };
+    // Eventpläne stehen bei den Projekten; wer schon eins mit einem Projekt verknüpft hat, sieht es dort am Projekt
+    const plans = allEvents.filter((e) => !projects.some((p) => p.id === e.nx_project_id));
+    let kind = local.get("ws:kind", "all"), term = "";
+    const grid = h("div");
+    const focus = /[?&]gruppe=events/.test(location.hash) ? "Events" : "";
+    const counts = projects.reduce((a, p) => ((a[p.kind] = (a[p.kind] || 0) + 1), a), {});
+    const kinds = plans.length ? { ...counts, event: (counts.event || 0) + plans.length } : counts;
+    const tabs = h("div.kind-tabs", Object.entries(KINDS).filter(([k]) => k === "all" || kinds[k]).map(([k, [t, ic]]) =>
+      h("button.chip", { class: k === kind ? "on" : "", onclick: (e) => { kind = k; local.set("ws:kind", k); tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.currentTarget)); draw(); } }, icon(ic), t, h("span.faint", ` ${k === "all" ? projects.length + plans.length : kinds[k]}`))));
+    const search = h("input.input", { type: "search", placeholder: "Projekte durchsuchen …", "aria-label": "Projekte durchsuchen", style: { maxWidth: "280px" }, oninput: debounce((e) => { term = e.target.value.toLowerCase(); draw(); }, 150) });
+    let evOf = new Map();
+    linkedEvents().then((m) => { evOf = m; if (m.size) draw(); });
+    function draw() {
+      const list = projects.filter((p) => (kind === "all" || p.kind === kind) && (!term || `${p.name} ${p.description} ${p.url ?? ""} ${p.provider}`.toLowerCase().includes(term)));
+      const found = plans.filter((e) => (kind === "all" || kind === "event") && (!term || e.name.toLowerCase().includes(term)));
+      const items = [
+        ...list.map((p) => ({ ref: `nx:${p.id}`, name: p.name, archived: p.status === "archived", auto: p.kind === "event" || evOf.has(p.id) ? "Events" : KINDS[p.kind]?.[0] || "Sonstiges", card: () => card(p) })),
+        ...found.map((e) => ({ ref: `ev:${e.id}`, name: e.name, auto: "Events", card: () => planCard(e) })),
+      ];
+      grid.replaceChildren(items.length ? groupedList(store, items, { open: !!term || kind !== "all", focus, redraw: draw }) : h("div.card", projects.length ? empty("search", "Nichts gefunden", "Anderen Filter oder Suchbegriff probieren.")
+        : empty("link", "Noch keine Projekte", "Verbinde Netlify, GitHub, Vercel, Supabase oder Eventfrog – deine Websites, Repos und Events erscheinen dann automatisch hier. Oder lege ein Projekt von Hand an.",
+          h("div.row", { style: { justifyContent: "center", gap: "8px" } }, h("button.btn.primary", { onclick: () => connect(show) }, icon("link"), "Dienst verbinden"), h("button.btn", { onclick: () => importDialog() }, icon("sparkles"), "Aus Claude/Text einfügen"), h("button.btn", { onclick: () => openBaukasten() }, icon("layers"), "Baukasten"), h("button.btn", { onclick: () => editProject() }, icon("plus"), "Von Hand")))));
+    }
+    const planCard = (e) => h("article.card.ws-card",
+      h("div.row", { style: { gap: "10px", alignItems: "flex-start" } }, h("div.li-icon", icon("calendar")),
+        h("div.li-main", h("a.li-title", { href: `#/events/${e.id}`, style: { color: "inherit" } }, e.name), h("div.li-sub", e.event_date ? `Eventplan · ${fmtDateTime(e.event_date)}` : "Eventplan · Datum offen"))),
+      h("div.row", { style: { marginTop: "auto", justifyContent: "flex-end" } }, h("a.btn.sm", { href: `#/events/${e.id}` }, "Öffnen")));
+    const card = (p) => {
+      const ev = evOf.get(p.id), t = ev ? null : p.metadata?.tickets;
+      return h("article.card.ws-card",
+        h("div.row", { style: { gap: "10px", alignItems: "flex-start" } },
+          h("div.li-icon", icon(KINDS[p.kind]?.[1] || "folder")),
+          h("div.li-main", h("a.li-title", { href: `#/p/${p.id}`, style: { color: "inherit" } }, p.name), h("div.li-sub", [PNAME[p.provider] || (p.provider === "manual" ? "Von Hand" : p.provider), `aktualisiert ${fmtAgo(p.updated_at)}`].join(" · "))),
+          h("button.icon-btn.sm", { title: p.pinned ? "Lösen" : "Anheften", "aria-label": p.pinned ? "Lösen" : "Anheften", class: p.pinned ? "on" : "", onclick: async () => { try { await q(sb.from("nx_projects").update({ pinned: !p.pinned }).eq("id", p.id)); show(); } catch (e) { toastErr(e); } } }, icon("pin"))),
+        p.description ? h("p.ws-desc", p.description.slice(0, 220)) : null,
+        progressLine(progressOf(p.name)),
+        ev ? h("a.badge.b-pri", { href: `#/events/${ev.id}`, style: { alignSelf: "flex-start" } }, `gehört zum Event „${ev.name}“`) : null,
+        t ? h("div.row.wrap.faint", { style: { gap: "12px", fontSize: "12.5px" } }, h("span", `${t.sold ?? 0} Tickets`), t.revenue !== undefined ? h("span", `Umsatz bisher ${fmtEUR(t.revenue)}`) : null, p.metadata?.date ? h("span", fmtDateTime(p.metadata.date)) : null) : null,
+        h("div.row", { style: { gap: "6px", marginTop: "auto" } },
+          h("span.badge", { class: STATUS[p.status]?.[1] || "b-idle" }, STATUS[p.status]?.[0] || p.status),
+          h("div.spacer"),
+          p.kind === "website" && p.url && !guest ? h("button.btn.sm.primary", { onclick: async (e) => { const ct = e.currentTarget; ct.disabled = true; try { const s2 = await siteFor("nx", p.id); location.hash = `#/websites/${s2.id}`; } catch (er) { toastErr(er); ct.disabled = false; } } }, icon("activity"), "Live") : null,
+          p.url ? h("a.btn.sm", { href: p.url, target: "_blank", rel: "noopener noreferrer", title: "Öffnen", "aria-label": "Öffnen" }, icon("external")) : null,
+          !guest ? h("button.btn.sm.ghost", { "aria-label": "Teilen", title: "Teilen", onclick: () => openShareDialog("nx_project", p.id, p.name, { tickets: !!p.metadata?.tickets }) }, icon("users")) : null,
+          h("button.btn.sm.ghost", { "aria-label": "KI fragen", title: "KI zu diesem Projekt fragen", onclick: () => aiDrawer(`Wie steht es um „${p.name}“ und was sollte ich als Nächstes tun?`, { type: "project", id: p.id, name: p.name }) }, icon("sparkles")),
+          h("button.btn.sm.ghost", { "aria-label": "Bearbeiten", title: "Bearbeiten", onclick: () => editProject(p) }, icon("edit"))));
+    };
+    draw();
+    const counted = h("p", `${projects.length + plans.length} insgesamt`);
+    return h("div",
+      h("div.page-head", h("div", h("h1", "Projekte"), counted),
+        h("div.row.wrap", { style: { gap: "8px" } }, h("button.btn", { onclick: () => importDialog() }, icon("sparkles"), "Aus Claude/Text einfügen"), guest ? null : h("button.btn", { onclick: () => connect(show) }, icon("link"), "Dienst verbinden"), h("button.btn", { onclick: () => openBaukasten() }, icon("layers"), "Baukasten"), h("button.btn", { onclick: () => newGroupDialog(store, draw) }, icon("folder"), "Neue Kategorie"),
+          evModule ? [h("button.btn", { onclick: () => aiDialog(null, (id) => { location.hash = `#/events/${id}`; }) }, icon("bot"), "Event in einem Satz"), h("button.btn", { onclick: () => newUserEvent() }, icon("calendar"), "Neues Event")] : null,
+          h("button.btn.primary", { onclick: () => editProject() }, icon("plus"), "Projekt"))),
+      suggestCard(),
+      h("div.row.wrap", { style: { justifyContent: "space-between", gap: "10px", marginBottom: "4px" } }, tabs, h("div.row", { style: { gap: "8px" } }, viewToggle(), search)),
+      grid,
+      charts() && projects.length ? h("div.grid.g-2", { style: { marginTop: "16px" } },
+        h("section.card", h("div.card-head", h("h3", "Projekte nach Art")), h("div.card-body", donut(Object.entries(counts).map(([k, n], i) => ({ name: KINDS[k]?.[0] || k, value: n, color: PALETTE[i % 6] })), { size: 110 }))),
+        h("section.card", h("div.card-head", h("h3", "Status")), h("div.card-body", donut(Object.entries(projects.reduce((m, p) => ((m[p.status] = (m[p.status] || 0) + 1), m), {})).map(([k, n], i) => ({ name: STATUS[k]?.[0] || k, value: n, color: PALETTE[(i + 2) % 6] })), { size: 110 })))) : null);
+  }
+  const WS_STATS = [["projects", "Projekte"], ["conns", "Verbindungen"], ["web", "Websites live"], ["ai", "KI-Fragen heute"], ["events", "Anstehende Events"], ["tickets", "Tickets verkauft"], ["revenue", "Ticket-Einnahmen"], ["shared", "Mit dir geteilt"]];
+  const statBox = (label, v, ic, sub) => stat(label, typeof v === "object" ? v : String(v), { ic, sub });
+
+  async function editProject(p = null) {
+    const store = await cachedGroups();
+    const names = store.list.length ? new Map((await q(sb.from("nx_projects").select("id,name").limit(500)).catch(() => [])).map((x) => [`nx:${x.id}`, x.name])) : new Map();
+    const ref = p ? `nx:${p.id}` : null;
+    const cur = store.list.find((g) => g.members.includes(ref))?.id || "";
+    const m = formModal(p ? "Projekt bearbeiten" : "Projekt anlegen", [
+      { name: "name", label: "Name", value: p?.name, required: true, max: 120 },
+      { name: "kind", label: "Art", type: "select", half: true, value: p?.kind || "website", options: Object.entries(KINDS).filter(([k]) => k !== "all").map(([k, [t]]) => [k, t]) },
+      { name: "status", label: "Status", type: "select", half: true, value: p?.status || "active", options: Object.entries(STATUS).map(([k, [t]]) => [k, t]) },
+      ...(store.list.length ? [{ name: "group", label: "Kategorie", type: "select", value: cur, options: [["", "Automatisch (nach Art)"], ...store.list.map((g) => [g.id, g.name])] }] : []),
+      { name: "url", label: "Link (https://…)", value: p?.url, max: 500, placeholder: "https://" },
+      { name: "description", label: "Beschreibung / Notizen", type: "textarea", value: p?.description, max: 4000 },
+    ], async (v) => {
+      if (v.url && !/^https?:\/\/[^\s]+$/i.test(v.url)) throw new Error("Link muss mit https:// beginnen.");
+      const row = { name: v.name, kind: v.kind, status: v.status, url: v.url || null, description: v.description, updated_at: new Date().toISOString() };
+      // Neues Event-Projekt: der Fragebogen legt Projekt und Event zusammen an
+      if (!p && v.kind === "event") { setTimeout(() => newUserEvent({ name: v.name }), 300); return; }
+      let id = p?.id;
+      if (p) await q(sb.from("nx_projects").update(row).eq("id", p.id));
+      else id = (await q(sb.from("nx_projects").insert({ ...row, provider: "manual" }).select("id").single()))?.id;
+      if ("group" in v && id) await assignGroup(store, `nx:${id}`, v.group || null);
+      toast("Gespeichert"); show();
+      // Als Event eingeordnet und noch ohne Event: Fragebogen anbieten
+      if (p && v.kind === "event" && p.kind !== "event" && !(await q(sb.from("nx_events").select("id").eq("nx_project_id", p.id).limit(1)).catch(() => [1])).length) setTimeout(() => newUserEvent({ name: v.name }, p.id), 600);
+    }, { submit: p ? "Speichern" : "Anlegen" });
+    if (!p) {
+      const form = m.el.querySelector(".form");
+      suggestOnName(form, "group", (n) => suggestGroup(n, store.list, (r) => names.get(r))?.id);
+      suggestOnName(form, "kind", (n) => { const c = suggestCategory(n); return c && KINDS[c] ? c : null; });
+      form.prepend(eventTemplate({ close: m.close, keysHref: "#/verbindungen" }));
+    }
+    if (p) m.el.querySelector(".form .row").prepend(h("button.btn.danger", { type: "button", style: { marginRight: "auto" }, onclick: async () => {
+      if (!(await confirmDialog("Projekt löschen?", p.connection_id ? "Es kommt beim nächsten Abruf der Verbindung wieder. Trenne die Verbindung, um es dauerhaft zu entfernen." : `„${p.name}“ wird gelöscht.`, { ok: "Löschen" }))) return;
+      try { await q(sb.from("nx_projects").delete().eq("id", p.id)); m.close(); toast("Gelöscht"); show(); } catch (e) { toastErr(e); }
+    } }, "Löschen"));
+  }
+
+  // ---------- Verbindungen ----------
+  async function connectionsPage() {
+    return h("div",
+      h("div.page-head", h("div", h("h1", "API-Schlüssel"), h("p", "Schlüssel einfügen (beliebig viele, auch mehrere pro Anbieter) – der Dienst wird erkannt, geprüft und stündlich abgerufen.")),
+        h("div.row", { style: { gap: "8px" } }, h("button.btn", { onclick: async (e) => { e.currentTarget.disabled = true; try { const r = await nx("sync"); const bad = r.results.filter((x) => x.error).length; toast(bad ? `${bad} Fehler beim Abruf` : `${r.results.length} Verbindung(en) aktualisiert`, bad ? "err" : "ok"); show(); } catch (er) { toastErr(er); } } }, icon("refresh"), "Alle abrufen"),
+          h("button.btn.primary", { onclick: () => connect(show) }, icon("plus"), "Schlüssel hinzufügen"))),
+      h("div.card", h("div.card-body", await connectionsList(show))),
+      h("div.card.card-pad", { style: { marginTop: "16px" } }, h("h3", { style: { margin: "0 0 10px", fontSize: "14px" } }, "Unterstützte Dienste"),
+        h("div.prov-grid", PROVIDERS.map(([, n, what, url, fmt]) => h("a.prov", { href: url, target: "_blank", rel: "noopener noreferrer" }, h("strong", n), h("span", what), h("small", fmt))))),
+      h("div.na-note", { style: { marginTop: "16px" } }, icon("lock"), h("div", "Nur Lesezugriff nötig: Erstelle Schlüssel mit möglichst wenigen Rechten (z. B. GitHub „fine-grained“, nur Lesen). Schlüssel werden verschlüsselt gespeichert und sind für niemanden – auch nicht für dich – wieder sichtbar.")));
+  }
+
+  // ---------- Website live ----------
+  async function sitePage(id) {
+    const site = await q(sb.from("cc_web_sites").select("*").eq("id", id).maybeSingle());
+    if (!site) return empty("globe", "Website nicht gefunden", "", h("a.btn", { href: "#/websites" }, "Zu den Websites"));
+    return h("div", h("div.crumb", h("a", { href: "#/websites" }, "Websites"), icon("chevronR"), h("span", site.name)),
+      h("div.page-head", h("div", h("h1", site.name), h("p", site.url?.replace(/^https?:\/\//, "")))),
+      await webCockpit(site, { onShare: () => openShareDialog("site", site.id, site.name) }));
+  }
+
+  // ---------- Geteilt ----------
+  async function sharedPage() {
+    const list = (await rpc("cc_guest_list")).filter((s) => s.kind !== "board");
+    const boards = await import("./module.js").then((m) => m.sharedBoards());
+    const KI = { event: "calendar", project: "folder", file: "file" };
+    return h("div", h("div.page-head", h("div", h("h1", "Mit dir geteilt"), h("p", who.email ? `Freigaben für ${who.email}` : "Als Gast angemeldet: Freigaben an deine E-Mail-Adresse siehst du erst mit eigenem Konto"))),
+      teamHome({ vault: !!who.email }),
+      list.length ? h("div.grid.ws-grid", list.map((s) => h("a.card.card-pad", { href: `#/g/${s.id}`, style: { display: "flex", gap: "12px", alignItems: "center" } }, h("div.li-icon", icon(KI[s.kind])),
+        h("div.li-main", h("div.li-title", s.title || "Gelöscht"), h("div.li-sub", [s.from ? `von ${s.from}` : null, s.date ? fmtDateTime(s.date) : null, s.permission === "tasks" ? "Aufgaben abhaken erlaubt" : "nur ansehen", `geteilt ${fmtAgo(s.created_at)}`].filter(Boolean).join(" · "))))))
+        : boards ? null : h("div.card", empty("users", "Noch nichts geteilt", "Wenn jemand ein Projekt oder eine Datei mit deiner E-Mail teilt, erscheint es hier.")), boards);
+  }
+
+  // ---------- Einstellungen ----------
+  function settingsPage() {
+    const exportData = async () => {
+      try {
+        const [p, c] = await Promise.all([q(sb.from("nx_projects").select("*")), q(sb.from("cc_connections").select("provider,label,account,hint,status,last_sync,created_at"))]);
+        const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify({ exported_at: new Date().toISOString(), account: who.email, projects: p, connections: c }, null, 2)], { type: "application/json" })), download: "jopml-nexus-meine-daten.json" });
+        document.body.append(a); a.click(); a.remove(); toast("Export erstellt");
+      } catch (e) { toastErr(e); }
+    };
+    return h("div",
+      h("div.page-head", h("div", h("h1", "Einstellungen"), h("p", isCodeAccount(who.email) ? "Angemeldet mit Konto-Code" : who.email ? `Angemeldet als ${who.email}` : "Als Gast angemeldet"))),
+      h("div.grid.g-2",
+        h("section.card", h("div.card-head", h("h3", "Design")), h("div.card-body", designPanel())),
+        guest ? null : interestsCard({ force: true, current: mods }),
+        h("section.card", h("div.card-head", h("h3", "Handy & Benachrichtigungen")), h("div.card-body.stack",
+          h("p", { style: { margin: 0, fontSize: "13.5px" } }, "Mit der Handy-App bekommst du Benachrichtigungen (fällige Aufgaben, Website-Ausfälle) und siehst das Wichtigste auf einen Blick. Dort kannst du auch Leute ohne Konto einladen."),
+          h("div.row.wrap", appButton(), h("a.btn", { href: "m.html" }, "Handy-App öffnen")))),
+        guest || who.preview ? null : codeCard(access),
+        isCodeAccount(who.email) ? linkGoogleCard() : null,
+        guest ? null : securityCard(),
+        h("section.card", h("div.card-head", h("h3", "Konto & Daten")), h("div.card-body", h("div.list",
+          h("div.list-item", h("div.li-main", h("div.li-title", "KI-Wissen"), h("div.li-sub", "Was die KI gelernt hat – ansehen, ergänzen, vergessen")), h("button.btn.sm", { onclick: () => memoryDialog() }, icon("sparkles"), "Öffnen")),
+          h("div.list-item", h("div.li-main", h("div.li-title", "Meine Daten exportieren"), h("div.li-sub", "Projekte und Verbindungen als JSON (ohne Schlüssel)")), h("button.btn.sm", { onclick: exportData }, icon("download"), "Export")),
+          h("div.list-item", h("div.li-main", h("div.li-title", "Abmelden")), h("button.btn.sm", { onclick: async () => { await sb.auth.signOut({ scope: "local" }); location.hash = ""; location.reload(); } }, icon("logout"), "Abmelden")),
+          h("div.list-item", h("div.li-main", h("div.li-title", "Alle meine Daten löschen"), h("div.li-sub", "Entfernt sofort alle Projekte, Dateien, Kurzlinks, Schulthemen, Verbindungen und gespeicherten Schlüssel. Geteilte Inhalte anderer bleiben bei ihnen.")),
+            h("button.btn.sm.danger", { onclick: async () => {
+              if (!(await confirmDialog("Wirklich alles löschen?", "Alle deine Projekte, Verbindungen und Schlüssel werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.", { ok: "Endgültig löschen" }))) return;
+              try { await import("./wsfiles.js").then((m) => m.removeAllMyFiles()).catch(() => {}); await sb.from("nx_feedback").delete().eq("user_id", who.id); await sb.from("nx_boards").delete().eq("owner_id", who.id); await rpc("nx_delete_my_data"); local.set("ws:chat", []); toast("Alle Daten gelöscht"); location.hash = "#/"; show(); } catch (e) { toastErr(e); } } }, "Löschen")),
+          who.preview ? null : h("div.list-item", h("div.li-main", h("div.li-title", "Konto löschen"), h("div.li-sub", "Löscht dein Konto und alle Daten, auch im JOPML Launcher, wenn du dort dasselbe Konto nutzt.")),
+            h("button.btn.sm.danger", { onclick: () => import("../lib/account.js").then((m) => m.deleteAccountDialog()).catch(toastErr) }, "Konto löschen")))))));
+  }
+
+  async function planPage() {
+    const card = await (await import("./plans.js")).myPlanCard();
+    return h("div", h("div.page-head", h("div", h("h1", "Mein Tarif"), h("p", "Deine Grenzen, dein Verbrauch und wo deine Sachen liegen"))), card || h("div.card", empty("layers", "Kein Tarif hinterlegt")));
+  }
+
+  // ---------- KI-Assistent ----------
+  // Auf einer Projekt- oder Event-Seite ist die KI automatisch auf genau dieses Projekt/Event spezialisiert
+  function aiDrawer(prefill = "", focus = null) {
+    if (!feat("ai")) return toast("Der KI-Assistent ist derzeit ausgeschaltet.", "info");
+    local.set("ws:did-ai", true);
+    if (!focus) {
+      const hs = (location.hash || "").split("?")[0];
+      const nm = document.querySelector(".ws-body h1, main h1")?.textContent?.trim() || "";
+      const mp = hs.match(/^#\/p\/([0-9a-f-]{36})$/), me = hs.match(/^#\/events\/([0-9a-f-]{36})$/);
+      focus = mp ? { type: "project", id: mp[1], name: nm } : me ? { type: "event", id: me[1], name: nm } : null;
+    }
+    openChat({ prefill, focus, autoSend: !!prefill });
+  }
+
+  window.addEventListener("hashchange", show);
+  document.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); search(); } });
+  document.addEventListener("keydown", (e) => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey || document.querySelector(".overlay, .drawer")) return;
+    if (e.key === "/") { e.preventDefault(); search(); } else if (e.key === "a") { e.preventDefault(); aiDrawer(); } else if (e.key === "v") { e.preventDefault(); connect(show); }
+  });
+  await show();
+}

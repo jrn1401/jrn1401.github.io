@@ -1,0 +1,84 @@
+---
+name: master-video
+description: "Videos, Bilder und Ton: eigene Creator Suite zuerst, fremde Werkzeuge nur wenn nötig."
+---
+
+# Master Video
+
+<!-- Erzeugt aus catalog/skills.json mit tools/catalog/build.py – dort ändern, nicht hier. Version 1.0.0 -->
+
+## 1. Zweck
+Medien mit der Creator Suite und passenden Werkzeugen erzeugen.
+
+## 2. Wann verwenden
+Bei Aufträgen mit Wörtern wie: master video, alle video skills.
+
+## 3. Wann nicht
+Kleine Einzelfragen, für die ein Teil-Skill reicht.
+
+## 4. Eingaben
+- Auftrag in eigenen Worten
+- was schon installiert ist
+
+## 5. Vorgehen
+1. Aufgabe einordnen und nur den passenden Teil-Skill wählen: creator-suite.
+2. Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.
+3. Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.
+4. Zuerst prüfen, was die Creator Suite kann. Stimmen und Personen nur mit Erlaubnis nachbilden, KI-Inhalte kennzeichnen.
+5. Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.
+6. Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten.
+
+## 6. Regeln
+- Nur die Teile laden, die die Aufgabe braucht, sonst kostet das Paket unnötig Kontext.
+- Nicht behaupten, ein Werkzeug sei da, wenn es nicht installiert ist.
+
+## 7. Sicherheit
+- Fremde Skills und Plugins vor dem Installieren lesen oder mit SkillSpector prüfen.
+- Keine Schlüssel in Code, Chat oder Vault.
+
+## 8. Prüfung und Tests
+- Ergebnis mit den Prüfungen des gewählten Teil-Skills testen.
+
+## 9. Ergebnis
+Ergebnis plus kurze Angabe, welche Teil-Skills und Werkzeuge genutzt wurden.
+
+## 10. Zusammenspiel
+- Zieht mit: creator-suite
+- Ersetzt bzw. fasst zusammen: video-master
+- Gehört zu: Master
+
+## 11. Statusbegriffe
+Ergebnisse immer mit genau einem Status melden: geplant · implementiert · getestet · integriert · deployed · produktiv verifiziert.
+Nie behaupten, etwas laufe, wenn es nicht ausgeführt und geprüft wurde.
+
+## 12. Grenzen
+Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
+
+## 13. Pflege
+Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
+
+## 14. Werkzeuge zu diesem Thema
+Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+
+- OBS Studio (App, lohnt sich, gratis): Aufnehmen und streamen, frei. https://github.com/obsproject/obs-studio Lizenz: GPL-2.0.
+- ElevenLabs (Connector, bei bedarf, teils gratis): Stimmen erzeugen. Kostet nach Verbrauch. Stimmen nur mit Erlaubnis klonen. https://github.com/elevenlabs/elevenlabs-mcp Lizenz: MIT.
+- Higgsfield (Connector, bei bedarf, bezahlt): Kino-Videos erzeugen. Uploads dürfen laut AGB fürs Training genutzt werden. https://higgsfield.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
+- HyperFrames (Plugin, bei bedarf, gratis): Video aus HTML und Prompts schneiden. Sehr großes Repository, einzeln installieren. https://github.com/heygen-com/hyperframes Lizenz: Apache-2.0.
+- OpenArt (Connector, bei bedarf, teils gratis): Bilder und Videos direkt in Claude erzeugen. Als eigener Connector eintragen. https://mcp.openart.ai/mcp Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Remotion (Skill, bei bedarf, teils gratis): Animierte Videos mit React. Firmen ab einer Größe brauchen eine Lizenz. https://github.com/remotion-dev/skills Lizenz: keine Lizenz erkannt.
+- YouTube Transcripts (Connector, bei bedarf, gratis): Untertitel holen und zusammenfassen. https://github.com/jkawamoto/mcp-youtube-transcript Lizenz: MIT.
+- CapCut (App, bei bedarf, teils gratis): Videos schneiden. https://www.capcut.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Captions (App, bei bedarf, teils gratis): Untertitel und Kurzvideos. https://www.captions.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Descript (App, bei bedarf, teils gratis): Video wie Text schneiden. https://www.descript.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Fish Audio (App, bei bedarf, teils gratis): Stimmen erzeugen. Gratis nur nicht kommerziell. https://fish.audio Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Google Flow (Veo) (App, bei bedarf, teils gratis): Videos und B-Roll erzeugen. Gratis-Guthaben laut Video. https://labs.google/flow Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Kling (App, bei bedarf, teils gratis): Videos erzeugen. https://klingai.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Krea (App, bei bedarf, teils gratis): Bilder in Echtzeit. https://www.krea.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Lightroom (App, bei bedarf, bezahlt): Fotos bearbeiten. https://www.adobe.com/products/photoshop-lightroom.html Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Midjourney (App, bei bedarf, bezahlt): Bilder erzeugen. https://www.midjourney.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Opus Clip (App, bei bedarf, teils gratis): Lange Videos in Clips schneiden. https://www.opus.pro Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Screen Studio (App, bei bedarf, bezahlt): Bildschirmaufnahmen (Mac). https://screen.studio Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Suno (App, bei bedarf, teils gratis): Musik erzeugen. Rechte je nach Tarif prüfen. https://suno.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- VoiceStudio (App, bei bedarf, gratis): Lokal Stimmen klonen und vertonen. AGPL. Nur mit Erlaubnis der Person. https://github.com/debpalash/VoiceStudio Lizenz: AGPL-3.0.
+
+Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-video@jopml`.

@@ -1,0 +1,89 @@
+---
+name: master-wissen
+description: "Notizen, Dokumentation, Funde auswerten und alles nach Nexus übertragen."
+---
+
+# Master Büro und Wissen
+
+<!-- Erzeugt aus catalog/skills.json mit tools/catalog/build.py – dort ändern, nicht hier. Version 1.0.0 -->
+
+## 1. Zweck
+Wissen einmal festhalten und überall wiederfinden.
+
+## 2. Wann verwenden
+Bei Aufträgen mit Wörtern wie: master wissen, alle wissen skills, büro skills.
+
+## 3. Wann nicht
+Kleine Einzelfragen, für die ein Teil-Skill reicht.
+
+## 4. Eingaben
+- Auftrag in eigenen Worten
+- was schon installiert ist
+
+## 5. Vorgehen
+1. Aufgabe einordnen und nur den passenden Teil-Skill wählen: projekt-doku-sync, funde-auswerten, drawing-wissensgraph, nexus-sync.
+2. Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.
+3. Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.
+4. Material auswerten: funde-auswerten. Ergebnisse festhalten: projekt-doku-sync und nexus-sync.
+5. Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.
+6. Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten.
+
+## 6. Regeln
+- Nur die Teile laden, die die Aufgabe braucht, sonst kostet das Paket unnötig Kontext.
+- Nicht behaupten, ein Werkzeug sei da, wenn es nicht installiert ist.
+
+## 7. Sicherheit
+- Fremde Skills und Plugins vor dem Installieren lesen oder mit SkillSpector prüfen.
+- Keine Schlüssel in Code, Chat oder Vault.
+
+## 8. Prüfung und Tests
+- Ergebnis mit den Prüfungen des gewählten Teil-Skills testen.
+
+## 9. Ergebnis
+Ergebnis plus kurze Angabe, welche Teil-Skills und Werkzeuge genutzt wurden.
+
+## 10. Zusammenspiel
+- Zieht mit: projekt-doku-sync, funde-auswerten, drawing-wissensgraph, nexus-sync
+- Ersetzt bzw. fasst zusammen: wissen-master, buero-master
+- Gehört zu: Master
+
+## 11. Statusbegriffe
+Ergebnisse immer mit genau einem Status melden: geplant · implementiert · getestet · integriert · deployed · produktiv verifiziert.
+Nie behaupten, etwas laufe, wenn es nicht ausgeführt und geprüft wurde.
+
+## 12. Grenzen
+Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
+
+## 13. Pflege
+Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
+
+## 14. Werkzeuge zu diesem Thema
+Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+
+- n8n (App, lohnt sich, gratis): Automatisierungen selbst hosten. Eigene Lizenz. https://github.com/n8n-io/n8n Lizenz: eigene Lizenz.
+- NotebookLM (App, lohnt sich, gratis): Aus Unterlagen Zusammenfassungen und Podcasts machen. https://notebooklm.google Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Stirling PDF (App, lohnt sich, gratis): PDF zusammenfügen, komprimieren, unterschreiben, lokal. Eigene Lizenz. https://github.com/Stirling-Tools/Stirling-PDF Lizenz: eigene Lizenz.
+- Knowledge Work Plugins (Plugin, bei bedarf, gratis): Anthropic-Plugins für Büro, Recht, Finanzen, Vertrieb. Nur die Bereiche, die gebraucht werden. https://github.com/anthropics/knowledge-work-plugins Lizenz: Apache-2.0.
+- Zapier (Connector, bei bedarf, teils gratis): Viele Apps verbinden. Nur wenn ein direkter Connector fehlt. https://github.com/zapier/mcp Lizenz: MIT.
+- Actual Budget (App, bei bedarf, gratis): Haushaltsbuch statt YNAB. https://github.com/actualbudget/actual Lizenz: MIT.
+- Baserow (App, bei bedarf, gratis): Datenbank wie Airtable. Eigene Lizenz. https://github.com/baserow/baserow Lizenz: eigene Lizenz.
+- Cal.diy (Cal.com) (App, bei bedarf, gratis): Termine buchen lassen. https://github.com/calcom/cal.diy Lizenz: MIT.
+- CleanShot X (App, bei bedarf, bezahlt): Screenshots am Mac. https://cleanshot.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Docmost (App, bei bedarf, gratis): Wiki mit Live-Zusammenarbeit. https://github.com/docmost/docmost Lizenz: AGPL-3.0.
+- Google Forms (App, bei bedarf, gratis): Formulare. https://forms.google.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Granola (App, bei bedarf, teils gratis): Meeting-Notizen. Vorher alle fragen. https://www.granola.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Gumloop (App, bei bedarf, teils gratis): KI-Abläufe zum Klicken. https://www.gumloop.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Kostenlose KI-Kurse (App, bei bedarf, gratis): Lernkurse zu KI. https://anthropic.skilljar.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- LibreTranslate (App, bei bedarf, gratis): Eigener Übersetzer. Schwächer als DeepL. https://github.com/LibreTranslate/LibreTranslate Lizenz: AGPL-3.0.
+- Lindy (App, bei bedarf, teils gratis): KI-Assistenten für Büroaufgaben. https://www.lindy.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Make (App, bei bedarf, teils gratis): Automatisierungen zum Klicken. https://www.make.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Motion (App, bei bedarf, bezahlt): KI-Kalender. https://www.usemotion.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Obsidian (App, bei bedarf, gratis): Notizen als verknüpfter Vault. https://obsidian.md Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Raycast (App, bei bedarf, teils gratis): Schnellstarter. https://www.raycast.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Readwise (App, bei bedarf, bezahlt): Markierungen wiederholen. https://readwise.io Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Relay.app (App, bei bedarf, teils gratis): Automatisierung mit Freigabe durch Menschen. https://www.relay.app Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Rusty Files (App, bei bedarf, gratis): Schneller Dateimanager für Windows und Mac. https://github.com/gelenmedya/rustyfiles Lizenz: MIT.
+- Vikunja (App, bei bedarf, gratis): Aufgabenlisten statt Todoist. https://github.com/go-vikunja/vikunja Lizenz: AGPL-3.0.
+- Wispr Flow (App, bei bedarf, teils gratis): Diktieren in jede App. https://wisprflow.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
+
+Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-wissen@jopml`.

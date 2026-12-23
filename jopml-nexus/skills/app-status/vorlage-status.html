@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Status</title>
+<style>
+:root{--bg:#0b0b0c;--card:#141416;--line:#2a2722;--text:#f1ede4;--muted:#a49e92;--gold:#d4af37}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px}
+h1{font-size:24px;margin:0}p.sub{color:var(--muted);margin:4px 0 16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}summary span{color:var(--gold);float:right}
+ul{margin:8px 0 2px;padding-left:18px}li{margin:4px 0;overflow-wrap:anywhere}small{color:var(--muted)}a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main><h1 id="t"></h1><p class="sub" id="s"></p><div id="b"></div></main>
+<script>
+// DATEN: nur diesen Block ändern. Jeder Eintrag: [Text, Status oder "", Beleg (Link oder Text) oder ""]
+const DATEN = {
+  name: "Meine App",
+  stand: "noch nicht geprüft",
+  ziel: "Ein Satz, was die App kann.",
+  abschnitte: {
+    "Fertig und geprüft": [], "Gebaut, noch nicht geprüft": [], "Fehlt noch": [], "Sicherheit": [],
+    "Datenschutz und Recht": [], "Kosten": [], "Tests und Deploy": [], "Empfehlungen": [], "Links": []
+  }
+};
+const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+document.title = "Status: " + DATEN.name;
+document.getElementById("t").textContent = DATEN.name;
+document.getElementById("s").textContent = DATEN.ziel + " · Stand: " + DATEN.stand;
+for (const [titel, liste] of Object.entries(DATEN.abschnitte)) {
+  const d = el("details"), sum = el("summary", titel), ul = el("ul");
+  sum.append(el("span", String(liste.length)));
+  d.open = titel === "Fehlt noch" && liste.length > 0;
+  for (const [text, status, beleg] of liste) {
+    const li = el("li", text + (status ? " (" + status + ")" : ""));
+    if (beleg) {
+      const n = el("small", " ");
+      if (/^https:\/\//.test(beleg)) { const a = el("a", "Beleg"); a.href = beleg; a.rel = "noopener"; n.append(a); } else n.append(beleg);
+      li.append(n);
+    }
+    ul.append(li);
+  }
+  if (!liste.length) ul.append(el("li", "Noch nichts eingetragen."));
+  d.append(sum, ul);
+  document.getElementById("b").append(d);
+}
+</script>
+</body>
+</html>

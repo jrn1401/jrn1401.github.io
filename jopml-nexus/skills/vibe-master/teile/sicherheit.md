@@ -1,0 +1,11 @@
+# Sicherheit
+- Jede Seite und Schnittstelle: Wer fragt? Was darf er? Serverseitig.
+- Datenbank: Zeilen-Rechte an, mit zwei Konten testen.
+- Eingaben serverseitig prüfen, SQL mit Parametern, Ausgaben escapen (XSS), CSP setzen.
+- Preise, Mengen, Rabatte nur auf dem Server rechnen.
+- KI- und Versand-Schnittstellen begrenzen (pro Nutzer, pro Tag). Login-Versuche begrenzen.
+- Cookies: Secure, HttpOnly, SameSite. CSRF-Schutz bei Cookie-Login. CORS nur für eigene Adressen.
+- Uploads: Typ und Größe prüfen, privat speichern, nie ausführen.
+- Produktion: Debug aus, keine Geheimnisse in Logs, `/.env` und `/.git/` nicht abrufbar.
+- Verlauf nach Schlüsseln durchsuchen. Gefundene widerrufen und ersetzen.
+- Backups mit geprobtem Zurückspielen.

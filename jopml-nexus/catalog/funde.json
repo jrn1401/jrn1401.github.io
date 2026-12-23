@@ -1,0 +1,433 @@
+{
+ "schema": "nexus-funde/1",
+ "checked": "2026-12-23",
+ "note": "Alle Skills, Plugins, Connectoren und Apps aus jrns Videos und Bildern. files = Nummer im Videoarchiv. Lizenz und letzter Stand: GitHub-Suche vom 23.12.2026. Nichts davon ist in Nexus eingebaut oder fremder Code kopiert; es wird verlinkt.",
+ "topics": [
+  {
+   "id": "website",
+   "title": "Website und Design",
+   "master": "master-website"
+  },
+  {
+   "id": "entwicklung",
+   "title": "Programmieren",
+   "master": "master-entwicklung"
+  },
+  {
+   "id": "sicherheit",
+   "title": "Sicherheit und Recht",
+   "master": "master-sicherheit"
+  },
+  {
+   "id": "ki",
+   "title": "KI und Verbrauch",
+   "master": "master-ki"
+  },
+  {
+   "id": "homelab",
+   "title": "Homelab",
+   "master": "master-homelab"
+  },
+  {
+   "id": "video",
+   "title": "Video, Bild und Ton",
+   "master": "master-video"
+  },
+  {
+   "id": "marketing",
+   "title": "Marketing und Verkaufen",
+   "master": "master-marketing"
+  },
+  {
+   "id": "wissen",
+   "title": "Büro und Wissen",
+   "master": "master-wissen"
+  }
+ ],
+ "external": [
+  {
+   "name": "unslop",
+   "repo": "heydamir/unslop",
+   "sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd"
+  },
+  {
+   "name": "ui-ux-pro-max",
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "sha": "96cb393334889490f551333ebbc0257852df712e"
+  },
+  {
+   "name": "superpowers",
+   "repo": "obra/superpowers",
+   "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  {
+   "name": "ponytail",
+   "repo": "DietrichGebert/ponytail",
+   "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+  },
+  {
+   "name": "marketing-skills",
+   "repo": "coreyhaines31/marketingskills",
+   "sha": "52e78c716af775e50b80f72025413872aa0b09b5"
+  },
+  {
+   "name": "context7",
+   "repo": "anthropics/claude-plugins-official",
+   "sha": "c9308d8f85c0dd11919e9c9620743e5246980241",
+   "path": "external_plugins/context7"
+  },
+  {
+   "name": "security-guidance",
+   "repo": "anthropics/claude-plugins-official",
+   "sha": "c9308d8f85c0dd11919e9c9620743e5246980241",
+   "path": "plugins/security-guidance"
+  }
+ ],
+ "bundles": [
+  {
+   "id": "jopml",
+   "skills": [
+    "jopml-master",
+    "jopml-entwicklung",
+    "testen-debuggen",
+    "sicherheit",
+    "design-system",
+    "ui-ohne-ki-look",
+    "website-compliance",
+    "ki-router",
+    "ki-agenten-mcp",
+    "projekt-doku-sync",
+    "app-status",
+    "master-website",
+    "master-entwicklung",
+    "master-sicherheit",
+    "master-ki",
+    "master-homelab",
+    "master-video",
+    "master-marketing",
+    "master-wissen"
+   ],
+   "deps": [
+    "context7"
+   ],
+   "description": "Grundpaket: die wichtigsten JOPML-Skills und alle Themen-Master, dazu Context7."
+  },
+  {
+   "id": "master-website",
+   "skills": [
+    "master-website",
+    "website-bauen",
+    "design-system",
+    "ui-ohne-ki-look",
+    "website-compliance"
+   ],
+   "deps": [
+    "unslop",
+    "ui-ux-pro-max"
+   ],
+   "description": "Websites bauen und gegen den KI-Look prüfen, mit Unslop und UI UX Pro Max."
+  },
+  {
+   "id": "master-entwicklung",
+   "skills": [
+    "master-entwicklung",
+    "jopml-entwicklung",
+    "testen-debuggen",
+    "supabase-rls",
+    "github-deploy"
+   ],
+   "deps": [
+    "superpowers",
+    "ponytail",
+    "context7"
+   ],
+   "description": "Programmieren mit Superpowers, Ponytail und Context7."
+  },
+  {
+   "id": "master-sicherheit",
+   "skills": [
+    "master-sicherheit",
+    "sicherheit",
+    "website-compliance",
+    "supabase-rls"
+   ],
+   "deps": [
+    "security-guidance"
+   ],
+   "description": "Sicherheit und Pflichtangaben, mit Anthropics Security Guidance."
+  },
+  {
+   "id": "master-ki",
+   "skills": [
+    "master-ki",
+    "ki-router",
+    "ki-agenten-mcp",
+    "modell-koordinator",
+    "aufraeumen-sparen"
+   ],
+   "deps": [],
+   "description": "Modellwahl, KI verbinden und sparsam arbeiten."
+  },
+  {
+   "id": "master-homelab",
+   "skills": [
+    "master-homelab",
+    "homelab-infra",
+    "homelab-einrichten"
+   ],
+   "deps": [],
+   "description": "Homelab planen und einrichten."
+  },
+  {
+   "id": "master-video",
+   "skills": [
+    "master-video",
+    "creator-suite"
+   ],
+   "deps": [],
+   "description": "Medien mit der Creator Suite."
+  },
+  {
+   "id": "master-marketing",
+   "skills": [
+    "master-marketing"
+   ],
+   "deps": [
+    "marketing-skills"
+   ],
+   "description": "Marketing Skills mit den Regeln für Deutschland."
+  },
+  {
+   "id": "master-wissen",
+   "skills": [
+    "master-wissen",
+    "projekt-doku-sync",
+    "funde-auswerten",
+    "drawing-wissensgraph",
+    "nexus-sync"
+   ],
+   "deps": [],
+   "description": "Wissen festhalten und nach Nexus übertragen."
+  }
+ ],
+ "items": [
+  {"id": "ui-ux-pro-max", "name": "UI UX Pro Max", "kind": "plugin", "topic": "website", "verdict": "da", "cost": "gratis", "desc": "Design-Wissen mit Stil-Datenbank, prüft und gestaltet Oberflächen.", "files": [21, 189, 203], "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", "license": "MIT", "repo_stand": "2026-12-23", "install": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill", "plugin": "ui-ux-pro-max"},
+  {"id": "taste", "name": "Taste", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Geschmacksregeln gegen generische KI-Seiten.", "files": [203], "note": "Gleiches Ziel wie Impeccable und Unslop.", "url": "https://github.com/Leonxlnx/taste-skill", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "impeccable", "name": "Impeccable", "kind": "plugin", "topic": "website", "verdict": "nimm", "cost": "gratis", "desc": "Findet und behebt typische KI-Fehler im Design.", "files": [203], "note": "Lädt beim ersten Start ein eigenes Programm nach (mit Prüfsumme) und läuft nach jeder Dateiänderung mit. Deshalb nicht im Sammelpaket, bitte selbst entscheiden.", "url": "https://github.com/pbakaus/impeccable", "license": "Apache-2.0", "repo_stand": "2026-12-23", "install": "/plugin marketplace add pbakaus/impeccable\n/plugin install impeccable@impeccable"},
+  {"id": "unslop", "name": "Unslop", "kind": "skill", "topic": "website", "verdict": "nimm", "cost": "gratis", "desc": "Listet KI-Muster auf und repariert sie in Durchgängen, auch bei reinem HTML und CSS.", "files": [184, 188, 192, 201], "note": "CC BY 4.0: bei Übernahme von Text den Urheber nennen.", "url": "https://github.com/heydamir/unslop", "license": "CC-BY-4.0", "repo_stand": "2026-12-18", "install": "/plugin marketplace add heydamir/unslop\n/plugin install unslop@heydamir", "plugin": "unslop"},
+  {"id": "diagram-design", "name": "Diagram Design", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Diagramme im Magazin-Look für Erklär-Grafiken.", "files": [203], "url": "https://github.com/cathrynlavery/diagram-design", "license": "MIT", "repo_stand": "2026-12-22"},
+  {"id": "stack-diagram", "name": "stack-diagram", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Macht aus einem Satz ein Architekturbild mit Logos.", "files": [188], "url": "https://github.com/caru-ini/stack-diagram", "license": "MIT", "repo_stand": "2026-12-20"},
+  {"id": "magic-mcp", "name": "21st.dev Magic", "kind": "connector", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Sucht fertige UI-Bausteine bei 21st.dev.", "files": [201, 203], "note": "Nur für React, API-Schlüssel nötig.", "url": "https://github.com/21st-dev/magic-mcp", "license": "ISC", "repo_stand": "2026-12-23"},
+  {"id": "figma", "name": "Figma", "kind": "connector", "topic": "website", "verdict": "da", "cost": "teils gratis", "desc": "In Figma-Dateien lesen und arbeiten.", "files": [98, 203], "note": "Als Connector in claude.ai, Konto nötig.", "url": "https://www.figma.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install figma@claude-plugins-official"},
+  {"id": "canva", "name": "Canva", "kind": "connector", "topic": "website", "verdict": "da", "cost": "teils gratis", "desc": "Designs erstellen und exportieren.", "files": [98, 203], "note": "Als Connector in claude.ai, Konto nötig.", "url": "https://www.canva.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install canva@claude-plugins-official"},
+  {"id": "gamma", "name": "Gamma", "kind": "connector", "topic": "website", "verdict": "da", "cost": "teils gratis", "desc": "Aus Text eine Präsentation oder Seite machen.", "files": [203], "note": "Als Connector in claude.ai, Konto und Guthaben nötig.", "url": "https://gamma.app", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "hairline", "name": "Hairline", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Linien-Animationen, die der Maus folgen, als eine HTML-Datei.", "files": [201], "url": "https://github.com/lucasmarkes/hairline", "license": "MIT", "repo_stand": "2026-11-13", "install": "npx skills add lucasmarkes/hairline"},
+  {"id": "astryx", "name": "Astryx", "kind": "app", "topic": "website", "verdict": "nein", "cost": "gratis", "desc": "Designsystem von Meta mit über 150 Bausteinen.", "files": [184, 201], "note": "Braucht React 19, passt nicht zu Seiten ohne Build.", "url": "https://github.com/meta/astryx", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "pixelfx", "name": "pixelfx", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "244 Pixel-Effekte für Browser-Spiele.", "files": [188], "note": "Nur für Spiele.", "url": "https://github.com/patch-gg/pixelfx", "license": "MIT", "repo_stand": "2026-11-13"},
+  {"id": "superdesign", "name": "SuperDesign", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Stil-Prompts zum Kopieren.", "files": [187], "note": "Eigene Lizenz mit AGPL-Teilen, nur Ideen übernehmen.", "url": "https://github.com/superdesigndev/superdesign", "license": "eigene Lizenz", "repo_stand": "2026-06-29"},
+  {"id": "lukew-mcp", "name": "LukeW MCP", "kind": "connector", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Gestaltungsrat aus den Texten von Luke Wroblewski.", "files": [189], "note": "Adresse nur aus dem Video, Betreiber nicht geprüft.", "url": "https://lukew.com/MCP", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "neuform", "name": "Neuform", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Sammlung von Stilen als DESIGN.md.", "files": [187], "note": "Adresse war im Video nicht lesbar.", "license": "unbekannt"},
+  {"id": "efferd", "name": "Efferd", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Fertige React-Blöcke als Vorbild für Login und Dashboard.", "files": [187], "url": "https://efferd.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "lovable", "name": "Lovable", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "App-Baukasten: aus Text wird eine Web-App.", "files": [98], "url": "https://lovable.dev", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install lovable@claude-plugins-official"},
+  {"id": "v0", "name": "v0", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Oberflächen aus Text erzeugen.", "files": [98], "url": "https://v0.app", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "bolt", "name": "Bolt", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "App-Baukasten im Browser.", "files": [98], "url": "https://bolt.new", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "replit", "name": "Replit", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Bauen und veröffentlichen im Browser.", "files": [98], "url": "https://replit.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "framer", "name": "Framer", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Websites bauen ohne Code.", "files": [98], "url": "https://www.framer.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "penpot", "name": "Penpot", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Freie Alternative zu Figma.", "files": [81], "url": "https://github.com/penpot/penpot", "license": "MPL-2.0", "repo_stand": "2026-12-23"},
+  {"id": "excalidraw", "name": "Excalidraw", "kind": "app", "topic": "website", "verdict": "da", "cost": "gratis", "desc": "Whiteboard für Skizzen.", "files": [117], "note": "Steckt schon im Drawing Studio.", "url": "https://github.com/excalidraw/excalidraw", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "spline", "name": "Spline", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "3D-Grafiken für Webseiten.", "files": [98], "url": "https://spline.design", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "jitter", "name": "Jitter", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Motion-Design im Browser.", "files": [98], "url": "https://jitter.video", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "superpowers", "name": "Superpowers", "kind": "plugin", "topic": "entwicklung", "verdict": "nimm", "cost": "gratis", "desc": "Fester Ablauf: erst klären und planen, dann bauen und testen.", "files": [21, 208], "note": "Gut für große Aufgaben, kostet mehr Verbrauch.", "url": "https://github.com/obra/superpowers", "license": "MIT", "repo_stand": "2026-12-18", "install": "/plugin install superpowers@claude-plugins-official", "plugin": "superpowers"},
+  {"id": "context7", "name": "Context7", "kind": "connector", "topic": "entwicklung", "verdict": "nimm", "cost": "teils gratis", "desc": "Aktuelle Doku zu Bibliotheken, weniger falsche Aufrufe.", "files": [21, 204], "note": "Anfragen gehen an den Server von Context7.", "url": "https://github.com/upstash/context7", "license": "MIT", "repo_stand": "2026-12-23", "install": "/plugin install context7@claude-plugins-official", "plugin": "context7"},
+  {"id": "ponytail", "name": "Ponytail", "kind": "plugin", "topic": "entwicklung", "verdict": "nimm", "cost": "gratis", "desc": "Wählt den einfachsten Weg und schreibt weniger Code.", "files": [151, 212], "note": "Schreibt lokal eine Aufgabenliste. Ein Webhook ist möglich, aber ab Werk aus.", "url": "https://github.com/DietrichGebert/ponytail", "license": "MIT", "repo_stand": "2026-12-14", "install": "/plugin marketplace add DietrichGebert/ponytail\n/plugin install ponytail@ponytail", "plugin": "ponytail"},
+  {"id": "claude-task-master", "name": "Task Master", "kind": "plugin", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Zerlegt Projekte in Aufgaben und verwaltet sie.", "files": [21], "note": "Eigene Lizenz.", "url": "https://github.com/eyaltoledano/claude-task-master", "license": "eigene Lizenz", "repo_stand": "2026-12-15"},
+  {"id": "claude-code-templates", "name": "Claude Code Templates", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Vorlagen für Befehle, Agenten und Einstellungen.", "files": [21], "note": "Einzelne Vorlagen vor dem Kopieren lesen.", "url": "https://github.com/davila7/claude-code-templates", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "awesome-claude-code", "name": "Awesome Claude Code", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Kuratierte Linkliste zum Stöbern.", "files": [21], "url": "https://github.com/hesreallyhim/awesome-claude-code", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "wshobson-agents", "name": "wshobson Agents", "kind": "plugin", "topic": "entwicklung", "verdict": "nein", "cost": "gratis", "desc": "Große Agenten-Sammlung.", "files": [21, 212], "note": "Höchstens einzelne kopieren, sonst voller Kontext.", "url": "https://github.com/wshobson/agents", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "ecc", "name": "ECC (großes Setup-Paket)", "kind": "plugin", "topic": "entwicklung", "verdict": "nein", "cost": "gratis", "desc": "Sehr großes Paket mit vielen Agenten, Skills und Befehlen.", "files": [3, 168], "note": "Zuordnung zu den Zahlen im Video ist wahrscheinlich, nicht sicher.", "url": "https://github.com/affaan-m/ECC", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "subagents-100", "name": "100+ Subagents", "kind": "plugin", "topic": "entwicklung", "verdict": "nein", "cost": "gratis", "desc": "Sammlung von Subagenten.", "files": [212], "note": "Höchstens einzelne kopieren.", "url": "https://github.com/VoltAgent/awesome-claude-code-subagents", "license": "MIT", "repo_stand": "2026-12-21"},
+  {"id": "official-plugins", "name": "Official Plugins", "kind": "app", "topic": "entwicklung", "verdict": "nimm", "cost": "gratis", "desc": "Anthropics Plugin-Verzeichnis, hier zuerst suchen.", "files": [212], "url": "https://github.com/anthropics/claude-plugins-official", "license": "Apache-2.0", "repo_stand": "2026-12-21"},
+  {"id": "claude-code", "name": "Claude Code", "kind": "app", "topic": "entwicklung", "verdict": "da", "cost": "bezahlt", "desc": "Programmier-Agent im Terminal, Web und am Handy.", "files": [98, 128], "url": "https://github.com/anthropics/claude-code", "license": "keine Lizenz erkannt", "repo_stand": "2026-12-23"},
+  {"id": "codex", "name": "Codex", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "bezahlt", "desc": "Programmier-Agent von OpenAI.", "files": [98], "url": "https://openai.com/codex", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "cursor", "name": "Cursor", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Code-Editor mit KI.", "files": [98], "url": "https://cursor.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "opencode", "name": "OpenCode", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Offener Coding-Agent für viele Modelle.", "files": [183], "url": "https://github.com/anomalyco/opencode", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "gemini-cli", "name": "Gemini CLI", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Googles Agent im Terminal, mit Erweiterungen.", "files": [128, 182], "url": "https://github.com/google-gemini/gemini-cli", "license": "Apache-2.0", "repo_stand": "2026-12-22"},
+  {"id": "t3code", "name": "T3 Code", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Eine Oberfläche für mehrere Coding-Agenten, auch vom Handy.", "files": [155], "url": "https://github.com/pingdotgg/t3code", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "supabase", "name": "Supabase", "kind": "connector", "topic": "entwicklung", "verdict": "da", "cost": "teils gratis", "desc": "Datenbank, Login und Server-Funktionen.", "files": [114], "note": "Nexus läuft schon darauf.", "url": "https://supabase.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install supabase@claude-plugins-official"},
+  {"id": "vercel", "name": "Vercel", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Hosting mit Auto-Deploy.", "files": [114], "url": "https://vercel.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install vercel@claude-plugins-official"},
+  {"id": "github", "name": "GitHub", "kind": "connector", "topic": "entwicklung", "verdict": "da", "cost": "teils gratis", "desc": "Code, Pull Requests und CI.", "files": [114], "url": "https://github.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install github@claude-plugins-official"},
+  {"id": "neon", "name": "Neon", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Postgres mit Branches.", "files": [182], "url": "https://neon.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install neon@claude-plugins-official"},
+  {"id": "namecheap", "name": "Namecheap", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "bezahlt", "desc": "Eigene Domain kaufen.", "files": [114], "url": "https://www.namecheap.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "cloudflare", "name": "Cloudflare DNS", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Domain verwalten und schützen.", "files": [114], "url": "https://www.cloudflare.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install cloudflare@claude-plugins-official"},
+  {"id": "clerk", "name": "Clerk", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Fertiger Login.", "files": [114], "note": "Nur ohne Supabase Auth nötig.", "url": "https://clerk.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "upstash", "name": "Upstash", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Zwischenspeicher und Rate-Limits.", "files": [114], "url": "https://upstash.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "pinecone", "name": "Pinecone", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Suche über eigene Texte (Vektoren).", "files": [114], "url": "https://www.pinecone.io", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install pinecone@claude-plugins-official"},
+  {"id": "sentry", "name": "Sentry", "kind": "app", "topic": "entwicklung", "verdict": "nein", "cost": "teils gratis", "desc": "Abstürze melden.", "files": [114], "note": "Nexus hat eine eigene Fehlerzentrale.", "url": "https://sentry.io", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install sentry@claude-plugins-official"},
+  {"id": "productbridge", "name": "ProductBridge", "kind": "app", "topic": "entwicklung", "verdict": "nein", "cost": "teils gratis", "desc": "Wünsche der Nutzer sammeln.", "files": [114], "note": "Nexus hat Rückmeldungen schon eingebaut; Anbieterseite nicht geprüft.", "license": "unbekannt"},
+  {"id": "stripe", "name": "Stripe", "kind": "connector", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Zahlungen, Abos und Rechnungen.", "files": [114, 211], "note": "Erst im Testmodus. Unter 18 nur mit Eltern.", "url": "https://github.com/stripe/ai", "license": "MIT", "repo_stand": "2026-12-22", "install": "/plugin install stripe@claude-plugins-official"},
+  {"id": "paypal", "name": "PayPal", "kind": "connector", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "PayPal-Zahlungen.", "files": [211], "url": "https://github.com/paypal/agent-toolkit", "license": "Apache-2.0", "repo_stand": "2026-09-01", "install": "/plugin install paypal@claude-plugins-official"},
+  {"id": "shopify", "name": "Shopify", "kind": "plugin", "topic": "entwicklung", "verdict": "nein", "cost": "bezahlt", "desc": "Online-Shop.", "files": [211], "note": "Nur mit eigenem Shop.", "url": "https://github.com/Shopify/Shopify-AI-Toolkit", "license": "MIT", "repo_stand": "2026-12-17", "install": "/plugin install shopify-ai-toolkit@claude-plugins-official"},
+  {"id": "remote-desktop-termphin", "name": "Termphin", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "SSH am Handy, Sitzungen bleiben, Meldung wenn der Agent wartet.", "files": [7], "note": "Nur die Product-Hunt-Seite gefunden.", "url": "https://www.producthunt.com/products/termphin", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "skillspector", "name": "SkillSpector", "kind": "app", "topic": "sicherheit", "verdict": "nimm", "cost": "gratis", "desc": "Bewertet fremde Skills vor dem Installieren von 0 bis 100.", "files": [2], "note": "Ersetzt das Lesen nicht.", "url": "https://github.com/NVIDIA/SkillSpector", "license": "Apache-2.0", "repo_stand": "2026-12-18"},
+  {"id": "security-guidance", "name": "Security Guidance", "kind": "plugin", "topic": "sicherheit", "verdict": "nimm", "cost": "gratis", "desc": "Warnt beim Programmieren vor Sicherheitslücken.", "files": [142, 177], "note": "Von Anthropic. Prüft nach Antworten mit, das kostet Verbrauch.", "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance", "license": "Apache-2.0", "install": "/plugin install security-guidance@claude-plugins-official", "plugin": "security-guidance"},
+  {"id": "vaultwarden", "name": "Vaultwarden", "kind": "app", "topic": "sicherheit", "verdict": "nimm", "cost": "gratis", "desc": "Eigener Passwort-Tresor für die Bitwarden-Apps.", "files": [24, 33, 87, 103], "note": "Nur mit HTTPS und geprüftem Backup.", "url": "https://github.com/dani-garcia/vaultwarden", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "bitwarden", "name": "Bitwarden", "kind": "app", "topic": "sicherheit", "verdict": "bedarf", "cost": "teils gratis", "desc": "Passwort-Manager.", "files": [30], "url": "https://bitwarden.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "onepassword", "name": "1Password", "kind": "app", "topic": "sicherheit", "verdict": "nein", "cost": "bezahlt", "desc": "Passwort-Manager im Abo.", "files": [98], "note": "Vaultwarden oder Bitwarden reichen.", "url": "https://1password.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "openclaw", "name": "OpenClaw", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Persönlicher Assistent auf dem eigenen Gerät.", "files": [128, 179], "note": "Hat weite Rechte, nur auf einem getrennten Rechner ausprobieren.", "url": "https://github.com/openclaw/openclaw", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "hermes", "name": "Hermes Agent", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Proaktiver Agent, der selbst Aufgaben übernimmt.", "files": [179], "note": "Weite Rechte, vorher prüfen.", "url": "https://github.com/NousResearch/hermes-agent", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "dots", "name": "Dots", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "Proaktiver Agent aus dem Video.", "files": [179], "note": "Original nicht eindeutig gefunden.", "license": "unbekannt"},
+  {"id": "ollama", "name": "Ollama", "kind": "app", "topic": "ki", "verdict": "da", "cost": "gratis", "desc": "Lokale Modelle auf dem eigenen PC.", "files": [128, 143], "note": "Das KI-Netz nutzt es schon.", "url": "https://github.com/ollama/ollama", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "lm-studio", "name": "LM Studio", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Lokale Modelle mit Oberfläche.", "files": [167], "url": "https://lmstudio.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "open-webui", "name": "Open WebUI", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Chat-Oberfläche für lokale Modelle.", "files": [128], "note": "Eigene Lizenz.", "url": "https://github.com/open-webui/open-webui", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "langflow", "name": "Langflow", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "KI-Abläufe zum Zusammenklicken.", "files": [128], "url": "https://github.com/langflow-ai/langflow", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "dify", "name": "Dify", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "Baukasten für KI-Apps.", "files": [128], "note": "Eigene Lizenz.", "url": "https://github.com/langgenius/dify", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "langchain", "name": "LangChain", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Bibliothek für KI-Apps.", "files": [128], "url": "https://github.com/langchain-ai/langchain", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "ragflow", "name": "RAGFlow", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Fragen an eigene Dokumente.", "files": [128], "url": "https://github.com/infiniflow/ragflow", "license": "Apache-2.0", "repo_stand": "2026-12-23"},
+  {"id": "crewai", "name": "CrewAI", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Mehrere Agenten arbeiten als Team.", "files": [128], "url": "https://github.com/crewAIInc/crewAI", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "claude-mem", "name": "Claude-Mem", "kind": "plugin", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Gedächtnis über Sitzungen.", "files": [21, 208], "note": "Läuft im Hintergrund mit. Vault und Projekt-Speicher decken viel ab.", "url": "https://github.com/thedotmack/claude-mem", "license": "Apache-2.0", "repo_stand": "2026-12-23"},
+  {"id": "graphify", "name": "Graphify", "kind": "skill", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Macht aus Code und PDFs eine Wissenskarte, spart Lesen.", "files": [150, 151, 204], "url": "https://github.com/Graphify-Labs/graphify", "license": "Apache-2.0", "repo_stand": "2026-12-20", "install": "uv tool install graphifyy\ngraphify install"},
+  {"id": "codeburn", "name": "CodeBurn", "kind": "app", "topic": "ki", "verdict": "nimm", "cost": "gratis", "desc": "Zeigt lokal, was wie viel Verbrauch kostet.", "files": [151], "url": "https://github.com/getagentseal/codeburn", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "ruflo", "name": "Ruflo", "kind": "plugin", "topic": "ki", "verdict": "nein", "cost": "gratis", "desc": "Viele Agenten gleichzeitig.", "files": [212], "note": "Verbraucht sehr viel Limit.", "url": "https://github.com/ruvnet/ruflo", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "council", "name": "Council Skill", "kind": "skill", "topic": "ki", "verdict": "nein", "cost": "gratis", "desc": "Fünf KI-Berater diskutieren.", "files": [212], "note": "Fünffacher Verbrauch, keine Lizenz erkannt.", "url": "https://github.com/aiwithremy/claude-skills-llm-council", "license": "keine Lizenz erkannt", "repo_stand": "2026-04-26"},
+  {"id": "agency-agents", "name": "Agency Agents", "kind": "plugin", "topic": "ki", "verdict": "nein", "cost": "gratis", "desc": "Viele Rollen-Agenten.", "files": [212], "note": "Jeder Eintrag kostet Kontext.", "url": "https://github.com/msitarzewski/agency-agents", "license": "MIT", "repo_stand": "2026-12-22"},
+  {"id": "understand-anything", "name": "Understand Anything", "kind": "plugin", "topic": "ki", "verdict": "nein", "cost": "gratis", "desc": "Code als interaktive Karte.", "files": [212], "note": "Graphify macht das schon.", "url": "https://github.com/KnowifyLab/Understand-Anything", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "agent-reach", "name": "Agent Reach", "kind": "skill", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Liest X, Reddit, YouTube und GitHub.", "files": [204], "note": "Nutzungsbedingungen der Plattformen und Zugangsdaten prüfen.", "url": "https://github.com/Panniantong/Agent-Reach", "license": "MIT", "repo_stand": "2026-12-22"},
+  {"id": "last30days", "name": "Last 30 Days", "kind": "skill", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Was in den letzten 30 Tagen zu einem Thema los war.", "files": [204], "url": "https://github.com/mvanhorn/last30days-skill", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "firecrawl", "name": "Firecrawl", "kind": "connector", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "Websites als sauberen Text holen.", "files": [204], "note": "Konto nötig.", "url": "https://github.com/firecrawl/firecrawl-mcp-server", "license": "MIT", "repo_stand": "2026-12-22", "install": "/plugin install firecrawl@claude-plugins-official"},
+  {"id": "exa", "name": "Exa", "kind": "connector", "topic": "ki", "verdict": "nein", "cost": "teils gratis", "desc": "Websuche für KI.", "files": [204], "note": "Claude sucht schon selbst.", "url": "https://github.com/exa-labs/exa-mcp-server", "license": "MIT", "repo_stand": "2026-12-19", "install": "/plugin install exa@claude-plugins-official"},
+  {"id": "tavily", "name": "Tavily", "kind": "connector", "topic": "ki", "verdict": "nein", "cost": "teils gratis", "desc": "Echtzeitsuche.", "files": [204], "note": "Doppelt zur eingebauten Suche.", "url": "https://github.com/tavily-ai/tavily-mcp", "license": "MIT", "repo_stand": "2026-12-22", "install": "/plugin install tavily@claude-plugins-official"},
+  {"id": "perplexity", "name": "Perplexity", "kind": "connector", "topic": "ki", "verdict": "nein", "cost": "bezahlt", "desc": "Suche über Perplexity.", "files": [204], "note": "API kostet.", "url": "https://github.com/perplexityai/modelcontextprotocol", "license": "MIT", "repo_stand": "2026-12-22"},
+  {"id": "searxng", "name": "SearXNG", "kind": "app", "topic": "ki", "verdict": "nimm", "cost": "gratis", "desc": "Private Suche, auch für lokale KI.", "files": [66, 99], "url": "https://github.com/searxng/searxng", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "chatgpt", "name": "ChatGPT", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "KI-Chat von OpenAI, kann sich mit Nexus verbinden.", "files": [98], "url": "https://chatgpt.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "gemini", "name": "Gemini", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "KI-Chat von Google.", "files": [98, 85], "url": "https://gemini.google.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "deepseek", "name": "DeepSeek", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "KI-Modelle, auch lokal.", "files": [128], "url": "https://www.deepseek.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "manus", "name": "Manus", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "Allzweck-Agent.", "files": [98], "url": "https://manus.im", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "genspark", "name": "Genspark", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "Agenten-Suite.", "files": [98], "url": "https://www.genspark.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "comet", "name": "Comet", "kind": "app", "topic": "ki", "verdict": "bedarf", "cost": "teils gratis", "desc": "KI-Browser.", "files": [98], "url": "https://www.perplexity.ai/comet", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "beszel", "name": "Beszel", "kind": "app", "topic": "homelab", "verdict": "nimm", "cost": "gratis", "desc": "CPU, Speicher, Platte und Temperatur aller Rechner.", "files": [6, 194], "url": "https://github.com/henrygd/beszel", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "uptime-kuma", "name": "Uptime Kuma", "kind": "app", "topic": "homelab", "verdict": "nimm", "cost": "gratis", "desc": "Prüft, ob Dienste laufen, mit Alarm und Statusseite.", "files": [25, 54, 100], "url": "https://github.com/louislam/uptime-kuma", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "ntfy", "name": "ntfy", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Push-Meldungen an das Handy.", "files": [54], "url": "https://github.com/binwiederhier/ntfy", "license": "Apache-2.0", "repo_stand": "2026-12-22"},
+  {"id": "pi-hole", "name": "Pi-hole", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Werbeblocker fürs ganze WLAN.", "files": [32, 68], "note": "Eigene Lizenz (EUPL).", "url": "https://github.com/pi-hole/pi-hole", "license": "eigene Lizenz", "repo_stand": "2026-12-22"},
+  {"id": "immich", "name": "Immich", "kind": "app", "topic": "homelab", "verdict": "nimm", "cost": "gratis", "desc": "Handyfotos sichern und durchsuchen.", "files": [36], "note": "Nur mit geprüftem Backup.", "url": "https://github.com/immich-app/immich", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "opencloud", "name": "OpenCloud", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Schnelle eigene Dateiablage.", "files": [69], "url": "https://github.com/opencloud-eu/opencloud", "license": "Apache-2.0", "repo_stand": "2026-12-23"},
+  {"id": "nextcloud", "name": "Nextcloud", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Eigene Cloud statt Dropbox.", "files": [50], "url": "https://github.com/nextcloud/server", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "coolify", "name": "Coolify", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Eigenes Deployment mit SSL.", "files": [56], "note": "Braucht eine eigene Maschine.", "url": "https://github.com/coollabsio/coolify", "license": "Apache-2.0", "repo_stand": "2026-12-23"},
+  {"id": "komodo", "name": "Komodo", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Docker auf mehreren Servern verwalten.", "files": [70], "url": "https://github.com/moghtech/komodo", "license": "GPL-3.0", "repo_stand": "2026-12-11"},
+  {"id": "gitea", "name": "Gitea", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Eigener Git-Server mit CI.", "files": [113, 195], "note": "Ableger Forgejo ist im Video genannt.", "url": "https://github.com/go-gitea/gitea", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "guacamole", "name": "Apache Guacamole", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Remote-Desktop im Browser.", "files": [28], "url": "https://github.com/apache/guacamole-server", "license": "Apache-2.0", "repo_stand": "2026-12-15"},
+  {"id": "tailscale", "name": "Tailscale", "kind": "app", "topic": "homelab", "verdict": "da", "cost": "teils gratis", "desc": "Eigene Geräte verbinden ohne Portfreigabe.", "files": [48, 61], "url": "https://github.com/tailscale/tailscale", "license": "BSD-3-Clause", "repo_stand": "2026-12-23"},
+  {"id": "netbird", "name": "NetBird", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Wie Tailscale, selbst hostbar.", "files": [104], "url": "https://github.com/netbirdio/netbird", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "wireguard", "name": "WireGuard", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Eigenes VPN.", "files": [74, 90], "url": "https://github.com/WireGuard/wireguard-tools", "license": "GPL-2.0", "repo_stand": "2026-11-10"},
+  {"id": "twingate", "name": "Twingate", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "teils gratis", "desc": "Zugriff auf einzelne Dienste.", "files": [14], "url": "https://www.twingate.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "frp", "name": "FRP", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Eigener Tunnel über einen Server.", "files": [60], "url": "https://github.com/fatedier/frp", "license": "Apache-2.0", "repo_stand": "2026-12-23"},
+  {"id": "cloudflared", "name": "Cloudflare Tunnel", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "teils gratis", "desc": "Webdienste öffentlich machen.", "files": [110, 145], "note": "Dienst ist dann im Internet, Login davor.", "url": "https://github.com/cloudflare/cloudflared", "license": "Apache-2.0", "repo_stand": "2026-12-22"},
+  {"id": "zigbee2mqtt", "name": "Zigbee2MQTT", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Smarte Lampen ohne Hersteller-Bridge.", "files": [46, 80], "url": "https://github.com/Koenkk/zigbee2mqtt", "license": "GPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "syncthing", "name": "Syncthing", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Ordner zwischen Geräten abgleichen.", "files": [196], "url": "https://github.com/syncthing/syncthing", "license": "MPL-2.0", "repo_stand": "2026-12-22"},
+  {"id": "isponsorblocktv", "name": "iSponsorBlockTV", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "gratis", "desc": "Überspringt Sponsor-Teile auf dem Fernseher.", "files": [197], "note": "Berührt die Nutzungsbedingungen von YouTube.", "url": "https://github.com/dmunozv04/iSponsorBlockTV", "license": "GPL-3.0", "repo_stand": "2026-12-07"},
+  {"id": "hyperframes", "name": "HyperFrames", "kind": "plugin", "topic": "video", "verdict": "bedarf", "cost": "gratis", "desc": "Video aus HTML und Prompts schneiden.", "files": [206], "note": "Sehr großes Repository, einzeln installieren.", "url": "https://github.com/heygen-com/hyperframes", "license": "Apache-2.0", "repo_stand": "2026-12-23", "install": "/plugin install hyperframes@claude-plugins-official"},
+  {"id": "remotion", "name": "Remotion", "kind": "skill", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Animierte Videos mit React.", "files": [206], "note": "Firmen ab einer Größe brauchen eine Lizenz.", "url": "https://github.com/remotion-dev/skills", "license": "keine Lizenz erkannt", "repo_stand": "2026-12-21"},
+  {"id": "elevenlabs", "name": "ElevenLabs", "kind": "connector", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Stimmen erzeugen.", "files": [10, 85, 206], "note": "Kostet nach Verbrauch. Stimmen nur mit Erlaubnis klonen.", "url": "https://github.com/elevenlabs/elevenlabs-mcp", "license": "MIT", "repo_stand": "2026-08-20", "archived": true},
+  {"id": "voicestudio", "name": "VoiceStudio", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "gratis", "desc": "Lokal Stimmen klonen und vertonen.", "files": [121], "note": "AGPL. Nur mit Erlaubnis der Person.", "url": "https://github.com/debpalash/VoiceStudio", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "fish-audio", "name": "Fish Audio", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Stimmen erzeugen.", "files": [10, 78], "note": "Gratis nur nicht kommerziell.", "url": "https://fish.audio", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "openart", "name": "OpenArt", "kind": "connector", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Bilder und Videos direkt in Claude erzeugen.", "files": [135], "note": "Als eigener Connector eintragen.", "url": "https://mcp.openart.ai/mcp", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "higgsfield", "name": "Higgsfield", "kind": "connector", "topic": "video", "verdict": "bedarf", "cost": "bezahlt", "desc": "Kino-Videos erzeugen.", "files": [98], "note": "Uploads dürfen laut AGB fürs Training genutzt werden.", "url": "https://higgsfield.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "runway", "name": "Runway", "kind": "connector", "topic": "video", "verdict": "nein", "cost": "bezahlt", "desc": "Videos generieren.", "files": [206], "note": "Kostet.", "url": "https://github.com/runwayml/runway-api-mcp-server", "license": "MIT", "repo_stand": "2026-09-30", "archived": true, "install": "/plugin install runway-api@claude-plugins-official"},
+  {"id": "heygen", "name": "HeyGen", "kind": "app", "topic": "video", "verdict": "nein", "cost": "teils gratis", "desc": "Avatar-Videos.", "files": [78, 116, 206], "note": "Gratis mit Wasserzeichen.", "url": "https://www.heygen.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "synthesia", "name": "Synthesia", "kind": "app", "topic": "video", "verdict": "nein", "cost": "bezahlt", "desc": "Avatar-Videos für Schulungen.", "files": [116, 206], "url": "https://www.synthesia.io", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "fal", "name": "fal", "kind": "app", "topic": "video", "verdict": "nein", "cost": "bezahlt", "desc": "Viele Bild-, Video- und Tonmodelle.", "files": [206], "note": "Lokale Modelle gehen vor.", "url": "https://fal.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "youtube-transcript", "name": "YouTube Transcripts", "kind": "connector", "topic": "video", "verdict": "bedarf", "cost": "gratis", "desc": "Untertitel holen und zusammenfassen.", "files": [206], "url": "https://github.com/jkawamoto/mcp-youtube-transcript", "license": "MIT", "repo_stand": "2026-12-05"},
+  {"id": "midjourney", "name": "Midjourney", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "bezahlt", "desc": "Bilder erzeugen.", "files": [98], "url": "https://www.midjourney.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "kling", "name": "Kling", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Videos erzeugen.", "files": [98], "url": "https://klingai.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "veo-flow", "name": "Google Flow (Veo)", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Videos und B-Roll erzeugen.", "files": [95, 98], "note": "Gratis-Guthaben laut Video.", "url": "https://labs.google/flow", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "suno", "name": "Suno", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Musik erzeugen.", "files": [98], "note": "Rechte je nach Tarif prüfen.", "url": "https://suno.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "krea", "name": "Krea", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Bilder in Echtzeit.", "files": [98], "url": "https://www.krea.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "capcut", "name": "CapCut", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Videos schneiden.", "files": [98], "url": "https://www.capcut.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "descript", "name": "Descript", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Video wie Text schneiden.", "files": [98], "url": "https://www.descript.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "screen-studio", "name": "Screen Studio", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "bezahlt", "desc": "Bildschirmaufnahmen (Mac).", "files": [98], "url": "https://screen.studio", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "captions", "name": "Captions", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Untertitel und Kurzvideos.", "files": [98], "url": "https://www.captions.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "opus-clip", "name": "Opus Clip", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "teils gratis", "desc": "Lange Videos in Clips schneiden.", "files": [98], "url": "https://www.opus.pro", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "obs", "name": "OBS Studio", "kind": "app", "topic": "video", "verdict": "nimm", "cost": "gratis", "desc": "Aufnehmen und streamen, frei.", "files": [67], "url": "https://github.com/obsproject/obs-studio", "license": "GPL-2.0", "repo_stand": "2026-12-19"},
+  {"id": "lightroom", "name": "Lightroom", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "bezahlt", "desc": "Fotos bearbeiten.", "files": [98], "url": "https://www.adobe.com/products/photoshop-lightroom.html", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "marketingskills", "name": "Marketing Skills", "kind": "plugin", "topic": "marketing", "verdict": "nimm", "cost": "gratis", "desc": "Werbetexte, SEO, Analyse und Wachstum.", "files": [21, 205], "note": "Enthält Werkzeuge für viele Dienste; Schlüssel nur setzen, wenn gebraucht.", "url": "https://github.com/coreyhaines31/marketingskills", "license": "MIT", "repo_stand": "2026-12-22", "install": "/plugin marketplace add coreyhaines31/marketingskills\n/plugin install marketing-skills@marketingskills", "plugin": "marketing-skills"},
+  {"id": "claude-seo", "name": "Claude SEO", "kind": "plugin", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "SEO-Prüfung einer Website.", "files": [21, 209], "note": "Python-Prüfung läuft bei jedem Dateizugriff mit.", "url": "https://github.com/AgriciDaniel/claude-seo", "license": "MIT", "repo_stand": "2026-12-23", "install": "/plugin marketplace add AgriciDaniel/claude-seo\n/plugin install claude-seo@agricidaniel-claude-seo"},
+  {"id": "claude-blog", "name": "Claude Blog", "kind": "skill", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Blogartikel schreiben.", "files": [209], "note": "Erst mit eigenem Blog.", "url": "https://github.com/AgriciDaniel/claude-blog", "license": "MIT", "repo_stand": "2026-12-15"},
+  {"id": "geo-seo", "name": "GEO SEO", "kind": "skill", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Sichtbarkeit in KI-Antworten.", "files": [209], "url": "https://github.com/zubair-trabzada/geo-seo-claude", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "open-seo", "name": "Open SEO", "kind": "app", "topic": "marketing", "verdict": "bedarf", "cost": "teils gratis", "desc": "Rankings und Keywords, selbst hostbar.", "files": [209], "note": "Datenquelle kostet.", "url": "https://github.com/every-app/open-seo", "license": "MIT", "repo_stand": "2026-12-21"},
+  {"id": "gsc-mcp", "name": "Search Console MCP", "kind": "connector", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Google Search Console abfragen.", "files": [209], "url": "https://github.com/AminForou/mcp-gsc", "license": "MIT", "repo_stand": "2026-12-09"},
+  {"id": "dataforseo", "name": "DataForSEO", "kind": "connector", "topic": "marketing", "verdict": "nein", "cost": "bezahlt", "desc": "SEO-Daten per API.", "files": [209], "note": "Kostet je Abfrage.", "url": "https://github.com/dataforseo/mcp-server-typescript", "license": "Apache-2.0", "repo_stand": "2026-12-09"},
+  {"id": "semrush", "name": "Semrush", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "bezahlt", "desc": "SEO-Dienst.", "files": [209], "note": "Teures Abo.", "url": "https://www.semrush.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "ahrefs", "name": "Ahrefs", "kind": "connector", "topic": "marketing", "verdict": "nein", "cost": "bezahlt", "desc": "SEO-Dienst.", "files": [209], "note": "Teures Abo, altes Repository archiviert.", "url": "https://github.com/ahrefs/ahrefs-mcp-server", "license": "keine Lizenz erkannt", "repo_stand": "2026-02-19", "archived": true},
+  {"id": "humanizer", "name": "Humanizer", "kind": "skill", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "KI-Spuren aus Texten entfernen.", "files": [205], "note": "Für Englisch gemacht. Nicht nutzen, um KI-Herkunft zu verschleiern, wo sie genannt werden muss.", "url": "https://github.com/blader/humanizer", "license": "MIT", "repo_stand": "2026-12-19"},
+  {"id": "ai-marketing-skills", "name": "AI Marketing Skills", "kind": "skill", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Experimente, Vertrieb, Content.", "files": [205], "note": "Deckt sich mit Marketing Skills.", "url": "https://github.com/ericosiu/ai-marketing-skills", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "ai-marketing-suite", "name": "AI Marketing Suite", "kind": "skill", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Website prüfen, Texte, Mail-Serien.", "files": [205], "note": "Deckt sich mit Marketing Skills.", "url": "https://github.com/zubair-trabzada/ai-marketing-claude", "license": "MIT", "repo_stand": "2026-03-02"},
+  {"id": "resend", "name": "Resend", "kind": "connector", "topic": "marketing", "verdict": "bedarf", "cost": "teils gratis", "desc": "Mails aus der App versenden.", "files": [114, 205], "note": "Nur an Leute, die eingewilligt haben.", "url": "https://github.com/resend/resend-mcp", "license": "MIT", "repo_stand": "2026-12-23", "install": "/plugin install resend@claude-plugins-official"},
+  {"id": "beehiiv", "name": "beehiiv", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "teils gratis", "desc": "Newsletter.", "files": [205], "url": "https://www.beehiiv.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "listmonk", "name": "Listmonk", "kind": "app", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Eigener Newsletter statt Mailchimp.", "files": [84], "note": "Doppelte Einwilligung einrichten.", "url": "https://github.com/knadh/listmonk", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "chatwoot", "name": "Chatwoot", "kind": "app", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Support-Chat für die Website.", "files": [112], "note": "Eigene Lizenz.", "url": "https://github.com/chatwoot/chatwoot", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "postiz", "name": "Postiz", "kind": "app", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Social-Media-Planer, selbst hostbar.", "files": [207], "url": "https://github.com/gitroomhq/postiz-app", "license": "AGPL-3.0", "repo_stand": "2026-12-23", "install": "/plugin install postiz@claude-plugins-official"},
+  {"id": "social-media-skills", "name": "Social Media Skills", "kind": "skill", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Strategie und Beiträge.", "files": [207], "url": "https://github.com/charlie947/social-media-skills", "license": "MIT", "repo_stand": "2026-10-18"},
+  {"id": "blotato", "name": "Blotato", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "bezahlt", "desc": "Ein Inhalt auf viele Plattformen.", "files": [207], "note": "Doppelt zu Postiz.", "url": "https://github.com/Blotato-Inc/blotato-skills", "license": "keine Lizenz erkannt", "repo_stand": "2026-11-23"},
+  {"id": "buffer", "name": "Buffer", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "teils gratis", "desc": "Beiträge planen.", "files": [207], "note": "Doppelt zu Postiz.", "url": "https://buffer.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "metricool", "name": "Metricool", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "teils gratis", "desc": "Planen und Statistik.", "files": [207], "note": "Doppelt zu Postiz.", "url": "https://metricool.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "planoly", "name": "Planoly", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "teils gratis", "desc": "Beiträge planen.", "files": [207], "note": "Doppelt zu Postiz.", "url": "https://www.planoly.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "posthog", "name": "PostHog", "kind": "connector", "topic": "marketing", "verdict": "bedarf", "cost": "teils gratis", "desc": "Sehen, was in der App genutzt wird.", "files": [27, 114, 210], "note": "Einwilligung klären.", "url": "https://posthog.com", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install posthog@claude-plugins-official"},
+  {"id": "google-analytics", "name": "Google Analytics", "kind": "connector", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Besucherzahlen.", "files": [210], "note": "Nur mit Einwilligungs-Banner.", "url": "https://github.com/googleanalytics/google-analytics-mcp", "license": "Apache-2.0", "repo_stand": "2026-12-21"},
+  {"id": "clarity", "name": "Microsoft Clarity", "kind": "connector", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Zeigt Klicks und Hänger.", "files": [210], "note": "Aufzeichnung nur mit Einwilligung.", "url": "https://github.com/microsoft/clarity-mcp-server", "license": "MIT", "repo_stand": "2026-11-17"},
+  {"id": "gtm", "name": "Tag Manager MCP", "kind": "connector", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Messcodes verwalten.", "files": [210], "note": "Ohne Messcodes unnötig.", "url": "https://github.com/stape-io/google-tag-manager-mcp-server", "license": "Apache-2.0", "repo_stand": "2026-12-23"},
+  {"id": "claude-ads", "name": "Claude Ads", "kind": "skill", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Werbekampagnen prüfen.", "files": [210], "note": "Erst mit Werbebudget.", "url": "https://github.com/AgriciDaniel/claude-ads", "license": "MIT", "repo_stand": "2026-12-13"},
+  {"id": "meta-ads", "name": "Meta Ads MCP", "kind": "connector", "topic": "marketing", "verdict": "nein", "cost": "teils gratis", "desc": "Meta-Anzeigen steuern.", "files": [210], "note": "Archiviert, eigene Lizenz.", "url": "https://github.com/pipeboard-co/meta-ads-mcp", "license": "eigene Lizenz", "repo_stand": "2026-12-01", "archived": true},
+  {"id": "google-ads", "name": "Google Ads MCP", "kind": "connector", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Google-Anzeigen abfragen.", "files": [210], "note": "Erst mit Werbebudget.", "url": "https://github.com/googleads/google-ads-mcp", "license": "Apache-2.0", "repo_stand": "2026-12-18"},
+  {"id": "facebook-ads", "name": "Facebook Ads MCP", "kind": "connector", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Anzeigen analysieren.", "files": [210], "note": "Erst mit Werbebudget.", "url": "https://github.com/gomarble-ai/facebook-ads-mcp-server", "license": "MIT", "repo_stand": "2026-08-05"},
+  {"id": "hubspot", "name": "HubSpot", "kind": "connector", "topic": "marketing", "verdict": "nein", "cost": "teils gratis", "desc": "Kundenkartei und Marketing.", "files": [211], "note": "Erst mit Vertrieb.", "url": "https://github.com/HubSpot/mcp-server", "license": "keine Lizenz erkannt", "repo_stand": "2025-04-25", "install": "/plugin install hubspot-sales@claude-plugins-official"},
+  {"id": "twenty", "name": "Twenty", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Offene Kundenkartei.", "files": [211], "note": "Erst mit vielen Kontakten.", "url": "https://github.com/twentyhq/twenty", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "hormozi-audit", "name": "Hormozi Offer Audit", "kind": "skill", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Angebot und Preisseite prüfen.", "files": [205, 211], "note": "Ob es das Gemeinte ist, ist unklar.", "url": "https://github.com/johnericforte/claude-skill-hormozi-offer-audit", "license": "MIT", "repo_stand": "2026-05-13"},
+  {"id": "wondel-skills", "name": "Wondel Skills", "kind": "plugin", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Skills nach Business-Büchern.", "files": [211], "note": "Einzelne auswählen.", "url": "https://github.com/wondelai/skills", "license": "MIT", "repo_stand": "2026-12-19"},
+  {"id": "sellbird", "name": "Sellbird", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Sucht Firmen und schreibt Kalt-Mails.", "files": [181], "note": "Werbemails ohne Einwilligung sind in Deutschland unzulässig.", "url": "https://github.com/ethanplusai/sellbird", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "stanley", "name": "Stanley", "kind": "app", "topic": "marketing", "verdict": "bedarf", "cost": "teils gratis", "desc": "Marketing-Werkzeug aus dem Bild.", "files": [98], "note": "Original nicht eindeutig.", "license": "unbekannt"},
+  {"id": "anthropic-skills", "name": "Anthropic Skills", "kind": "plugin", "topic": "wissen", "verdict": "da", "cost": "gratis", "desc": "Word, Excel, PowerPoint, PDF.", "files": [208], "note": "In claude.ai eingebaut. Lizenz je Ordner.", "url": "https://github.com/anthropics/skills", "license": "keine Lizenz erkannt", "repo_stand": "2026-12-22"},
+  {"id": "knowledge-work", "name": "Knowledge Work Plugins", "kind": "plugin", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Anthropic-Plugins für Büro, Recht, Finanzen, Vertrieb.", "files": [211], "note": "Nur die Bereiche, die gebraucht werden.", "url": "https://github.com/anthropics/knowledge-work-plugins", "license": "Apache-2.0", "repo_stand": "2026-12-18"},
+  {"id": "zapier", "name": "Zapier", "kind": "connector", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "Viele Apps verbinden.", "files": [208], "note": "Nur wenn ein direkter Connector fehlt.", "url": "https://github.com/zapier/mcp", "license": "MIT", "repo_stand": "2026-12-18", "install": "/plugin install zapier@claude-plugins-official"},
+  {"id": "n8n", "name": "n8n", "kind": "app", "topic": "wissen", "verdict": "nimm", "cost": "gratis", "desc": "Automatisierungen selbst hosten.", "files": [47, 128], "note": "Eigene Lizenz.", "url": "https://github.com/n8n-io/n8n", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "make", "name": "Make", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "Automatisierungen zum Klicken.", "files": [98], "url": "https://www.make.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "gumloop", "name": "Gumloop", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "KI-Abläufe zum Klicken.", "files": [98], "url": "https://www.gumloop.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "lindy", "name": "Lindy", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "KI-Assistenten für Büroaufgaben.", "files": [98], "url": "https://www.lindy.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "relay", "name": "Relay.app", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "Automatisierung mit Freigabe durch Menschen.", "files": [98], "url": "https://www.relay.app", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "google-workspace", "name": "Google Workspace", "kind": "connector", "topic": "wissen", "verdict": "da", "cost": "teils gratis", "desc": "Gmail, Kalender, Docs und Drive.", "files": [98, 208], "note": "Connectoren in claude.ai.", "url": "https://workspace.google.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "slack", "name": "Slack", "kind": "connector", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Nachrichten lesen und schreiben.", "files": [208], "note": "Nur wenn Slack genutzt wird.", "url": "https://github.com/slackapi/slack-skills-plugin", "license": "MIT", "repo_stand": "2026-12-23", "install": "/plugin install slack@claude-plugins-official"},
+  {"id": "notion", "name": "Notion", "kind": "connector", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Notizen und Datenbanken.", "files": [208], "note": "Nexus übernimmt das.", "url": "https://github.com/makenotion/notion-mcp-server", "license": "MIT", "repo_stand": "2026-12-18", "install": "/plugin install notion@claude-plugins-official"},
+  {"id": "fireflies", "name": "Fireflies", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Meeting-Protokolle.", "files": [208], "note": "Aufnahmen nur mit Einwilligung aller.", "url": "https://fireflies.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "granola", "name": "Granola", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "Meeting-Notizen.", "files": [120], "note": "Vorher alle fragen.", "url": "https://www.granola.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "wispr-flow", "name": "Wispr Flow", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "Diktieren in jede App.", "files": [98, 156], "url": "https://wisprflow.ai", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "notebooklm", "name": "NotebookLM", "kind": "app", "topic": "wissen", "verdict": "nimm", "cost": "gratis", "desc": "Aus Unterlagen Zusammenfassungen und Podcasts machen.", "files": [156], "url": "https://notebooklm.google", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "obsidian", "name": "Obsidian", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Notizen als verknüpfter Vault.", "files": [55, 93], "url": "https://obsidian.md", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "docmost", "name": "Docmost", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Wiki mit Live-Zusammenarbeit.", "files": [39], "url": "https://github.com/docmost/docmost", "license": "AGPL-3.0", "repo_stand": "2026-12-22"},
+  {"id": "vikunja", "name": "Vikunja", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Aufgabenlisten statt Todoist.", "files": [11], "url": "https://github.com/go-vikunja/vikunja", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
+  {"id": "cal-com", "name": "Cal.diy (Cal.com)", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Termine buchen lassen.", "files": [63], "url": "https://github.com/calcom/cal.diy", "license": "MIT", "repo_stand": "2026-11-13"},
+  {"id": "actual", "name": "Actual Budget", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Haushaltsbuch statt YNAB.", "files": [31, 88], "url": "https://github.com/actualbudget/actual", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "stirling-pdf", "name": "Stirling PDF", "kind": "app", "topic": "wissen", "verdict": "nimm", "cost": "gratis", "desc": "PDF zusammenfügen, komprimieren, unterschreiben, lokal.", "files": [42], "note": "Eigene Lizenz.", "url": "https://github.com/Stirling-Tools/Stirling-PDF", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "libretranslate", "name": "LibreTranslate", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Eigener Übersetzer.", "files": [38], "note": "Schwächer als DeepL.", "url": "https://github.com/LibreTranslate/LibreTranslate", "license": "AGPL-3.0", "repo_stand": "2026-12-22"},
+  {"id": "baserow", "name": "Baserow", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Datenbank wie Airtable.", "files": [118], "note": "Eigene Lizenz.", "url": "https://github.com/baserow/baserow", "license": "eigene Lizenz", "repo_stand": "2026-12-23"},
+  {"id": "google-forms", "name": "Google Forms", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Formulare.", "files": [101], "url": "https://forms.google.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "rusty-files", "name": "Rusty Files", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Schneller Dateimanager für Windows und Mac.", "files": [172], "url": "https://github.com/gelenmedya/rustyfiles", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "raycast", "name": "Raycast", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "Schnellstarter.", "files": [98], "url": "https://www.raycast.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "superhuman", "name": "Superhuman", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "bezahlt", "desc": "Mail-Programm im Abo.", "files": [98], "url": "https://superhuman.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "linear", "name": "Linear", "kind": "connector", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Projektverwaltung.", "files": [98], "note": "Nexus-Projekte decken das ab.", "url": "https://linear.app", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install linear@claude-plugins-official"},
+  {"id": "things", "name": "Things 3", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "bezahlt", "desc": "Aufgaben am Mac.", "files": [98], "url": "https://culturedcode.com/things/", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "motion", "name": "Motion", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "bezahlt", "desc": "KI-Kalender.", "files": [98], "url": "https://www.usemotion.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "readwise", "name": "Readwise", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "bezahlt", "desc": "Markierungen wiederholen.", "files": [98], "url": "https://readwise.io", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "cleanshot", "name": "CleanShot X", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "bezahlt", "desc": "Screenshots am Mac.", "files": [98], "url": "https://cleanshot.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "setapp", "name": "Setapp", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "bezahlt", "desc": "App-Abo für den Mac.", "files": [98], "url": "https://setapp.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "ai-courses", "name": "Kostenlose KI-Kurse", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Lernkurse zu KI.", "files": [140, 159], "url": "https://anthropic.skilljar.com", "license": "Anbieter (proprietär oder nicht geprüft)"}
+ ],
+ "leftOut": [
+  {"name": "abliterated-Modell", "files": [164], "why": "Sicherungen des Modells wurden entfernt."},
+  {"name": "Skills zum Wasserzeichen entfernen, Spuren löschen, Bot-Schutz umgehen, Fotos orten, Apps nachbauen", "files": [166], "why": "Umgehung von Schutz und Ortung fremder Personen."},
+  {"name": "KI-Erkennung austricksen", "files": [171], "why": "Täuschung."},
+  {"name": "FreeLLMAPI", "files": [178], "why": "Bündelt Gratis-Kontingente gegen die Nutzungsbedingungen der Anbieter."},
+  {"name": "Cold-Outreach-Skill", "files": [205], "why": "Kaltakquise per Mail ohne Einwilligung ist unzulässig; Quelle unklar."},
+  {"name": "Komprimierer-Plugin", "files": [151], "why": "Name im Video verpixelt, Original nicht bestimmbar."},
+  {"name": "Plugin mit 61 Agenten, 246 Skills, 76 Befehlen", "files": [3], "why": "Name gab es nur per Nachricht."},
+  {"name": "Content Skills, YouTube MCP, Hormozi Skills", "files": [205, 207], "why": "Kein eindeutiges Original gefunden."},
+  {"name": "Werbe- und Spaßfolien, Waffen-Nachricht, Trading-Bot", "files": [1, 8, 9, 12, 20, 122, 149, 154, 169, 170, 213], "why": "Kein nutzbarer Inhalt."}
+ ]
+}

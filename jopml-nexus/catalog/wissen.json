@@ -1,0 +1,1007 @@
+{
+ "schema": 1,
+ "updated": "2026-12-23",
+ "note": "Quelle für das Modul „Wissen“. Neuer Fund: wissen/<id>.md anlegen, hier eintragen, python3 tools/catalog/build.py. Skills und Plugins kommen automatisch aus skills.json und plugins.json.",
+ "areas": [
+  {
+   "id": "skills",
+   "title": "Skills",
+   "icon": "sparkles",
+   "desc": "Anleitungen, die deine KI lädt, wenn sie sie braucht"
+  },
+  {
+   "id": "plugins",
+   "title": "Plugins",
+   "icon": "layers",
+   "desc": "Erweiterungen und Verbindungen"
+  },
+  {
+   "id": "tipps",
+   "title": "Tipps und Artikel",
+   "icon": "book",
+   "desc": "Kurz erklärt, mit Quelle"
+  },
+  {
+   "id": "apps",
+   "title": "Apps und Dienste",
+   "icon": "layers",
+   "desc": "Womit man baut, was es kostet, was gratis geht"
+  },
+  {
+   "id": "ui",
+   "title": "UI-Bausteine",
+   "icon": "box",
+   "desc": "Code zum Kopieren im Nexus-Look"
+  },
+  {
+   "id": "recht",
+   "title": "Rechtschecks",
+   "icon": "check",
+   "desc": "Hinweise, keine Rechtsberatung"
+  },
+  {
+   "id": "homelab",
+   "title": "Homelab",
+   "icon": "server",
+   "desc": "Eigener Server und lokale KI"
+  }
+ ],
+ "path": [
+  {
+   "title": "1. Richtig fragen",
+   "text": "Damit die KI beim ersten Mal das Richtige macht.",
+   "ids": [
+    "guter-auftrag",
+    "sparsam-mit-ki",
+    "skill-vibe-master"
+   ]
+  },
+  {
+   "title": "2. Oberfläche bauen",
+   "text": "Ein Grundgerüst, das am Handy funktioniert.",
+   "ids": [
+    "ui-farben",
+    "ui-reiter",
+    "ui-liste",
+    "ui-zustaende"
+   ]
+  },
+  {
+   "title": "3. Website und Infoseite gestalten",
+   "text": "Aufbau, Titelbild und Stil festlegen.",
+   "ids": [
+    "ui-layouts",
+    "ui-titelbilder",
+    "ui-stile-layouts",
+    "ui-ohne-ki-look",
+    "ui-unslop-werkzeuge"
+   ]
+  },
+  {
+   "title": "4. Sicher machen",
+   "text": "Vor dem Veröffentlichen prüfen.",
+   "ids": [
+    "vibe-coding-sicherheit",
+    "app-tempo",
+    "rote-liste"
+   ]
+  },
+  {
+   "title": "5. Rechtlich prüfen",
+   "text": "Die Pflichtpunkte für Seiten, Shops und Events.",
+   "ids": [
+    "recht-impressum",
+    "recht-datenschutz",
+    "recht-barrierefrei",
+    "recht-ki"
+   ]
+  },
+  {
+   "title": "6. Eigener Server",
+   "text": "Homelab und lokale KI.",
+   "ids": [
+    "homelab-start",
+    "homelab-sicher",
+    "homelab-dienste",
+    "homelab-ki",
+    "skill-homelab-einrichten"
+   ]
+  }
+ ],
+ "entries": [
+  {"id": "funde-katalog", "area": "plugins", "title": "Alle Funde aus den Videos", "summary": "Jeder Skill, jedes Plugin und jede App aus den Videos mit Link, Lizenz, Kosten und Urteil.", "tags": ["skills", "plugins", "apps", "github", "videos"], "date": "2026-12-23", "source": "catalog/funde.json", "open": "#/erweitern"},
+  {
+   "id": "guter-auftrag",
+   "area": "tipps",
+   "title": "So schreibst du einer KI einen guten Auftrag",
+   "summary": "Sechs Angaben, mit denen eine KI beim ersten Versuch das Richtige baut.",
+   "tags": [
+    "prompt",
+    "auftrag",
+    "vibe coding",
+    "anfänger"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "sparsam-mit-ki",
+   "area": "tipps",
+   "title": "Weniger Nutzung verbrauchen",
+   "summary": "Womit eine KI unnötig viel liest und wie du das abstellst.",
+   "tags": [
+    "tokens",
+    "limit",
+    "sparen",
+    "usage",
+    "claude"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung, Anregungen aus den Videos von @sebastiankauffmann und @crealvo"
+  },
+  {
+   "id": "vibe-coding-sicherheit",
+   "area": "tipps",
+   "title": "Sicherheits-Check für KI-Code",
+   "summary": "Was KI-geschriebener Code oft vergisst. Vor jedem Veröffentlichen durchgehen.",
+   "tags": [
+    "sicherheit",
+    "vibe coding",
+    "login",
+    "api key",
+    "check"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung der Checklisten aus Videos von @maximilian_kauffmann, @logitech.deutschland und @timbuildingapps (nur Texteinblendungen ausgewertet) sowie OWASP Top 10"
+  },
+  {
+   "id": "app-tempo",
+   "area": "tipps",
+   "title": "Apps mit KI schneller machen",
+   "summary": "Die wichtigsten Handgriffe, damit sich eine App mit KI schnell anfühlt.",
+   "tags": [
+    "performance",
+    "tempo",
+    "streaming",
+    "ladezeit"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung zum Video „31 Tempo-Fixes“ von @maximilian_kauffmann (nur Texteinblendungen ausgewertet)"
+  },
+  {
+   "id": "rote-liste",
+   "area": "tipps",
+   "title": "Was du besser nicht baust",
+   "summary": "Tricks aus Kurzvideos, die gegen Regeln oder Rechte verstoßen.",
+   "tags": [
+    "recht",
+    "scraping",
+    "captcha",
+    "rote liste"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Bewertung der Video-Funde vom 12. und 16.12."
+  },
+  {
+   "id": "video-ki",
+   "area": "tipps",
+   "title": "Videos und Bilder mit KI erzeugen",
+   "summary": "Welche Wege es gibt und worauf du bei fremden Anbietern achten musst.",
+   "tags": [
+    "video",
+    "bild",
+    "higgsfield",
+    "shorts",
+    "creator"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung der Video-Funde, Stand der AGB geprüft am 16.12.",
+   "warn": "Kostenpflichtiger Anbieter, AGB lesen"
+  },
+  {
+   "id": "ui-farben",
+   "area": "ui",
+   "title": "Nexus-Look: Farben und Grundlayout",
+   "summary": "Die dunkle Nexus-Oberfläche mit Bernstein-Akzent als Grundgerüst zum Kopieren.",
+   "tags": [
+    "ui",
+    "farben",
+    "design",
+    "dunkel",
+    "css",
+    "nexus"
+   ],
+   "date": "2026-12-22",
+   "source": "Aus dem Nexus-Code (styles.css)"
+  },
+  {
+   "id": "ui-reiter",
+   "area": "ui",
+   "title": "Reiter statt langer Menüs",
+   "summary": "Wenige Module in der Navigation, Unterseiten als Reiter. So bleibt Nexus übersichtlich.",
+   "tags": [
+    "ui",
+    "navigation",
+    "tabs",
+    "reiter",
+    "menü"
+   ],
+   "date": "2026-12-22",
+   "source": "Aus dem Nexus-Code (lib/hubs.js)"
+  },
+  {
+   "id": "ui-liste",
+   "area": "ui",
+   "title": "Liste mit Karten, die am Handy passt",
+   "summary": "Einträge mit Titel, Erklärung und Knöpfen, die auf schmalen Bildschirmen umbrechen.",
+   "tags": [
+    "ui",
+    "liste",
+    "karte",
+    "handy",
+    "responsive"
+   ],
+   "date": "2026-12-22",
+   "source": "Aus dem Nexus-Code (styles.css)"
+  },
+  {
+   "id": "ui-kopieren",
+   "area": "ui",
+   "title": "Kopieren-Knopf mit Rückmeldung",
+   "summary": "Text in die Zwischenablage legen, auch auf dem iPhone, mit kurzer Meldung.",
+   "tags": [
+    "ui",
+    "kopieren",
+    "toast",
+    "clipboard",
+    "iphone"
+   ],
+   "date": "2026-12-22",
+   "source": "Aus dem Nexus-Code (lib/ui.js)"
+  },
+  {
+   "id": "ui-zustaende",
+   "area": "ui",
+   "title": "Laden, leer und Fehler richtig zeigen",
+   "summary": "Die drei Zustände, die jede Ansicht braucht, damit niemand vor einer leeren Seite sitzt.",
+   "tags": [
+    "ui",
+    "fehler",
+    "leer",
+    "laden",
+    "ux"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigener Baustein nach dem Nexus-Muster"
+  },
+  {
+   "id": "recht-impressum",
+   "area": "recht",
+   "title": "Impressum",
+   "summary": "Wann du eins brauchst und was hineingehört.",
+   "tags": [
+    "impressum",
+    "ddg",
+    "website",
+    "pflicht"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "recht-datenschutz",
+   "area": "recht",
+   "title": "Datenschutz und Cookies",
+   "summary": "Was vor dem Einbau von Analytics, Karten, Videos oder fremden Schriften gilt.",
+   "tags": [
+    "dsgvo",
+    "cookies",
+    "tracking",
+    "datenschutz",
+    "consent"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "recht-verkaufen",
+   "area": "recht",
+   "title": "Online verkaufen: die Knöpfe",
+   "summary": "Bestellen, widerrufen und kündigen müssen bestimmte Knöpfe haben.",
+   "tags": [
+    "shop",
+    "abo",
+    "widerruf",
+    "kündigung",
+    "verbraucher"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "recht-barrierefrei",
+   "area": "recht",
+   "title": "Barrierefreiheit",
+   "summary": "Mindestpunkte, die jede Seite erfüllen sollte. Für viele Angebote an Verbraucher Pflicht.",
+   "tags": [
+    "bfsg",
+    "barrierefreiheit",
+    "wcag",
+    "kontrast"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "recht-ki",
+   "area": "recht",
+   "title": "KI kennzeichnen",
+   "summary": "Seit 2. August 2026 gelten Transparenzpflichten für bestimmte KI-Anwendungen.",
+   "tags": [
+    "ki",
+    "ai act",
+    "kennzeichnung",
+    "chatbot",
+    "deepfake"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "recht-event",
+   "area": "recht",
+   "title": "Events und Partys",
+   "summary": "Woran du vor einer Veranstaltung denken musst.",
+   "tags": [
+    "event",
+    "gema",
+    "jugendschutz",
+    "versicherung",
+    "party"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "homelab-start",
+   "area": "homelab",
+   "title": "Homelab: so fängst du an",
+   "summary": "Welcher Rechner wofür taugt und was du als Erstes einrichtest.",
+   "tags": [
+    "homelab",
+    "server",
+    "anfänger",
+    "pi",
+    "mini pc"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "homelab-dienste",
+   "area": "homelab",
+   "title": "Welche Dienste zuerst",
+   "summary": "Eine sinnvolle Reihenfolge mit dem, was jeder Dienst kann.",
+   "tags": [
+    "vaultwarden",
+    "searxng",
+    "immich",
+    "beszel",
+    "opencloud",
+    "gitea",
+    "coolify",
+    "docker"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Auswertung der Videos und Bilder von @homelab212 und @zyziek.dev, geprüft am 16.12."
+  },
+  {
+   "id": "homelab-sicher",
+   "area": "homelab",
+   "title": "Homelab sicher betreiben",
+   "summary": "Vier Regeln, mit denen dein Homelab nicht offen im Netz steht.",
+   "tags": [
+    "sicherheit",
+    "tailscale",
+    "ports",
+    "backup",
+    "vpn"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung",
+   "warn": "Vorsicht mit `docker compose down -v`: das löscht die Daten"
+  },
+  {
+   "id": "homelab-ki",
+   "area": "homelab",
+   "title": "Lokale KI auf dem eigenen Rechner",
+   "summary": "Was mit normaler Hardware geht und was nicht.",
+   "tags": [
+    "ollama",
+    "lokale ki",
+    "grafikkarte",
+    "modell",
+    "gpu"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "connectors",
+   "area": "plugins",
+   "title": "Plugins und Connectors für Claude",
+   "summary": "Womit Claude auf andere Dienste zugreifen kann, und wann du sie wieder entfernst.",
+   "tags": [
+    "plugin",
+    "connector",
+    "mcp",
+    "claude",
+    "erweiterung"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung"
+  },
+  {
+   "id": "graphify",
+   "area": "plugins",
+   "title": "Graphify: Wissensgraph aus einem Ordner",
+   "summary": "Macht aus Code, Notizen und PDFs eine durchsuchbare Karte für Claude Code.",
+   "tags": [
+    "graphify",
+    "wissensgraph",
+    "claude code",
+    "obsidian"
+   ],
+   "date": "2026-12-22",
+   "source": "Eigene Zusammenfassung, geprüft am 12.12.",
+   "warn": "Fremdes Werkzeug: vor der Installation selbst prüfen"
+  },
+  {
+   "id": "skills-pruefen",
+   "area": "plugins",
+   "title": "Fremde Skills vor dem Installieren prüfen",
+   "summary": "Ein fremder Skill kann deine KI gegen dich einsetzen, deshalb erst prüfen.",
+   "tags": [
+    "skills",
+    "sicherheit",
+    "scanner"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 2"
+  },
+  {
+   "id": "token-werkzeuge",
+   "area": "plugins",
+   "title": "Werkzeuge gegen hohen Token-Verbrauch",
+   "summary": "Drei freie Helfer, die zeigen oder senken, was die KI beim Programmieren verbraucht.",
+   "tags": [
+    "token",
+    "claude code",
+    "sparen"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 150 und 151",
+   "warn": "Nicht selbst getestet. Vor dem Installieren prüfen."
+  },
+  {
+   "id": "modelle-mischen",
+   "area": "tipps",
+   "title": "Großes Modell nur als Berater",
+   "summary": "Claude Code kann mit einem günstigeren Modell arbeiten und ein starkes nur an schweren Stellen fragen.",
+   "tags": [
+    "claude code",
+    "modell",
+    "limit"
+   ],
+   "date": "2026-12-23",
+   "source": "Videoauswertung, Datei 180 und 200",
+   "warn": "Der Advisor wird laut Doku am 5. Januar 2027 abgeschaltet."
+  },
+  {
+   "id": "anweisungen-entruempeln",
+   "area": "tipps",
+   "title": "Alte Anweisungen entrümpeln",
+   "summary": "Für ältere Modelle geschriebene Regeln bremsen neuere und kosten bei jeder Anfrage.",
+   "tags": [
+    "claude.md",
+    "agents.md",
+    "regeln"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 126, 127, 165 und 176"
+  },
+  {
+   "id": "zweites-gedaechtnis",
+   "area": "tipps",
+   "title": "Ein gemeinsames Gedächtnis für alle KIs",
+   "summary": "Entscheidungen und Projektstand in eigenen Notizen festhalten, die jede KI lesen kann.",
+   "tags": [
+    "gedächtnis",
+    "vault",
+    "obsidian",
+    "notizen"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 51, 82, 102 und 175"
+  },
+  {
+   "id": "app-haertetest",
+   "area": "tipps",
+   "title": "Zehn Dinge, die Nutzer mit deiner App tun",
+   "summary": "Kurzer Test vor dem Teilen, der die häufigsten Ärgernisse findet.",
+   "tags": [
+    "testen",
+    "app",
+    "handy"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 161"
+  },
+  {
+   "id": "kurse-ki",
+   "area": "tipps",
+   "title": "Kostenlose Kurse zu KI",
+   "summary": "Einstiege mit Zertifikat oder gute Videos, laut Video ohne Kosten.",
+   "tags": [
+    "lernen",
+    "kurse"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 140 und 159",
+   "warn": "Umfang und Preise können sich ändern."
+  },
+  {
+   "id": "coding-agenten-werkzeuge",
+   "area": "plugins",
+   "title": "Werkzeuge rund um Coding-Agenten",
+   "summary": "Oberflächen, Skill-Sammlungen und Helfer, die in den Videos mehrfach vorkamen.",
+   "tags": [
+    "agenten",
+    "claude code",
+    "codex",
+    "github"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 21, 135, 155, 163, 168, 182 und 183",
+   "warn": "Fremde Skills vorher prüfen."
+  },
+  {
+   "id": "ui-ohne-ki-look",
+   "area": "ui",
+   "title": "Oberflächen ohne KI-Einheitslook",
+   "summary": "Acht typische Zeichen für schnell generiertes Design und was du stattdessen machst.",
+   "tags": [
+    "design",
+    "prüfliste",
+    "texte"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 58, 71, 77, 89, 96, 97, 106, 108 und 109"
+  },
+  {
+   "id": "ui-animationen",
+   "area": "ui",
+   "title": "Zehn Animationen mit Namen",
+   "summary": "Wenn du den Namen kennst, baut die KI die richtige Bewegung.",
+   "tags": [
+    "animation",
+    "web",
+    "begriffe"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 173"
+  },
+  {
+   "id": "ui-stile-layouts",
+   "area": "ui",
+   "title": "Stile, Paletten und Seitenaufbau",
+   "summary": "Begriffe und Farbpaare, mit denen du der KI genau sagst, wie es aussehen soll.",
+   "tags": [
+    "design",
+    "farben",
+    "layout",
+    "trends"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 13, 29, 41, 44, 49, 52, 53, 64, 92, 115, 132 und 144"
+  },
+  {
+   "id": "app-check-20",
+   "area": "recht",
+   "title": "20 Prüfpunkte vor dem Veröffentlichen",
+   "summary": "Liste aus Recht, Datenschutz und Bedienung, die du vor dem Start durchgehst.",
+   "tags": [
+    "checkliste",
+    "veröffentlichen",
+    "datenschutz"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 152 und 177"
+  },
+  {
+   "id": "app-store-start",
+   "area": "tipps",
+   "title": "Was der App Store wirklich verlangt",
+   "summary": "Kosten, Wartezeiten und Screenshot-Aufbau, bevor du eine iPhone-App planst.",
+   "tags": [
+    "app store",
+    "ios",
+    "screenshots"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 157 und 174",
+   "warn": "Angaben aus einem Kurzvideo. Aktuelle Regeln bei Apple nachlesen."
+  },
+  {
+   "id": "abos-ersetzen",
+   "area": "homelab",
+   "title": "Abos durch eigene oder freie Dienste ersetzen",
+   "summary": "Nach Zweck sortierte Alternativen aus den Videos.",
+   "tags": [
+    "selfhosting",
+    "kosten",
+    "alternativen"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 11 bis 120"
+  },
+  {
+   "id": "fernzugriff",
+   "area": "homelab",
+   "title": "Von unterwegs ins Homelab",
+   "summary": "Sechs Wege im Vergleich, ohne Ports am Router zu öffnen.",
+   "tags": [
+    "tailscale",
+    "vpn",
+    "tunnel"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 14, 48, 60, 61, 74, 104 und 110"
+  },
+  {
+   "id": "lokale-modelle-groessen",
+   "area": "homelab",
+   "title": "Welches lokale Modell passt in welchen Speicher",
+   "summary": "Faustwerte zu neuen offenen Modellen, komprimiert und mit Teil-Auslagerung.",
+   "tags": [
+    "ollama",
+    "qwen",
+    "ram",
+    "quantisierung"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 134, 143, 162, 164 und 167",
+   "warn": "Werte aus Kurzvideos, hier nicht nachgemessen."
+  },
+  {
+   "id": "app-baukasten-stack",
+   "area": "apps",
+   "title": "Welche Dienste eine App mit Abos braucht",
+   "summary": "Zahlung, Login, Datenbank, Mails, Analyse, Fehler: der Stapel für ein eigenes Produkt.",
+   "tags": [
+    "stripe",
+    "abo",
+    "supabase",
+    "vercel",
+    "login",
+    "zahlung"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 114",
+   "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
+  },
+  {
+   "id": "apps-lohnt-bezahlen",
+   "area": "apps",
+   "title": "Apps und Tools, für die sich Bezahlen lohnt",
+   "summary": "Die komplette Pyramide: KI, Baukästen, Bild und Video, Automatisierung, Büro, Design.",
+   "tags": [
+    "tools",
+    "lovable",
+    "cursor",
+    "figma",
+    "n8n",
+    "baukasten"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 98",
+   "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
+  },
+  {
+   "id": "apps-gratis-statt-abo",
+   "area": "apps",
+   "title": "Gratis statt Abo: Vergleich mit Preisen",
+   "summary": "Alle Vergleiche aus den Videos mit Preis, Note und was das freie Werkzeug kann.",
+   "tags": [
+    "gratis",
+    "abo",
+    "alternative",
+    "selbst hosten"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 11 bis 120",
+   "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
+  },
+  {
+   "id": "apps-video-ton",
+   "area": "apps",
+   "title": "Werkzeuge für Video, Stimme und Bild",
+   "summary": "Was die Creator-Videos für Skript, Stimme, Avatar und B-Roll nennen, mit Preisen.",
+   "tags": [
+    "video",
+    "stimme",
+    "avatar",
+    "youtube",
+    "shorts"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 10, 78, 85, 95, 116, 121, 135",
+   "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
+  },
+  {
+   "id": "apps-lernen-alltag",
+   "area": "apps",
+   "title": "Helfer für Schule, Studium und PC",
+   "summary": "NotebookLM, Meeting-Notizen, PDF-Werkzeug und ein schneller Dateimanager.",
+   "tags": [
+    "schule",
+    "studium",
+    "pdf",
+    "notizen"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 156, 172",
+   "warn": "Werkzeuge nicht selbst getestet."
+  },
+  {
+   "id": "ki-repos",
+   "area": "apps",
+   "title": "GitHub-Projekte rund um KI, die oft empfohlen werden",
+   "summary": "Zwei Ranglisten aus den Videos plus die genannten Plugin-Sammlungen.",
+   "tags": [
+    "github",
+    "skills",
+    "plugins",
+    "agenten"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 21, 128, 168, 182",
+   "warn": "Sternzahlen und Angaben aus den Videos nicht geprüft."
+  },
+  {
+   "id": "ki-modelle-urteile",
+   "area": "tipps",
+   "title": "Welches KI-Modell wofür: Urteile aus den Videos",
+   "summary": "Persönliche Bewertungen einer Video-Reihe, mit Note und Empfehlung.",
+   "tags": [
+    "modelle",
+    "claude",
+    "gemini",
+    "preis"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 5 bis 111",
+   "warn": "Meinungen einzelner Personen, kein Messwert. Modelle ändern sich schnell."
+  },
+  {
+   "id": "ui-titelbilder",
+   "area": "ui",
+   "title": "Titelbilder und Startbereiche für Websites und Infoseiten",
+   "summary": "Wie die Titelfolien und Heros in den Videos aufgebaut sind, als Vorlagen.",
+   "tags": [
+    "titelbild",
+    "hero",
+    "landingpage",
+    "infoseite",
+    "folie"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 15, 22, 26, 44, 45, 48, 64, 77, 97, 105, 109, 139"
+  },
+  {
+   "id": "ui-navigation",
+   "area": "ui",
+   "title": "Navigationsleisten: sechs Stile und feste Leiste",
+   "summary": "Stile für die untere Leiste am Handy und die obere Leiste im Web.",
+   "tags": [
+    "navigation",
+    "tabbar",
+    "leiste",
+    "handy"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 132, 173"
+  },
+  {
+   "id": "ui-dashboards",
+   "area": "ui",
+   "title": "Dashboards und Formulare: Vorbilder",
+   "summary": "Glas-Dashboards, Admin-Ansichten und eine Code-Eingabe im weichen 3D-Stil.",
+   "tags": [
+    "dashboard",
+    "admin",
+    "glas",
+    "neumorphismus"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 130, 136, 137, 138"
+  },
+  {
+   "id": "ui-layouts",
+   "area": "ui",
+   "title": "Zwölf Seitenaufbauten und wann man sie nimmt",
+   "summary": "Das Vokabular, um einer KI ein Layout genau zu beschreiben.",
+   "tags": [
+    "layout",
+    "seitenaufbau",
+    "website"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 144"
+  },
+  {
+   "id": "ui-app-screenshots",
+   "area": "ui",
+   "title": "App-Store-Screenshots in neun Regeln",
+   "summary": "So werden die Bilder im Store verständlich und auffällig.",
+   "tags": [
+    "app store",
+    "screenshots",
+    "marketing"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 174"
+  },
+  {
+   "id": "projekt-dokumente",
+   "area": "tipps",
+   "title": "Fünf Dokumente, bevor die KI losbaut",
+   "summary": "Anforderungen, Technik, Plan, Tests, Veröffentlichung.",
+   "tags": [
+    "prd",
+    "plan",
+    "vibe coding"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 131"
+  },
+  {
+   "id": "ki-arbeitsweise",
+   "area": "tipps",
+   "title": "Claude besser einsetzen: Aufgaben, Subagenten, Skripte",
+   "summary": "Geplante Aufgaben, Subagenten, Skripte statt Klickerei, PowerPoint, proaktive Agenten.",
+   "tags": [
+    "claude",
+    "subagent",
+    "geplante aufgaben",
+    "agent"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 17, 37, 57, 65, 139, 141, 163, 179"
+  },
+  {
+   "id": "ki-risiken",
+   "area": "tipps",
+   "title": "Was KI aus Videos lesen kann und wie du dich schützt",
+   "summary": "PIN, Handschrift, Schredder, Lippen: die gezeigten Fähigkeiten und Gegenmittel.",
+   "tags": [
+    "sicherheit",
+    "datenschutz",
+    "pin"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 123, 147, 166",
+   "warn": "Behauptungen aus Videos, nicht geprüft."
+  },
+  {
+   "id": "lernen-ki-videos",
+   "area": "tipps",
+   "title": "Videos und Zertifikate zum KI-Lernen",
+   "summary": "Drei gute Lernvideos und sieben kostenlose Kurse mit Nachweis.",
+   "tags": [
+    "lernen",
+    "kurs",
+    "zertifikat"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 140, 159"
+  },
+  {
+   "id": "homelab-bastel",
+   "area": "homelab",
+   "title": "Bastelideen mit Pi und kleinen Displays",
+   "summary": "LCD-Monitoring, E-Paper-Musikanzeige, Reiserouter, VPN-Server, NAS und Hardware.",
+   "tags": [
+    "raspberry pi",
+    "display",
+    "nas",
+    "hardware"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 16 bis 158"
+  },
+  {
+   "id": "video-funde-alle",
+   "area": "tipps",
+   "title": "Alle Videofunde: 213 Dateien einzeln",
+   "summary": "Vollständiges Verzeichnis, was in jedem Video und Bild steckt.",
+   "tags": [
+    "videos",
+    "verzeichnis",
+    "alle funde"
+   ],
+   "date": "2026-12-23",
+   "source": "Videoauswertung, Datei 1 bis 213",
+   "warn": "Angaben aus Kurzvideos, nicht einzeln geprüft."
+  },
+  {
+   "id": "ui-unslop-werkzeuge",
+   "area": "ui",
+   "title": "Werkzeuge gegen den KI-Look (Anti-Slop)",
+   "summary": "Unslop und weitere Skills und Vorlagen-Seiten, mit Lizenz und wofür sie taugen.",
+   "tags": [
+    "unslop",
+    "anti-slop",
+    "skill",
+    "design system",
+    "vorlagen"
+   ],
+   "date": "2026-12-23",
+   "source": "Videoauswertung, Datei 184 bis 192, 201 und 203",
+   "warn": "Werkzeuge nicht installiert oder ausprobiert. Lizenzen am 22. und 23.12. auf GitHub gelesen."
+  },
+  {
+   "id": "ui-login-code",
+   "area": "ui",
+   "title": "Login und Code-Eingabe, die nicht nach KI aussehen",
+   "summary": "Zwei Vorher-Nachher-Beispiele mit konkreten Regeln.",
+   "tags": [
+    "login",
+    "anmeldung",
+    "code",
+    "otp",
+    "microinteraction"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 186, 191"
+  },
+  {
+   "id": "homelab-fragen",
+   "area": "homelab",
+   "title": "Homelab-Fragerunde: drei Mini-PCs im Regal",
+   "summary": "Beszel, Forgejo, Obsidian-Abgleich, iSponsorBlockTV und Claude Code in einem Container.",
+   "tags": [
+    "beszel",
+    "forgejo",
+    "syncthing",
+    "proxmox",
+    "lxc"
+   ],
+   "date": "2026-12-22",
+   "source": "Videoauswertung, Datei 193 bis 199",
+   "warn": "Überspringen von Sponsor-Teilen kann gegen die Nutzungsbedingungen von YouTube verstoßen."
+  },
+  {
+   "id": "claude-erweiterungen",
+   "area": "plugins",
+   "title": "80 Claude-Erweiterungen, einzeln geprüft",
+   "summary": "Design, Recherche, Text, Video, Social, Büro, SEO, Werbung, Vertrieb, Agenten: was sich lohnt, was schon da ist, was nicht.",
+   "tags": [
+    "plugins",
+    "connectors",
+    "mcp",
+    "skills",
+    "empfehlung",
+    "installieren",
+    "design",
+    "seo",
+    "video",
+    "social media",
+    "stripe"
+   ],
+   "date": "2026-12-23",
+   "source": "Videoauswertung, Datei 202 bis 213",
+   "warn": "Nicht installiert oder ausprobiert."
+  }
+ ]
+}

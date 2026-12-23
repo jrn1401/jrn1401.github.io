@@ -1,0 +1,638 @@
+// Event-Kalkulation & Ticket-Analyse: volles Formular (Location, alle möglichen Kosten, Tickets, Bar, Garderobe),
+// alles wird sofort neu berechnet (Break-even, Gewinn, Szenarien). Ticket-Tempo, Prognose bis zum Event, Wochentage/Uhrzeiten.
+import { soldTiers, h, icon, toast, toastErr, errMsg, md, fmtEUR, modal } from "./ui.js";
+import { aiGen } from "./aigen.js";
+import { COSTS, emptyCalc, num, r2, catRevenue, currentPrice, withLive, liveTier, nowPrice, compute, analyze, mergeCalc, recommendPrice, applyRecommended, applyAiPatch, summary, summaryText, isTicketItem } from "./eventmath.js";
+export { summary, summaryText, COSTS, emptyCalc, catRevenue, currentPrice, withLive, nowPrice, compute, analyze, mergeCalc, recommendPrice, applyRecommended, applyAiPatch };
+
+
+const bars = (vals, labels, unit = "") => { const mx = Math.max(1, ...vals); return h("div.cbars", vals.map((v, i) => h("div.cbar", { title: `${labels[i]}: ${v}${unit}` }, h("i", { style: { height: `${Math.round(v / mx * 100)}%` } }), h("span", labels[i])))); };
+const kpi = (label, val, sub, tone) => h("div.ckpi", { class: tone || "" }, h("small", label), h("b", val), sub ? h("span", sub) : null);
+const f1 = (x) => (x === null || x === undefined ? "–" : x.toLocaleString("de-DE", { maximumFractionDigits: 1 }));
+
+// ---------------------------------------------------------------- Karte auf der Event-Seite
+// Live-Übersicht je Kategorie: verkauft, echt eingenommen, Rest, Preis jetzt
+function liveBox(R, at) {
+  const rows = R.cats.filter((x) => x.live);
+  const restRev = rows.reduce((s, x) => s + x.rem * x.pRem, 0), soldRev = rows.reduce((s, x) => s + x.soldRev, 0);
+  return h("div.lcalc-box",
+    h("div.row.between", h("b", "Live-Kalkulation"), h("span.faint", { style: { fontSize: "12px" } }, at ? `Stand ${new Date(at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}` : "")),
+    h("div.table-wrap", h("table.table.live-t",
+      h("thead", h("tr", h("th", "Kategorie"), h("th.num", "Verkauft"), h("th.num", "Eingenommen"), h("th.num", "Ø je Ticket"), h("th.num", "Noch zu verkaufen"), h("th.num", "Preis jetzt"), h("th.num", "Möglich, wenn ausverkauft"))),
+      h("tbody", rows.map((x) => h("tr", h("td", x.name), h("td.num", `${x.sold} / ${x.qty}`), h("td.num", fmtEUR(x.soldRev)), h("td.num", x.sold ? fmtEUR(x.soldRev / x.sold) : "–"),
+        h("td.num", x.sold >= x.qty ? h("span.badge.b-ok", "ausverkauft") : `${Math.max(0, x.qty - x.sold)}${x.rem < x.qty - x.sold ? ` (davon ${x.rem} erwartet)` : ""}`),
+        h("td.num", x.sold >= x.qty ? "–" : `${fmtEUR(x.pNow)}${x.pEnd > x.pNow ? ` → ${fmtEUR(x.pEnd)}` : ""}`),
+        h("td.num", x.sold >= x.qty ? "–" : h("b", `+${fmtEUR(Math.max(0, x.qty - x.sold) * x.pEnd)}`))))),
+      h("tfoot", h("tr", h("td", h("b", "Summe")), h("td.num", `${rows.reduce((s, x) => s + x.sold, 0)}`), h("td.num", h("b", fmtEUR(rows.reduce((s, x) => s + x.soldRev, 0)))), h("td"), h("td.num", `${rows.reduce((s, x) => s + Math.max(0, x.qty - x.sold), 0)}`), h("td"),
+        h("td.num", h("b", `+${fmtEUR(rows.reduce((s, x) => s + Math.max(0, x.qty - x.sold) * x.pEnd, 0))}`)))))),
+    R.cap || R.quota ? h("div.faint", { style: { fontSize: "12px" } }, `„Möglich“ zählt jede Kategorie für sich voll aus. Insgesamt dürfen nur ${R.quota || R.cap} Personen rein – noch ${Math.max(0, (R.quota || R.cap) - R.liveSold)} Plätze, deshalb rechnen die Szenarien mit höchstens so vielen.`) : null,
+    h("div.faint", { style: { fontSize: "12.5px" } }, `Echt eingenommen ${fmtEUR(soldRev)} + erwarteter Rest ${fmtEUR(restRev)} = Tickets ${fmtEUR(R.tixGross)}. Die restlichen Tickets werden mit steigendem Preis gerechnet: Minimum = alle zum heutigen Preis, Maximum = alle zum Endpreis, Durchschnitt = Mitte. Jeder neue Verkauf hebt den Preis automatisch an.`));
+}
+// Break-even in Worten: mit Bar & Garderobe (Plan) und nur mit Ticket-Geld (sicher)
+function beText(R) {
+  if (R.beMore === null || R.beMore === undefined) return R.be ? `${R.be} Gäste` : "–";
+  return R.beMore ? `noch ${R.beMore} Tickets` : `erreicht ✓ (bei ${R.beAt})`;
+}
+function beNote(R) {
+  const tix = R.beTixMore === null || R.beTixMore === undefined ? null : R.beTixMore ? `Nur mit Ticket-Geld (ohne Bar & Garderobe) fehlen noch ${R.beTixMore} Tickets – Kosten gedeckt ab ca. ${R.beTixAt} Tickets.` : `Schon das Ticket-Geld allein deckt alle Fixkosten (ab ca. ${R.beTixAt} Tickets).`;
+  return [`Break-even ${R.beMore ? `bei ca. ${R.beAt}` : `bei ${R.beAt}`} Gästen rechnet Bar und Garderobe dieser Gäste mit ein – das Geld kommt erst am Abend.`, tix].filter(Boolean).join(" ");
+}
+// Bis zur schwarzen Null: was bringt ein weiterer Gast je Ticketart (Ticket − Gebühr + Bar + Garderobe) und wie viele davon fehlen
+function beBox(R) {
+  const gap = -R.now.result;
+  const rows = (R.perCat || []).filter((x) => x.open > 0);
+  return h("div.be-box",
+    h("div.be-head", h("div", h("small", "Stand jetzt (bisher) · nur Ticket-Geld"), h("b", { class: R.now.cash >= 0 ? "pos" : "neg" }, fmtEUR(R.now.cash))),
+      h("div", h("small", `mit Bar & Garderobe dieser ${R.now.G} Gäste (geschätzt)`), h("b", { class: R.now.result >= 0 ? "pos" : "neg" }, fmtEUR(R.now.result))),
+      h("div", h("small", "Prognose (geschätzt)"), h("b", { class: R.result >= 0 ? "pos" : "neg" }, fmtEUR(R.result))),
+      h("div", h("small", "Break-even"), h("b", beText(R)))),
+    h("div.faint", { style: { fontSize: "12px" } }, beNote(R)),
+    gap > 0 && rows.length ? h("div.table-wrap", h("table.table.be-t",
+      h("thead", h("tr", h("th", "Ein weiterer Gast mit …"), h("th.num", "Ticket"), h("th.num", "Gebühr"), h("th.num", "Bar"), h("th.num", "Garderobe"), h("th.num", "= bringt"), h("th.num", `nötig für ${fmtEUR(gap)}`))),
+      h("tbody", rows.map((x) => { const need = x.per > 0 ? Math.ceil(gap / x.per) : null; return h("tr", h("td", x.name.replace(/\s*\(.*?\)\s*/g, " ").trim()), h("td.num", fmtEUR(x.price)), h("td.num", x.fee ? `−${fmtEUR(x.fee)}` : "0 €"),
+        h("td.num", x.drinks ? h("span", { title: `${x.drinks} Freigetränke × Ø Einkauf` }, fmtEUR(x.bar)) : `+${fmtEUR(x.bar)}`), h("td.num", `+${fmtEUR(x.ward)}`), h("td.num", h("b", fmtEUR(x.per))),
+        h("td.num", need === null ? "–" : need > x.open ? h("span", { style: { color: "var(--bad)" } }, `${need} (nur ${x.open} offen)`) : String(need))); })))) : null,
+    gap > 0 ? h("div.faint", { style: { fontSize: "12px" } }, `Eine Zeile reicht – oder ein Mix. Gemischt (wie in den Szenarien) fehlen ${R.beMore ?? "–"} Tickets. Bar und Garderobe sind Planwerte pro Gast aus dem Formular.`) : null);
+}
+// Break-even in drei Zeilen: was kostet es, was bringt ein Gast, ab wann ist es bezahlt
+function beSimple(R) {
+  if (!R.be && !R.beTix) return null;
+  const line = (l, v) => h("div.row.between", { style: { gap: "10px" } }, h("span", l), h("b", v));
+  const bar = r2(R.perGuestExtra);
+  return h("div.lcalc-box", h("b", "Ab wann ist es bezahlt?"),
+    line("Das muss reinkommen (feste Kosten)", fmtEUR(R.totalFixed)),
+    line("Jeder Gast bringt: Ticket", fmtEUR(R.avgPrice)),
+    bar ? line("+ Bar und Garderobe (geschätzt)", fmtEUR(bar)) : null,
+    line("Break-even mit Bar und Garderobe", R.be ? (R.beAt != null ? `${R.be} Gäste` : `${fmtEUR(R.totalFixed)} ÷ ${fmtEUR(R.avgPrice + bar)} = ${R.be} Gäste`) : "–"),
+    line("Sicher, nur mit Ticket-Geld", R.beTix ? (R.beTixAt != null ? `${R.beTix} Tickets` : `${fmtEUR(R.totalFixed)} ÷ ${fmtEUR(R.avgPrice)} = ${R.beTix} Tickets`) : "–"));
+}
+// ---------------------------------------------------------------- Stellschrauben, Szenario-Tabelle, KI-Hebel
+// Änderungen an einer Kopie der Kalkulation (nie am Original): Gäste, Bar-Verbrauch, Garderobe, Preis-Aufschlag Restkarten, Werbung
+function tweak(CL, t = {}) {
+  const c = JSON.parse(JSON.stringify({ ...CL, _live: undefined }));
+  c._live = CL._live; c._liveAt = CL._liveAt;
+  if (t.guests != null) { c.guests = t.guests; delete c.guestsMin; delete c.guestsMax; }
+  if (t.bar != null) c.bar = (c.bar || []).map((b) => ({ ...b, per: num(b.per) * t.bar / 100 }));
+  if (t.wRate != null) c.wardrobe = { ...(c.wardrobe || {}), rate: t.wRate };
+  if (t.wPrice != null) c.wardrobe = { ...(c.wardrobe || {}), price: t.wPrice };
+  if (t.plus) c.tickets = (c.tickets || []).map((x, i) => { const tier = CL._live ? liveTier(x, i, CL._live) : null; if (tier && num(tier.sold) >= num(x.qty)) return x; const p = nowPrice(x, tier) + t.plus; return { ...x, priceNow: p, priceEnd: Math.max(num(x.priceEnd), p), price: Math.max(num(x.price), CL._live ? num(x.price) : p) }; });
+  if (t.ads != null) c.costs = { ...(c.costs || {}), werbung: { st: "cost", amount: t.ads } };
+  if (t.extraCost) c.extra = [...(c.extra || []), { name: t.extraCost.name || "Zusatz", amount: num(t.extraCost.amount) }];
+  return c;
+}
+function whatIf(CL, R, A) {
+  const lo = Math.max(R.liveSold || 0, 0), hi = Math.max(lo + 1, R.quota || R.cap || Math.max(R.G, R.avail));
+  const st = { guests: Math.min(hi, Math.max(lo, R.G)), bar: 100, wRate: num(CL.wardrobe?.rate), plus: 0 };
+  const out = h("div.wi-out");
+  const slider = (key, label, min, max, step, fmt) => { const val = h("b"); const el = h("input", { type: "range", min, max, step, value: st[key], "aria-label": label, oninput: (e) => { st[key] = +e.target.value; val.textContent = fmt(st[key]); show(); } }); val.textContent = fmt(st[key]); return h("label.wi-sl", h("span", label, " ", val), el); };
+  const show = () => { const X = compute(tweak(CL, st), "avg");
+    out.replaceChildren(h("span", `Tickets ${fmtEUR(X.tixRev)}`), h("span", `Bar ${fmtEUR(X.barRev - X.barBuy)}`), h("span", `Garderobe ${fmtEUR(X.ward)}`), h("span", `Kosten ${fmtEUR(X.totalFixed)}`),
+      h("b", { style: { color: X.result >= 0 ? "var(--ok)" : "var(--bad)", fontSize: "16px" } }, `Ergebnis ${fmtEUR(X.result)}`), h("span.faint", `(${X.result - R.result >= 0 ? "+" : ""}${fmtEUR(X.result - R.result)} ggü. Durchschnitt)`)); };
+  const sl = [slider("guests", "Gäste", lo, hi, 1, String), slider("bar", "Bar-Verbrauch", 40, 160, 5, (v) => `${v} %`), slider("wRate", "Garderobe nutzen", 0, 100, 5, (v) => `${v} %`), slider("plus", "Aufschlag Restkarten", 0, 6, 0.5, (v) => `+${fmtEUR(v)}`)];
+  const fc = A?.forecast != null ? Math.min(hi, A.forecast) : null;
+  const quick = [["Stand jetzt", lo], ...(fc !== null && fc > lo ? [[`Tempo-Prognose`, fc]] : []), ["Ausverkauft", hi]];
+  const reset = () => { Object.assign(st, { guests: Math.min(hi, Math.max(lo, R.G)), bar: 100, wRate: num(CL.wardrobe?.rate), plus: 0 }); sl.forEach((x, k) => { const inp = x.querySelector("input"); inp.value = [st.guests, st.bar, st.wRate, st.plus][k]; inp.dispatchEvent(new Event("input")); }); };
+  show();
+  return h("div.wi-box", h("div.row.between", h("b", "Stellschrauben – was wäre wenn …"), h("div.row.wrap", { style: { gap: "6px" } },
+    ...quick.map(([l, g]) => h("button.chip", { type: "button", onclick: () => { const inp = sl[0].querySelector("input"); inp.value = g; inp.dispatchEvent(new Event("input")); } }, `${l}: ${g}`)), h("button.chip", { type: "button", onclick: reset }, "Zurücksetzen"))),
+    h("div.wi-grid", ...sl), out, h("div.faint", { style: { fontSize: "11.5px" } }, "Nur zum Ausprobieren – gespeichert wird nichts. Bar-Verbrauch 100 % = deine Stück-pro-Gast-Werte."));
+}
+// Alle Szenarien nebeneinander: jede Zeile nachvollziehbar
+export function scenarioTable(CL, R, A) {
+  const hi = Math.max(R.liveSold || 0, R.quota || R.cap || Math.max(R.G, R.avail));
+  const fc = A?.forecast != null ? Math.min(hi, A.forecast) : null;
+  const cols = [...(R.now ? [["Jetzt + Garderobe/Bar (geschätzt)", R.now]] : []), ["Minimum", compute(CL, "min")], ["Durchschnitt", R], ["Maximum", compute(CL, "max")],
+    ...(fc !== null && R.now && fc > R.now.G ? [["Tempo-Prognose", compute(tweak(CL, { guests: fc }), "avg")]] : []), ["Ausverkauft", compute(tweak(CL, { guests: hi }), "avg")]];
+  const row = (label, f, opt = {}) => h("tr", { class: opt.cls || "" }, h("td", label), ...cols.map(([, X]) => { const v = f(X); return h("td.num", { style: opt.tone ? { color: v >= 0 ? "var(--ok)" : "var(--bad)", fontWeight: 650 } : null }, typeof v === "number" ? (opt.int ? String(v) : fmtEUR(v)) : v); }));
+  return h("details.sc-wrap", h("summary", h("b", "Alle Szenarien im Vergleich"), h("span.faint", " – jede Zahl Zeile für Zeile")),
+    h("div.table-wrap", h("table.table.sc-t",
+      h("thead", h("tr", h("th", ""), ...cols.map(([l]) => h("th.num", l)))),
+      h("tbody",
+        row("Gäste", (X) => X.G, { int: true }),
+        row("Ticket-Umsatz", (X) => X.tixGross),
+        row("− Ticket-Gebühren", (X) => -X.feeAmt),
+        row("+ Bar-Umsatz", (X) => X.barRev),
+        row("− Getränke-Einkauf", (X) => -X.barBuy),
+        row("+ Garderobe (geschätzt)", (X) => X.ward),
+        row("− Fixkosten", (X) => -X.totalFixed),
+        row("= Ergebnis", (X) => X.result, { tone: true, cls: "sc-sum" }),
+        row("Ergebnis pro Gast", (X) => (X.G ? X.result / X.G : 0))))),
+    h("div.faint", { style: { fontSize: "11.5px" } }, "Stand jetzt = nur verkaufte Tickets · Minimum/Maximum = deine Gäste-Werte im Formular · Tempo-Prognose = Verkäufe der letzten 7 Tage bis zum Event fortgeschrieben · Ausverkauft = alle erlaubten Plätze."));
+}
+// KI schlägt Hebel vor – Nexus rechnet jeden Vorschlag selbst nach (die KI rechnet nicht)
+const LEVERS = { guests: "Gästezahl (ganze Zahl)", bar: "Bar-Verbrauch in % (100 = wie geplant)", wRate: "Garderobe-Nutzung in %", wPrice: "Garderobe-Preis € pro Teil", plus: "Aufschlag € auf restliche Tickets", ads: "Werbebudget € (ersetzt den bisherigen Betrag)" };
+async function aiLevers(CL, R, name, box) {
+  box.replaceChildren(h("div.faint", h("span.spinner"), " KI sucht Hebel, Nexus rechnet nach …"));
+  try {
+    const r = await aiGen({ task: "kalkulation-hebel", json: true, maxTokens: 900, input: JSON.stringify({ event: name, ergebnis: R.result, stand_jetzt: R.now?.result, gaeste: R.G, plaetze: R.quota || R.cap, kosten: R.lines, garderobe: CL.wardrobe, bar_pro_gast: R.perGuestExtra, tickets: (R.perCat || []).map((x) => ({ name: x.name, offen: x.open, preis: x.price, bringt: x.per })) }).slice(0, 6000),
+      instructions: `Schlage 4 bis 6 realistische, umsetzbare Hebel vor, die das Ergebnis dieses Events verbessern. Nur diese Stellgrößen sind erlaubt: ${JSON.stringify(LEVERS)}. Antworte NUR mit JSON: {"hebel":[{"titel":"kurz","aenderung":{"<stellgroesse>":<zahl>},"warum":"1 Satz"}]}. Keine Beträge ausrechnen – das macht die App.` });
+    const list = (r.json?.hebel || []).filter((x) => x && x.aenderung && Object.keys(x.aenderung).every((k) => k in LEVERS)).slice(0, 6);
+    if (!list.length) throw new Error("Die KI hat keine verwertbaren Vorschläge geliefert – bitte nochmal versuchen.");
+    const rows = list.map((x) => { const t = {}; for (const [k, v] of Object.entries(x.aenderung)) t[k] = Number(v); const X = compute(tweak(CL, t), "avg"); return { ...x, X, d: X.result - R.result }; }).sort((a, b) => b.d - a.d);
+    box.replaceChildren(h("div.table-wrap", h("table.table.sc-t", h("thead", h("tr", h("th", "Hebel (KI-Vorschlag)"), h("th", "Änderung"), h("th.num", "Ergebnis (von Nexus gerechnet)"), h("th.num", "Unterschied"))),
+      h("tbody", rows.map((x) => h("tr", h("td", h("b", x.titel || "Hebel"), h("div.faint", { style: { fontSize: "12px" } }, x.warum || "")), h("td", Object.entries(x.aenderung).map(([k, v]) => `${LEVERS[k].split(" (")[0]}: ${v}`).join(", ")),
+        h("td.num", fmtEUR(x.X.result)), h("td.num", { style: { color: x.d >= 0 ? "var(--ok)" : "var(--bad)", fontWeight: 650 } }, `${x.d >= 0 ? "+" : ""}${fmtEUR(x.d)}`)))))),
+      h("div.faint", { style: { fontSize: "11.5px" } }, "Die Vorschläge kommen von der KI, alle Zahlen rechnet Nexus mit deiner Kalkulation nach. Nichts wird automatisch übernommen."));
+  } catch (e) { box.replaceChildren(h("div.banner.bad", errMsg(e))); }
+}
+// Bisher (echt): was eingenommen, bezahlt und noch offen ist. onPaid(label, ja/nein) speichert den Haken.
+function istBox(S, onPaid) {
+  const i = S.ist;
+  if (!i.costs && !i.sold && !i.revenue && !i.other) return null;
+  return h("div.lcalc-box", h("b", "Bisher (echt)"),
+    h("div.ckpis",
+      kpi("Ticket-Umsatz bisher", fmtEUR(i.revenue), `${i.sold} Tickets${i.fee ? ` · Gebühren ${fmtEUR(i.fee)}` : ""}`),
+      kpi("Einnahmen bisher", fmtEUR(i.income), i.other ? `Auszahlung ${fmtEUR(i.payout)} + sonstige ${fmtEUR(i.other)}` : "Auszahlung nach Gebühren"),
+      kpi("Noch zu bezahlen", fmtEUR(i.open), `von ${fmtEUR(i.costs)} · bezahlt ${fmtEUR(i.paid)}`),
+      kpi("Ergebnis bisher", fmtEUR(S.heute.result), "Einnahmen minus alle Kosten", S.heute.result >= 0 ? "good" : "bad")),
+    i.lines.length ? h("details", h("summary", `Kosten-Posten (${i.lines.filter((l) => l.paid).length} von ${i.lines.length} bezahlt)`),
+      h("div.stack", { style: { gap: "4px", marginTop: "6px" } }, i.lines.map((l) => h("label.row.between", { style: { gap: "10px" } },
+        h("span.row", { style: { gap: "8px" } }, h("input", { type: "checkbox", checked: l.paid, disabled: !onPaid, "aria-label": `${l.label} bezahlt`, onchange: (e) => onPaid?.(l.label, e.target.checked, e.target) }), l.label),
+        h("b", fmtEUR(l.amount)))))) : null);
+}
+
+export function calcCard({ name, calc, tickets, eventDate, capacity, snaps = [], onSave, note = "", onSync = null, details = null, onSaveAll = null, readOnly = false, items = [] }) {
+  const body = h("div.stack", { style: { gap: "14px" } });
+  let undo = null;   // Stand vor der letzten Änderung
+  const draw = () => {
+    const CL = withLive(calc, tickets);
+    const R = CL && (CL.tickets || CL.location) ? compute(CL) : null;
+    const canLive = Array.isArray(tickets?.tiers) && tickets.tiers.length && calc?.tickets?.length;
+    const saveCalc = async (c, keep = true) => { const before = calc; if (onSave) await onSave(c); else if (onSaveAll) await onSaveAll({ calc: c, details: details || {} }); undo = keep && before && !before.derived ? before : null; calc = c; draw(); };
+    const A = analyze({ tickets, eventDate, capacity: capacity || R?.tixQty, breakEven: R?.be ?? R?.beTickets, snaps });
+    const hasT = tickets && tickets.sold !== undefined;
+    const ok = (A.forecast ?? 0) >= (R?.be ?? Infinity);
+    body.replaceChildren(
+      note ? h("div.banner", icon("info"), h("div", note)) : null,
+      canLive && !readOnly ? h("label.live-sw", { title: "Rechnet mit den echten Verkäufen je Kategorie und dem aktuellen Preis statt mit dem geplanten Preisverlauf" },
+        h("input", { type: "checkbox", checked: !!calc.live, onchange: async (e) => { const on = e.target.checked; e.target.disabled = true; try { await saveCalc({ ...calc, live: on || undefined }); toast(on ? "Live-Kalkulation an – rechnet mit echten Verkäufen und aktuellem Preis" : "Live-Kalkulation aus – rechnet wieder mit dem Plan"); } catch (er) { toastErr(er); e.target.checked = !on; e.target.disabled = false; } } }),
+        h("span.live-sw-ui", { "aria-hidden": "true" }), h("span", h("b", "Live neu kalkulieren"), h("small.faint", calc.live ? " – verkaufte Tickets + Rest zum aktuellen Preis, aktualisiert sich bei jedem Verkauf" : " – mit echten Verkäufen und aktuellem Preis statt Plan"))) : null,
+      R?.warn?.length ? h("div.sync-err", h("b", "Achtung: "), h("ul", { style: { margin: "4px 0 0", paddingLeft: "18px" } }, R.warn.map((w) => h("li", w)))) : null,
+      istBox(summary({ calc, tickets, items }), readOnly || !calc || calc.derived ? null : async (label, on, box) => {
+        const paid = { ...(calc.paid || {}) }; if (on) paid[label] = true; else delete paid[label];
+        box.disabled = true; try { await saveCalc({ ...calc, paid }); } catch (er) { toastErr(er); box.checked = !on; box.disabled = false; } }),
+      !calc?.derived && calc && items.some((x) => x.kind === "cost" && num(x.actual ?? x.amount)) ? h("div.faint", { style: { fontSize: "12px" } }, `Zusätzlich gibt es Kosten-Einträge über ${fmtEUR(items.filter((x) => x.kind === "cost").reduce((a, x) => a + num(x.actual ?? x.amount), 0))}. Gerechnet wird mit der Kalkulation – fehlende Posten dort eintragen.`) : null,
+      R?.now ? beBox(R) : null,
+      R?.live ? liveBox(R, CL._liveAt) : null,
+      calc?.derived ? h("div.banner", icon("info"), h("div", "Geschätzt aus deinen Event-Daten (Gäste/Kapazität, Ticketpreis, Kosten-Einträge). Für genaue Zahlen – Bar, Garderobe, Preisstufen – das Event-Formular ausfüllen.")) : null,
+      R ? h("div.ckpis",
+        kpi("Kosten gesamt", fmtEUR(R.totalFixed), R.barBuy ? `+ Bar-Einkauf ${fmtEUR(R.barBuy)} (geschätzt)` : "feste Kosten"),
+        kpi("Einnahmen (geschätzt)", fmtEUR(R.income), `Tickets ${fmtEUR(R.tixRev)} · Bar ${fmtEUR(R.barRev)} (geschätzt) · Garderobe ${fmtEUR(R.ward)} (geschätzt)`),
+        h("button.ckpi.ckpi-btn", { type: "button", class: R.result >= 0 ? "good" : "bad", title: "Wo kommt das Ergebnis her?", onclick: () => breakdownModal(CL, name) }, h("small", "Ergebnis (geschätzt) – antippen"), h("b", fmtEUR(R.result)), h("span", R.result < 0 ? "Wo kommt das Minus her? →" : `${R.G} Gäste · Aufschlüsselung →`)),
+        kpi("Break-even", R.beAt ? `${R.beAt} Gäste` : R.be ? `${R.be} Gäste` : "–", R.beMore !== undefined && R.beMore !== null ? `${R.beMore ? `noch ${R.beMore} Tickets` : "erreicht ✓"}${R.beTixAt ? ` · nur Tickets: ${R.beTixAt}${R.beTixMore ? ` (noch ${R.beTixMore})` : " ✓"}` : ""}` : R.beTix ? `nur Tickets: ${R.beTix} · Ø Ticket ${fmtEUR(R.avgPrice)}` : "Ticketpreis fehlt")) : h("div.faint", "Noch keine Kalkulation – „Kalkulation bearbeiten“ öffnet das Formular mit allen Kosten, Tickets, Bar und Garderobe."),
+      R ? beSimple(R) : null,
+      R?.priceScen ? h("div.row.wrap", { style: { gap: "8px" } }, ...R.priceScen.map(([l, v, be, tr, g]) => { const val = v ?? R.result, b = be ?? R.be, t = tr ?? R.tixRev; return h("button.badge.rng-b", { type: "button", class: val >= 0 ? "b-ok" : "b-bad", title: "Rechenweg für dieses Szenario", onclick: () => explainModal(CL, name, l === "Minimum" ? "min" : l === "Maximum" ? "max" : "avg") }, `${l} (${g} Gäste): Tickets ${fmtEUR(t)} · Ergebnis ${fmtEUR(val)} · Break-even ${b ?? "–"}`); })) : null,
+      R ? scenarioTable(CL, R, A) : null,
+      R ? whatIf(CL, R, A) : null,
+      R ? (() => { const box = h("div"); return h("div.stack", { style: { gap: "8px" } }, h("div.row", h("button.btn.sm", { onclick: () => aiLevers(CL, R, name, box) }, icon("sparkles"), "KI: Hebel finden (Nexus rechnet nach)")), box); })() : null,
+      R && !R.priceScen ? h("div.row.wrap", { style: { gap: "8px" } }, ...R.scen.map(([p, g, v]) => h("span.badge", { class: v >= 0 ? "b-ok" : "b-bad" }, `${Math.round(p * 100)} % (${g} Gäste): ${fmtEUR(v)}`))) : null,
+      hasT ? h("div.stack", { style: { gap: "10px" } }, h("b", "Ticketverkauf"),
+        h("div.ckpis",
+          kpi("Verkauft", `${A.sold}${A.cap ? ` / ${A.cap}` : ""}`, A.revenue ? `Umsatz ${fmtEUR(A.revenue)}` : ""),
+          kpi("Tempo", A.rate !== null ? `${f1(A.rate)} / Tag` : "–", A.avgDay !== null ? `Ø seit Start ${f1(A.avgDay)} / Tag · letzte 7 Tage ${f1(A.rate7)}` : "Verlauf sammelt sich noch"),
+          kpi("Prognose bis Event", A.forecast !== null ? `${Math.min(A.forecast, A.cap || A.forecast)} Tickets` : "–", A.daysLeft !== null ? `noch ${A.daysLeft} Tage${A.soldOutIn !== null && A.soldOutIn <= (A.daysLeft ?? 0) ? ` · ausverkauft in ca. ${A.soldOutIn} Tagen` : ""}` : "", R?.be ? (ok ? "good" : "bad") : ""),
+          kpi("Nötig pro Tag", A.needBE !== null ? `${f1(A.needBE)} für Break-even` : A.needSell !== null ? `${f1(A.needSell)} zum Ausverkaufen` : "–", A.needSell !== null && A.needBE !== null ? `${f1(A.needSell)} zum Ausverkaufen` : "")),
+        R?.be && A.forecast !== null ? h("div.na-note", icon(ok ? "check" : "alert"), h("div", ok ? `Mit dem aktuellen Tempo schaffst du den Break-even (${R.be} Gäste) bis zum Event.` : `Mit dem aktuellen Tempo fehlen bis zum Event ca. ${Math.max(0, R.be - A.forecast)} Tickets bis zum Break-even – Werbung verstärken, Preisstufe oder Kosten anpassen.`)) : null,
+        A.daily.length ? h("div", h("div.faint", { style: { fontSize: "12px" } }, `Verkäufe pro Tag${A.best ? ` · bester Tag ${new Date(A.best.d).toLocaleDateString("de-DE")} (${A.best.n})` : ""}`), bars(A.daily.slice(-30).map((x) => x.n), A.daily.slice(-30).map((x) => x.d.slice(8, 10) + "." + x.d.slice(5, 7)))) : null,
+        A.daily.length ? h("div.grid.g-2", h("div", h("div.faint", { style: { fontSize: "12px" } }, "Nach Wochentag"), bars(A.wd, ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"])),
+          h("div", h("div.faint", { style: { fontSize: "12px" } }, "Nach Uhrzeit"), A.hasHours ? bars(A.hours, A.hours.map((_, i) => String(i))) : h("p.faint", { style: { fontSize: "12.5px" } }, "Wird ab der Freischaltung des Ticket-Verlaufs gesammelt."))) : null,
+        Array.isArray(tickets.tiers) && tickets.tiers.length ? h("div.row.wrap", { style: { gap: "6px" } }, soldTiers(tickets.tiers).map((t) => h("span.badge.b-idle", `${t.name}: ${t.sold}${t.capacity ? `/${t.capacity}` : ""}`))) : null) : null,
+      R && readOnly ? h("div.row", h("button.btn.sm", { onclick: () => explainModal(CL, name) }, icon("info"), "Rechenweg ansehen")) : null,
+      readOnly ? null : h("div.row.wrap", { style: { gap: "8px" } },
+        R ? h("button.btn.sm", { onclick: () => explainModal(CL, name), title: "Jede Zahl Schritt für Schritt mit Formel" }, icon("info"), "Rechenweg") : null,
+        onSaveAll ? h("button.btn.primary.sm", { onclick: () => eventSheet({ name, tiers: tickets?.tiers || [], calc: calc || emptyCalc({ capacity }), details: details || {}, onSave: async (x) => { const before = calc; await onSaveAll(x); undo = before && !before.derived ? before : null; calc = x.calc; details = x.details; draw(); } }) }, icon("edit"), "Event-Formular (alles)")
+          : h("button.btn.primary.sm", { onclick: () => calcModal({ name, tiers: tickets?.tiers || [], calc: calc || emptyCalc({ capacity }), onSave: saveCalc }) }, icon("edit"), "Kalkulation bearbeiten"),
+        undo ? h("button.btn.sm", { onclick: async (e) => { e.currentTarget.disabled = true; try { await saveCalc(undo, false); toast("Letzte Änderung zurückgenommen"); } catch (er) { toastErr(er); } } }, icon("refresh"), "Rückgängig") : null,
+        onSync ? h("button.btn.sm", { onclick: onSync, title: "Event und Kalkulation mit den Daten aus dem Projekt aktualisieren" }, icon("refresh"), "Mit Projekt aktualisieren") : null,
+        h("button.btn.sm", { onclick: (e) => summarize(e.currentTarget) }, icon("sparkles"), "KI fasst zusammen")),
+      out);
+  };
+  const out = h("div");
+  const summarize = async (b) => {
+    b.disabled = true; out.replaceChildren(h("div.faint", h("span.spinner"), " KI rechnet nach …"));
+    try {
+      const R = calc ? compute(withLive(calc, tickets)) : null, A = analyze({ tickets, eventDate, capacity: capacity || R?.tixQty, breakEven: R?.be });
+      const r = await aiGen({ task: "kalkulation", maxTokens: 2000, instructions: "Fasse die Event-Kalkulation und den Ticketverkauf kurz zusammen (Markdown): **Lage** (2 Sätze), **Zahlen** (Kosten, Einnahmen, Ergebnis, Break-even, Prognose), **Risiken**, **3 konkrete Hebel** (z. B. Preis, Kosten, Werbung, Bar). Rechne nur mit den gegebenen Zahlen, nichts erfinden.",
+        input: JSON.stringify({ event: name, zahlen: summaryText(summary({ calc, tickets, items })), kalkulation: R && { ...R, lines: R.lines }, eingaben: calc, tickets: { ...A, daily: A.daily.slice(-30) } }).slice(0, 15000) });
+      out.replaceChildren(h("div.md", md(r.text)));
+    } catch (e) { out.replaceChildren(h("div.banner.bad", errMsg(e))); }
+    b.disabled = false;
+  };
+  draw();
+  return h("section.card", { style: { marginBottom: "16px" } }, h("div.card-head", h("h3.row", { style: { gap: "6px" } }, icon("wallet"), "Kalkulation & Ticket-Analyse")), h("div.card-body", body));
+}
+
+// ---------------------------------------------------------------- Formular (Modal + im Event-Assistenten)
+export function calcModal({ name, calc, onSave, tiers = [], changes = [] }) {
+  const reopen = (x, ch) => { m.close(); calcModal({ name, calc: x, onSave, tiers, changes: [...changes, ...ch] }); };
+  const c = JSON.parse(JSON.stringify(calc)); delete c.derived;
+  const res = h("div.calc-res");
+  const save = h("button.btn.primary", { onclick: async (e) => {
+    e.currentTarget.disabled = true; try { await onSave(c); m.close(); toast("Kalkulation gespeichert – alles neu berechnet"); } catch (er) { toastErr(er); e.currentTarget.disabled = false; } } }, icon("check"), "Speichern");
+  const m = modal(`Kalkulation: ${name}`.slice(0, 80), h("div.stack", { style: { gap: "12px" } }, changes.length ? h("div.banner", icon("info"), h("div", h("b", "Die KI hat eingetragen (noch nicht gespeichert):"), h("ul", { style: { margin: "4px 0 0", paddingLeft: "18px" } }, changes.map((x) => h("li", x))), "„Speichern“ übernimmt, Schließen verwirft.")) : null, calcForm(c, () => drawRes(), { tiers, onAi: reopen }), h("div.row", { style: { justifyContent: "flex-end" } }, save)), { wide: true });
+  { const mb = m.el.querySelector(".modal-body"); if (mb) mb.before(res); else m.el.prepend(res); }
+  const drawRes = () => { const R = compute(withLive(c, { tiers })); const cell = (l, v, tone) => h("div", h("small", l), h("b", { style: tone ? { color: tone } : null }, v));
+    res.replaceChildren(cell("Kosten", fmtEUR(R.costs)), cell("Einnahmen (geschätzt)", fmtEUR(R.income)), cell("Ergebnis (geschätzt)", fmtEUR(R.result), R.result >= 0 ? "var(--ok)" : "var(--bad)"),
+      cell("Break-even", R.be ? `${R.be} Gäste` : "–"), cell("nur Tickets", R.beTix ? `${R.beTix}` : "–"), cell("Ø Ticket", fmtEUR(R.avgPrice)), cell("Bar+Gard./Gast", fmtEUR(R.perGuestExtra)),
+      ...(R.priceScen || []).map(([l, v, be]) => cell(l, `${fmtEUR(v ?? R.result)} · BE ${be ?? R.be ?? "–"}`, (v ?? R.result) >= 0 ? "var(--ok)" : "var(--bad)")),
+      ...R.scen.map(([p, g, v]) => cell(`${Math.round(p * 100)} % (${g})`, fmtEUR(v), v >= 0 ? "var(--ok)" : "var(--bad)"))); };
+  drawRes();
+}
+
+export function calcForm(c, onChange, opts = {}) {
+  let sumHook = null;
+  const ch = () => { sumHook?.(); onChange?.(c); };
+  const n = (obj, key, label, opt = {}) => { const el = h("input.input", { type: "number", min: 0, step: opt.step || "any", value: obj[key] ?? "", placeholder: opt.ph || "", oninput: (e) => { obj[key] = e.target.value === "" ? "" : +e.target.value; ch(); } }); el.setAttribute("aria-label", label); return h("div.field", h("label", label), el); };
+  const t = (obj, key, label) => { const el = h("input.input", { value: obj[key] ?? "", oninput: (e) => { obj[key] = e.target.value; ch(); } }); el.setAttribute("aria-label", label); return h("div.field", h("label", label), el); };
+  c.location ||= { net: 0, vat: 19 }; c.costs ||= {}; c.tickets ||= []; c.bar ||= []; c.wardrobe ||= { price: 2, rate: 60 }; c.door ||= { qty: 0, price: 0 };
+  const costRow = ([id, label, kind, locable, hint]) => {
+    const x = (c.costs[id] ||= { st: "no" });
+    const detail = h("div.calc-detail");
+    const drawD = () => detail.replaceChildren(x.st !== "cost" ? null : kind === "staff"
+      ? h("div.calc-grid4", n(x, "persons", "Personen"), n(x, "hours", "Stunden"), n(x, "rate", "€ / Std."), n(x, "amount", "+ Pauschale €"))
+      : h("div.calc-grid4", n(x, "amount", "Betrag €")), hint && x.st === "cost" ? h("div.hint", hint) : null);
+    const seg = h("div.calc-seg", [["no", "nicht nötig"], ...(locable ? [["loc", "im Location-Preis"]] : []), ["cost", "Kosten"]].map(([v, l]) => h("button.chip", { type: "button", class: x.st === v ? "on" : "", onclick: (e) => { x.st = v; e.currentTarget.parentElement.querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b === e.currentTarget)); drawD(); ch(); } }, l)));
+    drawD();
+    return h("div.calc-row", h("div.calc-row-h", h("b", label), seg), detail);
+  };
+  // Nur benutzte Posten sind offen; alle anderen als Knopf darunter („+ GEMA“) – gleiche Infos, weniger auf einmal
+  const costBox = h("div.stack", { style: { gap: "6px" } });
+  const shown = new Set(COSTS.filter(([id]) => ["cost", "loc"].includes(c.costs[id]?.st)).map(([id]) => id));
+  const drawCosts = () => {
+    const rest = COSTS.filter(([id]) => !shown.has(id));
+    costBox.replaceChildren(...COSTS.filter(([id]) => shown.has(id)).map(costRow),
+      rest.length ? h("div.row.wrap", { style: { gap: "6px" } }, h("span.faint", { style: { fontSize: "12.5px" } }, "Hinzufügen:"), ...rest.map(([id, label]) => h("button.chip", { type: "button", onclick: () => { shown.add(id); c.costs[id] = { ...(c.costs[id] || {}), st: "cost" }; drawCosts(); ch(); } }, `+ ${label.split(" (")[0]}`))) : null);
+  };
+  const listEditor = (arr, cols, empty) => {
+    const box = h("div.stack", { style: { gap: "6px" } });
+    const draw = () => box.replaceChildren(...arr.map((row, i) => h("div.calc-line", ...cols.map(([k, l, type]) => { const el = h("input.input", { type: type || "text", min: 0, step: "any", value: row[k] ?? "", placeholder: l, oninput: (e) => { row[k] = type === "number" ? (e.target.value === "" ? "" : +e.target.value) : e.target.value; ch(); } }); el.setAttribute("aria-label", l); return el; }),
+      h("button.icon-btn", { type: "button", "aria-label": "Entfernen", onclick: () => { arr.splice(i, 1); draw(); ch(); } }, icon("x")))),
+      h("button.btn.sm.ghost", { type: "button", onclick: () => { arr.push({ ...empty }); draw(); ch(); } }, icon("plus"), "Zeile hinzufügen"));
+    draw(); box.redraw = draw; return box;
+  };
+  // Tickets: Kategorie, Anzahl, Endpreis + Preisstufen (bis Datum → Preis, optional Kontingent)
+  const ticketEd = h("div.stack", { style: { gap: "8px" } });
+  ticketEd.redraw = () => ticketEd.replaceChildren(...c.tickets.map((t, i) => {
+    t.phases ||= [];
+    const inp = (obj, k, l, type) => { const el = h("input.input", { type: type || "text", min: 0, step: "any", value: obj[k] ?? "", placeholder: l, oninput: (e) => { obj[k] = type === "number" ? (e.target.value === "" ? "" : +e.target.value) : e.target.value; ch(); } }); el.setAttribute("aria-label", l); return el; };
+    const phBox = h("div.stack", { style: { gap: "4px" } });
+    const drawPh = () => phBox.replaceChildren(...t.phases.map((p, j) => h("div.calc-phase", h("span.faint", "bis"), inp(p, "until", "Datum", "date"), inp(p, "price", "Preis €", "number"), inp(p, "qty", "Kontingent (optional)", "number"),
+      h("button.icon-btn", { type: "button", "aria-label": "Preisstufe entfernen", onclick: () => { t.phases.splice(j, 1); drawPh(); ch(); } }, icon("x")))));
+    drawPh();
+    const fl = (label, el) => h("div.field.tk-f", h("label", label), el);
+    const qtyIn = inp(t, "qty", "Wie viele gibt es?", "number"); qtyIn.addEventListener("input", updSum);
+    return h("div.calc-ticket", h("div.calc-line.calc-line5.tk-line", fl("Kategorie", inp(t, "name", "z. B. Early Bird")), fl("Wie viele gibt es?", qtyIn), fl("Startpreis €", inp(t, "price", "Startpreis €", "number")), fl("Endpreis € (falls er steigt)", inp(t, "priceEnd", "Endpreis €", "number")),
+      h("button.icon-btn", { type: "button", "aria-label": "Kategorie entfernen", onclick: () => { c.tickets.splice(i, 1); ticketEd.redraw(); ch(); } }, icon("x"))),
+      h("details.evw-more", { open: !!(num(t.sold) || num(t.priceNow) || num(t.drinks) || t.phases.length) }, h("summary", h("span.faint", "Verkauft, Freigetränke, Preisstufen")),
+        h("div.tk-now", fl("Davon schon verkauft (von Hand)", inp(t, "sold", "0", "number")), fl("Freigetränke pro Person (z. B. VIP)", inp(t, "drinks", "0", "number")), fl("Preis heute mind. € (nur Live)", inp(t, "priceNow", "automatisch", "number"))),
+        h("div.faint", { style: { fontSize: "11.5px" } }, "Verkaufte Tickets zählen mit ihrem Preis als echtes Geld. Ist Eventfrog verbunden und „Live neu kalkulieren“ an, gelten die Zahlen aus dem Shop."),
+        phBox, t.phases.length ? null : h("button.btn.sm.ghost", { type: "button", onclick: () => { t.phases.push({ until: "", price: "", qty: "" }); drawPh(); ch(); } }, icon("plus"), "Preisstufen mit Datum")));
+  }), h("button.btn.sm", { type: "button", onclick: () => { c.tickets.push({ name: "", qty: "", price: "", priceEnd: "", phases: [] }); ticketEd.redraw(); ch(); } }, icon("plus"), "Ticket-Kategorie hinzufügen"), sumLine);
+  function updSum() {
+    const tot = (c.tickets || []).reduce((a, t) => a + num(t.qty), 0), G = num(c.guests), d = num(c.door?.qty);
+    sumLine.replaceChildren(h("b", `Tickets gesamt: ${tot}`), ` · erwartete Gäste: ${G}${d ? ` (davon ${d} Abendkasse)` : ""}`,
+      tot > G - d && G ? h("div.faint", `→ gerechnet wird mit ${Math.max(0, G - d)} verkauften Tickets, in der Reihenfolge oben (erst die erste Kategorie).`) : tot < G - d ? h("div", { style: { color: "var(--warn, #e0a23a)" } }, `→ ${G - d - tot} Gäste haben kein Ticket – mehr Tickets eintragen oder Abendkasse erhöhen.`) : null);
+  }
+  const sumLine = h("div.tk-sum");
+  ticketEd.redraw(); updSum(); sumHook = updSum;
+  // Empfohlener Ticketpreis (Nexus rechnet selbst, ohne KI)
+  const recSt = { style: "gerade", share: 80, target: 0 };
+  const recOut = h("div.stack", { style: { gap: "6px" } });
+  const recDraw = () => {
+    const rec = recommendPrice(c, recSt);
+    if (!rec || !rec.fixed) return recOut.replaceChildren(h("div.faint", "Trag zuerst Kosten und erwartete Gäste ein."));
+    recOut.replaceChildren(h("div", h("b", { style: { fontSize: "17px" } }, `Empfohlen: ${fmtEUR(rec.price)}`), h("span.faint", ` pro Ticket`)),
+      h("div.faint", { style: { fontSize: "12px" } }, `Damit sind die Kosten (${fmtEUR(rec.fixed)}${rec.target ? ` + ${fmtEUR(rec.target)} Gewinn` : ""}) schon gedeckt, wenn ${rec.guests} Gäste kommen (${rec.share} %). ${rec.perGuest ? `Bar/Garderobe je Gast ${fmtEUR(rec.perGuest)} (geschätzt) zählen mit.` : "Bar und Garderobe nicht eingerechnet."}`),
+      h("div.row", h("button.btn.sm.primary", { type: "button", onclick: () => { c.tickets = applyRecommended(c.tickets.length ? c.tickets : [{ name: "Ticket", qty: num(c.guests) || 100, price: "", phases: [] }], rec); ticketEd.redraw(); ch(); toast("Preise eingetragen – bei mehreren Kategorien bleibt das Preisverhältnis"); } }, icon("check"), "Bei allen Kategorien eintragen")));
+  };
+  const recSeg = h("div.row.wrap", { style: { gap: "6px" } }, ...[["gerade", "Gerade (z. B. 6 €)"], ["ungerade", "Ungerade (z. B. 5,79 €)"]].map(([k, l]) => h("button.chip", { type: "button", class: recSt.style === k ? "on" : "", onclick: (e) => { recSt.style = k; e.currentTarget.parentElement.querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b === e.currentTarget)); recDraw(); } }, l)));
+  const recNum = (key, label) => { const el = h("input.input", { type: "number", min: 0, step: "any", value: recSt[key], "aria-label": label, oninput: (e) => { recSt[key] = +e.target.value || 0; recDraw(); } }); return h("div.field", h("label", label), el); };
+  const recBox = h("div.lcalc-box", h("b", "Ticketpreis berechnen"), recSeg, h("div.calc-grid4", recNum("share", "Break-even bei % der Gäste"), recNum("target", "Wunschgewinn €")), recOut);
+  const sumOld = sumHook; sumHook = () => { sumOld(); recDraw(); };
+  recDraw();
+  const barEd = h("div.stack.bar-ed", { style: { gap: "8px" } });
+  barEd.redraw = () => barEd.replaceChildren(...c.bar.map((b, i) => {
+    const f = (k, l, type, ph) => { const el = h("input.input", { type: type || "text", min: 0, step: "any", inputmode: type === "number" ? "decimal" : null, value: b[k] ?? "", placeholder: ph || "", oninput: (e) => { b[k] = type === "number" ? (e.target.value === "" ? "" : +e.target.value) : e.target.value; mg.textContent = margin(); ch(); } }); el.setAttribute("aria-label", `${l}${b.name ? ` (${b.name})` : ""}`); return h("div.field.tk-f", h("label", l), el); };
+    const margin = () => (num(b.sell) ? `Gewinn ${fmtEUR(num(b.sell) - num(b.buy))} pro Stück · ≈ ${Math.round(num(b.per) * num(c.guests))} Stück bei ${num(c.guests)} Gästen` : "");
+    const mg = h("div.faint.bar-mg", margin());
+    return h("div.bar-row", h("div.bar-grid", f("name", "Getränk", "text", "z. B. Cola 0,33 l"), f("sell", "Verkauf € / Stück", "number"), f("buy", "Einkauf € / Stück", "number"), f("per", "Stück pro Gast", "number", "z. B. 0,5"),
+      h("button.icon-btn", { type: "button", "aria-label": "Getränk entfernen", onclick: () => { c.bar.splice(i, 1); barEd.redraw(); ch(); } }, icon("x"))), mg);
+  }), h("button.btn.sm.ghost", { type: "button", onclick: () => { c.bar.push({ name: "", sell: "", buy: "", per: "" }); barEd.redraw(); ch(); } }, icon("plus"), "Getränk hinzufügen"));
+  barEd.redraw();
+  c.wardrobe ||= { price: 2, rate: 60 };
+  const wSub = h("div.faint", { style: { fontSize: "12px" } });
+  const wUpd = () => { const R = compute(c); wSub.textContent = R.ward ? `≈ ${fmtEUR(R.ward)} Garderoben-Einnahmen bei ${R.G} Gästen` : ""; };
+  const wardBox = h("div.stack", { style: { gap: "8px" } });
+  const wDraw = () => wardBox.replaceChildren(
+    h("div.row.wrap", { style: { gap: "6px" } }, h("span.faint", { style: { fontSize: "12.5px" } }, "Garderobe kostet:"), ...[["teil", "pro Teil (Jacke, Tasche …)"], ["person", "pro Person (pauschal)"]].map(([k, l]) => h("button.chip", { type: "button", class: (c.wardrobe.mode || "teil") === k ? "on" : "", onclick: () => { c.wardrobe.mode = k; wDraw(); ch(); } }, l))),
+    h("div.calc-grid4", n(c.wardrobe, "price", c.wardrobe.mode === "person" ? "€ pro Person" : "€ pro Teil"), n(c.wardrobe, "rate", "% der Gäste nutzen sie"), c.wardrobe.mode === "person" ? null : n(c.wardrobe, "items", "Teile pro Person (Ø)", { ph: "z. B. 1,3" }), n(c, "change", "Wechselgeld € (kommt zurück)")), wSub);
+  wDraw(); wUpd();
+  const chOld = sumHook; sumHook = () => { chOld?.(); wUpd(); };
+  const feeBox = h("div.calc-grid4", { style: { display: c.feeBuyer !== false ? "none" : "" } }, n(c, "feePct", "Gebühr % vom Umsatz", { ph: "z. B. 2,4" }), n(c, "feeFixed", "Gebühr € pro Ticket", { ph: "z. B. 0,49" }), n(c, "feeVat", "MwSt auf Gebühr %", { ph: "z. B. 19" }));
+  const DRINKS = [["Wasser 0,5 l", 2.5, 0.4, 0.6], ["Cola / Softdrink", 3.5, 0.75, 0.6], ["Bier", 4, 1.0, 0.8], ["Mate / Energy", 4, 1.1, 0.4], ["Longdrink (ab 18)", 7, 1.8, 0.5]];
+  const aiBox = opts.onAi ? (() => {
+    const inp = h("input.input", { placeholder: "z. B. „GEMA 300, 2 Security je 6 Stunden à 15 €, Early Bird 10 €, 80 Stück“", maxlength: 800, "aria-label": "KI-Anweisung" });
+    const info = h("div.faint", { style: { fontSize: "12px" } }, "Die KI trägt nur in dieses Formular ein. Gespeichert wird erst mit „Speichern“.");
+    const go = h("button.btn.sm.primary", { type: "submit" }, icon("sparkles"), "Eintragen lassen");
+    return h("form.lcalc-box", { onsubmit: async (e) => {
+      e.preventDefault(); const text = inp.value.trim(); if (!text) return; go.disabled = true; info.replaceChildren(h("span.spinner"), " KI trägt ein …");
+      try {
+        const r = await aiGen({ task: "event-eintragen", json: true, maxTokens: 1500,
+          instructions: `Du trägst Angaben in eine Event-Kalkulation ein. Antworte NUR mit JSON und NUR mit den Feldern, die sich laut Anweisung ändern. Nichts erfinden. Felder: guests, cap, buffer, location_net, location_vat, costs ({id: Euro-Betrag}; ids: ${COSTS.map(([id, l]) => `${id}=${l}`).join(", ")}), extra ([{name, amount}]), tickets ([{name, qty, price, priceEnd, sold}]), wardrobe_price, wardrobe_rate. Personal als fertigen Gesamtbetrag (Personen × Stunden × €/h).`,
+          input: `Aktuell: ${JSON.stringify({ guests: c.guests, cap: c.cap, location: c.location, tickets: c.tickets, costs: c.costs, extra: c.extra, wardrobe: c.wardrobe }).slice(0, 6000)}\nAnweisung: ${text}` });
+        if (!r.json) throw new Error("Die KI hat nichts Verwertbares geliefert – bitte genauer schreiben.");
+        const out = applyAiPatch(c, r.json);
+        if (!out.changes.length) { info.textContent = "Nichts zu ändern erkannt – bitte genauer schreiben."; go.disabled = false; return; }
+        opts.onAi(out.calc, out.changes);
+      } catch (er) { info.textContent = errMsg(er); go.disabled = false; }
+    } }, h("b", "KI trägt ein (optional)"), h("div.row", { style: { gap: "6px" } }, inp, go), info);
+  })() : null;
+  return h("div.stack.calc-form", { style: { gap: "12px" } },
+    aiBox,
+    h("details.evw-group", { open: true }, h("summary", h("b", "Gäste & Location")), h("div.stack", { style: { gap: "8px", paddingBottom: "8px" } },
+      h("div.calc-grid4", n(c, "guests", "Erwartete Gäste"), n(c.location, "net", "Location netto €"), (() => { const el = h("select.input", { "aria-label": "MwSt", onchange: (e) => { c.location.vat = +e.target.value; ch(); } }, [0, 7, 19].map((v) => h("option", { value: v, selected: +c.location.vat === v }, `${v} %`))); return h("div.field", h("label", "MwSt"), el); })(), n(c, "buffer", "Puffer %", { ph: "z. B. 5" })),
+      h("div.calc-grid4", n(c, "guestsMin", "Gäste min. (vorsichtig)", { ph: `leer = ${Math.round(num(c.guests) * 0.7)}` }), n(c, "guestsMax", "Gäste max. (optimistisch)", { ph: `leer = ${Math.round(num(c.guests) * 1.2)}` }), n(c, "cap", "Max. Personen (Location-Limit)", { ph: "aus Mietvertrag" })),
+      h("label.check", h("input", { type: "checkbox", checked: c.barRange === false, onchange: (e) => { c.barRange = e.target.checked ? false : undefined; ch(); } }), "Bar & Garderobe in allen Szenarien gleich pro Gast rechnen (sonst Minimum × 0,75 / Maximum × 1,25)"),
+      h("div.faint", { style: { fontSize: "11.5px" } }, "Damit rechnet Nexus überall Minimum, Durchschnitt und Maximum."),
+      t(c.location, "note", "Was ist im Location-Preis enthalten? (Notiz)"))),
+    h("details.evw-group", { open: true }, h("summary", h("b", "Kosten"), h("span.faint", " – nur was du brauchst, z. B. GEMA, Versicherung, DJ")), h("div.stack", { style: { gap: "6px", paddingBottom: "8px" } }, (drawCosts(), costBox),
+      h("div.faint", { style: { fontSize: "12.5px" } }, "Weitere Kosten:"), listEditor((c.extra ||= []), [["name", "Posten"], ["amount", "€", "number"]], { name: "", amount: "" }))),
+    h("details.evw-group", { open: true }, h("summary", h("b", "Tickets")), h("div.stack", { style: { gap: "8px", paddingBottom: "8px" } },
+      ticketEd,
+      recBox,
+      opts.tiers?.length ? h("button.btn.sm", { type: "button", onclick: () => { const old = c.tickets || []; c.tickets = soldTiers(opts.tiers).filter((x) => num(x.capacity) || num(x.sold)).map((x) => { const o = old.find((y) => y.name === x.name); return o ? { ...o, qty: num(x.capacity) || num(x.sold) } : { name: x.name, qty: num(x.capacity) || num(x.sold), price: num(x.price) || (num(x.sold) ? r2(num(x.revenue) / num(x.sold)) : 0), phases: [] }; }); ticketEd.redraw(); ch(); toast("Kategorien aus Eventfrog übernommen – Preis = bisheriger Ø-Preis; Preisstufen bitte ergänzen"); } }, icon("refresh"), "Aus Eventfrog übernehmen") : null,
+      h("label.check", h("input", { type: "checkbox", checked: c.fill === "mix", onchange: (e) => { c.fill = e.target.checked ? "mix" : undefined; ch(); } }), "Restliche Tickets anteilig auf alle Kategorien verteilen (sonst der Reihe nach)"),
+      h("div.calc-grid4", n(c, "free", "Freikarten"), n(c.door, "qty", "Abendkasse Anzahl"), n(c.door, "price", "Abendkasse Preis €")),
+      h("label.check", h("input", { type: "checkbox", checked: c.feeBuyer !== false, onchange: (e) => { c.feeBuyer = e.target.checked; feeBox.style.display = e.target.checked ? "none" : ""; ch(); } }), "Ticket-Gebühren zahlen die Käufer (im Ticket-Shop eingestellt)"),
+      feeBox)),
+    h("details.evw-group", { open: true }, h("summary", h("b", "Bar & Garderobe")), h("div.stack", { style: { gap: "8px", paddingBottom: "8px" } },
+      h("div.faint", { style: { fontSize: "12.5px" } }, "Pro Getränk: Verkaufspreis, Einkaufspreis und wie viele Stück ein Gast im Schnitt kauft (0,5 = jeder Zweite eins)."),
+      barEd,
+      c.bar.length ? null : h("button.btn.sm", { type: "button", onclick: (e) => { DRINKS.forEach(([name, sell, buy, per]) => c.bar.push({ name, sell, buy, per })); barEd.redraw(); e.currentTarget.remove(); ch(); } }, icon("plus"), "Typische Getränke einsetzen (Schätzpreise)"),
+      h("b", { style: { fontSize: "13.5px", marginTop: "6px" } }, "Garderobe"), wardBox)));
+}
+
+
+// ---------------------------------------------------------------- Event-Steckbrief (Formular statt Beschreibungstext)
+export const DETAILS = [
+  ["Allgemein", [["venue", "Location (Name)"], ["address", "Adresse / Eingang"], ["start", "Beginn (Uhrzeit)", "time"], ["end", "Ende (Uhrzeit)", "time"], ["entry", "Einlass ab (Uhrzeit)", "time"], ["age", "Mindestalter", "select", ["", "ohne", "16+", "18+"]], ["u18", "Unter 18 bis (Uhrzeit)", "time"]]],
+  ["Programm", [["lineup", "Line-up / DJs / Acts (eine Zeile pro Act)", "area"], ["genre", "Musikrichtung / Stil"], ["motto", "Motto / Dresscode"]]],
+  ["Preise vor Ort", [["wardrobe", "Garderobe (€ pro Teil)", "number"], ["drinks", "Getränke & Preise (eine Zeile: Getränk | Preis)", "area"], ["payment", "Zahlung vor Ort", "select", ["", "nur bar", "bar + Karte", "nur Karte"]]]],
+  ["Sicherheit & Notfall", [["security", "Security (Firma / Anzahl Personen)"], ["sani", "Sanitäter / Erste Hilfe"], ["firstaid", "Ersthelfer im Team (Namen)"], ["emergency", "Notfallkontakt (Name + Telefon)"], ["exits", "Notausgänge / Sammelplatz"], ["awareness", "Awareness-Team / Ansprechperson"]]],
+  ["Organisation", [["setup", "Aufbau ab (Uhrzeit)", "time"], ["teardown", "Abbau bis (Uhrzeit)", "time"], ["venue_contact", "Ansprechperson Location (Name + Telefon)"], ["deposit", "Kaution (€)", "number"], ["capacity_note", "Zulässige Personenzahl laut Location (schriftlich?)"],
+    ["smoking", "Raucherbereich (wo?)"], ["accessibility", "Barrierefreiheit (Rampe, WC …)"], ["parking", "Anfahrt / Parken / ÖPNV"], ["delivery", "Lieferung / Abholung Getränke & Technik"], ["noise", "Lärm-/Nachbarn-Regeln"]]],
+  ["Links", [["tickets", "Ticket-Link", "url"], ["website", "Website", "url"], ["instagram", "Instagram", "url"], ["tiktok", "TikTok", "url"], ["whatsapp", "WhatsApp-Gruppe", "url"], ["spotify", "Spotify / Playlist", "url"]]],
+  ["Regeln & Infos", [["rules", "Hausordnung / Regeln (eine pro Zeile)", "area"], ["info", "Weitere Infos für Gäste", "area"]]],
+];
+export const detailsText = (d = {}) => [...DETAILS.flatMap(([, fs]) => fs).filter(([k]) => d[k] !== undefined && d[k] !== "").map(([k, l]) => `${l.replace(/ \(.*\)$/, "")}: ${d[k]}`), ...(d.custom || []).filter((x) => x.label).map((x) => `${x.label}: ${x.value}`)].join("\n");
+export function detailsModal({ name, details = {}, onSave }) {
+  const d = { ...details };
+  const fld = ([k, l, type, opts]) => {
+    const el = type === "area" ? h("textarea.input", { rows: 3, maxlength: 3000, oninput: (e) => { d[k] = e.target.value; } }, d[k] || "")
+      : type === "select" ? h("select.input", { onchange: (e) => { d[k] = e.target.value; } }, opts.map((o) => h("option", { value: o, selected: d[k] === o }, o || "– wählen –")))
+        : h("input.input", { type: type === "url" ? "url" : type || "text", value: d[k] ?? "", placeholder: type === "url" ? "https://…" : "", step: "any", oninput: (e) => { d[k] = e.target.value; } });
+    el.setAttribute("aria-label", l);
+    return h("div.field", { style: type === "area" ? { gridColumn: "1 / -1" } : null }, h("label", l), el);
+  };
+  const m = modal(`Steckbrief: ${name}`.slice(0, 80), h("div.stack", { style: { gap: "10px" } },
+    h("p.muted", { style: { margin: 0 } }, "Alle Infos zum Event als Formular – die KI nutzt sie für Nachrichten, Website, Plakate und Zusammenfassungen. Nichts mehr in einen langen Text schreiben."),
+    ...DETAILS.map(([t, fs]) => h("details.evw-group", { open: true }, h("summary", h("b", t)), h("div.grid.g-2", { style: { paddingBottom: "8px" } }, fs.map(fld)))),
+    h("div.row", { style: { justifyContent: "flex-end" } }, h("button.btn.primary", { onclick: async (e) => { e.currentTarget.disabled = true; try { await onSave(d); m.close(); toast("Steckbrief gespeichert"); } catch (er) { toastErr(er); e.currentTarget.disabled = false; } } }, icon("check"), "Speichern"))), { wide: true });
+}
+
+// ---------------------------------------------------------------- Wo kommt das Minus her? (Aufschlüsselung + Lösungen)
+export function breakdownModal(c, name = "") {
+  const R = compute(c);
+  const costs = [...R.lines.map(([l, v]) => [l, v]), ...(R.buffer ? [["Puffer", R.buffer]] : []), ...(R.barBuy ? [["Getränke-Einkauf (Bar)", R.barBuy]] : [])].sort((a, b) => b[1] - a[1]);
+  const inc = [["Tickets", R.tixRev], ["Abendkasse", R.doorRev], ["Bar-Umsatz", R.barRev], ["Garderobe (geschätzt)", R.ward]].filter((x) => x[1] > 0);
+  const tot = Math.max(R.costs, R.income, 1);
+  const row = (l, v, color) => h("div.bd-row", h("span", l), h("i", { style: { width: `${Math.max(2, v / tot * 100)}%`, background: color } }), h("b", fmtEUR(v)));
+  const gap = -R.result;
+  const fixes = gap > 0 ? [
+    R.paid ? `Ticketpreis um ca. ${fmtEUR(Math.ceil(gap / R.paid * 100) / 100)} erhöhen (bei ${R.paid} verkauften Tickets)` : null,
+    R.avgPrice + R.perGuestExtra > 0 ? `oder ca. ${Math.ceil(gap / (R.avgPrice + R.perGuestExtra))} Gäste mehr (je Gast ${fmtEUR(R.avgPrice + R.perGuestExtra)} Einnahmen)` : null,
+    costs[0] ? `oder den größten Posten „${costs[0][0]}“ (${fmtEUR(costs[0][1])}) um ${fmtEUR(Math.min(gap, costs[0][1]))} senken` : null,
+    !R.ward ? "Garderobe ist noch nicht eingetragen – z. B. 2 € pro Teil bringt bei 70 % der Gäste zusätzlich Geld" : null,
+    !R.barRev ? "Bar ist noch nicht eingetragen – Getränkeverkauf ist oft der größte Gewinn" : null].filter(Boolean) : [];
+  modal(`Wo kommt das ${gap > 0 ? "Minus" : "Plus"} her?${name ? ` – ${name}` : ""}`.slice(0, 80), h("div.stack", { style: { gap: "12px" } },
+    h("div.na-note", icon(gap > 0 ? "alert" : "check"), h("div", gap > 0 ? `Geschätzt fehlen ${fmtEUR(gap)}. Einnahmen ${fmtEUR(R.income)} – Kosten ${fmtEUR(R.costs)}.` : `Geschätztes Plus von ${fmtEUR(-gap)}. Einnahmen ${fmtEUR(R.income)} – Kosten ${fmtEUR(R.costs)}.`)),
+    h("b", "Kosten (größte zuerst)"), ...costs.map(([l, v]) => row(l, v, "var(--bad)")),
+    h("b", "Einnahmen"), ...(inc.length ? inc.map(([l, v]) => row(l, v, "var(--ok)")) : [h("div.faint", "Noch keine Einnahmen eingetragen.")]),
+    fixes.length ? h("div", h("b", "So kommst du ins Plus"), h("ul", fixes.map((f) => h("li", f)))) : null,
+    h("button.btn.sm", { onclick: () => explainModal(c, name) }, icon("info"), "Ganzen Rechenweg ansehen"),
+    h("div.faint", { style: { fontSize: "12.5px" } }, `Break-even: ${R.be ?? "–"} Gäste · ${R.G} Gäste geplant · Ø Ticket ${fmtEUR(R.avgPrice)} · Bar + Garderobe pro Gast ${fmtEUR(R.perGuestExtra)}`)), { wide: true });
+}
+
+// ---------------------------------------------------------------- EIN Formular für alles (Steckbrief + Kalkulation + eigene Felder)
+export function eventSheet({ name, calc, details = {}, tiers = [], onSave }) {
+  const c = JSON.parse(JSON.stringify(calc || emptyCalc())); delete c.derived;
+  const d = { ...details, custom: [...(details.custom || [])] };
+  const res = h("button.calc-res", { type: "button", title: "Klicken: Wo kommt das Ergebnis her?", onclick: () => breakdownModal(withLive(c, { tiers }), name) });
+  const ovBox = h("div.stack", { style: { gap: "10px" } });
+  const drawOv = () => { const R = compute(withLive(c, { tiers }));
+    const tr = (l, v, sub) => h("tr", h("td", l, sub ? h("div.faint", { style: { fontSize: "11.5px" } }, sub) : null), h("td.num", fmtEUR(v)));
+    ovBox.replaceChildren(h("div.grid.g-2", { style: { alignItems: "start" } },
+      h("div.table-wrap", h("table.table.sc-t", h("thead", h("tr", h("th", "Kosten (Durchschnitt)"), h("th.num", "€"))), h("tbody",
+        ...R.lines.map(([l, v]) => tr(l, v)), R.buffer ? tr("Puffer", R.buffer) : null, R.barBuy ? tr("Getränke-Einkauf", R.barBuy, `${R.barG} zahlende Gäste${R.freeG ? ` + Freigetränke für ${R.freeG}` : ""}`) : null,
+        h("tr.sc-sum", h("td", h("b", "Summe")), h("td.num", h("b", fmtEUR(R.costs))))))),
+      h("div.table-wrap", h("table.table.sc-t", h("thead", h("tr", h("th", "Einnahmen (Durchschnitt)"), h("th.num", "€"))), h("tbody",
+        ...R.cats.filter((x) => x.used).map((x) => tr(x.name, x.rev, `${x.used} × Ø ${fmtEUR(x.avg)}`)), R.feeAmt ? tr("− Ticket-Gebühren", -R.feeAmt) : null, R.doorRev ? tr("Abendkasse", R.doorRev) : null,
+        R.barRev ? tr("Bar-Umsatz", R.barRev) : null, R.ward ? tr("Garderobe (geschätzt)", R.ward, `${R.G} Gäste × ${R.wRate} % × ${fmtEUR(num(c.wardrobe?.price))}`) : null,
+        h("tr.sc-sum", h("td", h("b", "Summe")), h("td.num", h("b", fmtEUR(R.income)))))))),
+      scenarioTable(c, R, null), ...(R.warn || []).map((w) => h("div.sync-err", w))); };
+  const drawRes = () => { const R = compute(withLive(c, { tiers })); const cell = (l, v, tone) => h("div", h("small", l), h("b", { style: tone ? { color: tone } : null }, v));
+    drawOv();
+    res.replaceChildren(cell("Kosten", fmtEUR(R.costs)), cell("Einnahmen (geschätzt)", fmtEUR(R.income)), cell(R.result < 0 ? "Ergebnis (geschätzt) – tippen: woher?" : "Ergebnis (geschätzt)", fmtEUR(R.result), R.result >= 0 ? "var(--ok)" : "var(--bad)"), cell("Break-even", R.be ? `${R.be} Gäste` : "–"),
+      ...(R.priceScen || []).filter((x) => x[1] !== null).map(([l, v]) => cell(l, fmtEUR(v), v >= 0 ? "var(--ok)" : "var(--bad)"))); };
+  const fld = ([k, l, type, opts]) => {
+    const el = type === "area" ? h("textarea.input", { rows: 2, maxlength: 3000, oninput: (e) => { d[k] = e.target.value; } }, d[k] || "")
+      : type === "select" ? h("select.input", { onchange: (e) => { d[k] = e.target.value; } }, opts.map((o) => h("option", { value: o, selected: d[k] === o }, o || "– wählen –")))
+        : h("input.input", { type: type === "url" ? "url" : type || "text", value: d[k] ?? "", placeholder: type === "url" ? "https://…" : "", step: "any", oninput: (e) => { d[k] = e.target.value; } });
+    el.setAttribute("aria-label", l);
+    return h("div.field", { style: type === "area" ? { gridColumn: "1 / -1" } : null }, h("label", l), el);
+  };
+  const group = (title, open, ...kids) => h("details.evw-group.sheet-group", { open }, h("summary", h("b", title)), h("div.stack", { style: { gap: "8px", paddingBottom: "10px" } }, ...kids));
+  const customBox = h("div.stack", { style: { gap: "6px" } });
+  const drawCustom = () => customBox.replaceChildren(...d.custom.map((x, i) => h("div.calc-line", { style: { gridTemplateColumns: "minmax(0,1fr) minmax(0,2fr) auto" } },
+    (() => { const e = h("input.input", { value: x.label || "", placeholder: "Feld (z. B. Parkplätze)", oninput: (ev) => { x.label = ev.target.value; } }); e.setAttribute("aria-label", "Feldname"); return e; })(),
+    (() => { const e = h("input.input", { value: x.value || "", placeholder: "Inhalt", oninput: (ev) => { x.value = ev.target.value; } }); e.setAttribute("aria-label", "Inhalt"); return e; })(),
+    h("button.icon-btn", { type: "button", "aria-label": "Feld entfernen", onclick: () => { d.custom.splice(i, 1); drawCustom(); } }, icon("x")))),
+    h("button.btn.sm", { type: "button", onclick: () => { d.custom.push({ label: "", value: "" }); drawCustom(); } }, icon("plus"), "Eigenes Feld hinzufügen"));
+  drawCustom();
+  const cf = calcForm(c, () => drawRes(), { tiers, onAi: (x, ch) => { m.close(); toast(`Eingetragen (noch nicht gespeichert): ${ch.join(", ")}`.slice(0, 400)); eventSheet({ name, calc: x, details: d, tiers, onSave }); } });
+  const aiTop = cf.querySelector(":scope > form");
+  const calcGroups = [...cf.querySelectorAll(":scope > details")];
+  const dg = Object.fromEntries(DETAILS.map(([t, fs]) => [t, h("div.grid.g-2", fs.map(fld))]));
+  const nav = [["Rechnung", "s-0"], ["Grunddaten", "s-g"], ["Tickets", "s-t"], ["Kosten", "s-k"], ["Bar & Garderobe", "s-b"], ["Notfall", "s-n"], ["Organisation", "s-o"], ["Links", "s-l"], ["Regeln", "s-r"], ["Eigene Felder", "s-e"]];
+  const body = h("div.stack", { style: { gap: "10px" } },
+    h("div.sheet-top", res, h("div.sheet-nav", ...nav.map(([t, id]) => h("button.chip", { type: "button", onclick: () => { const el = body.querySelector(`#${id}`); if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); } } }, t)), h("button.chip", { type: "button", onclick: () => explainModal(c, name) }, "Rechenweg"))),
+    aiTop,
+    Object.assign(group("0 · Überblick & Rechnung (live)", false, h("p.faint", { style: { margin: 0, fontSize: "12.5px" } }, "Rechnet bei jeder Eingabe neu – jede Zahl mit Herkunft. Ganz genau: „Rechenweg“."), ovBox), { id: "s-0" }),
+    Object.assign(group("1 · Grunddaten & Programm", true, dg.Allgemein, dg.Programm, calcGroups[0]), { id: "s-g" }),
+    Object.assign(group("2 · Tickets", true, calcGroups[2]), { id: "s-t" }),
+    Object.assign(group("3 · Location & alle Kosten", true, calcGroups[1]), { id: "s-k" }),
+    Object.assign(group("4 · Bar, Getränke & Garderobe", true, calcGroups[3], h("div.grid.g-2", (DETAILS.find(([t]) => t === "Preise vor Ort")?.[1] || []).filter(([k]) => !["wardrobe", "drinks"].includes(k)).map(fld))), { id: "s-b" }),
+    Object.assign(group("5 · Sicherheit & Notfall", false, dg["Sicherheit & Notfall"]), { id: "s-n" }),
+    Object.assign(group("5b · Organisation & Location", false, dg.Organisation), { id: "s-o" }),
+    Object.assign(group("6 · Links", false, dg.Links), { id: "s-l" }),
+    Object.assign(group("7 · Regeln & Infos", false, dg["Regeln & Infos"]), { id: "s-r" }),
+    Object.assign(group("8 · Eigene Felder", false, h("p.faint", { style: { margin: 0, fontSize: "12.5px" } }, "Alles, was sonst noch wichtig ist – z. B. Parkplätze, Aufbauzeit, Schlüssel, Lieferant."), customBox), { id: "s-e" }),
+    h("div.row", { style: { justifyContent: "flex-end", position: "sticky", bottom: "0", background: "var(--surface)", padding: "10px 0" } },
+      h("button.btn.ghost", { onclick: () => { navigator.clipboard?.writeText(detailsMessage(name, d)).then(() => toast("Als Nachricht kopiert – in WhatsApp einfügen"), () => toast("Kopieren nicht möglich", "err")); } }, icon("copy"), "Als WhatsApp-Text"),
+      h("button.btn.primary", { onclick: async (e) => { e.currentTarget.disabled = true; try { d.custom = d.custom.filter((x) => x.label || x.value); await onSave({ calc: c, details: d }); m.close(); toast("Gespeichert – alles neu berechnet"); } catch (er) { toastErr(er); e.currentTarget.disabled = false; } } }, icon("check"), "Alles speichern")));
+  // Unter-Überschriften der Kalkulation ausblenden (stehen schon in den Gruppen)
+  calcGroups.forEach((g) => { g.open = true; g.classList.add("sheet-inner"); });
+  const m = modal(`Event-Formular: ${name}`.slice(0, 80), body, { wide: true });
+  m.el.querySelector(".modal")?.classList.add("evw-modal");
+  drawRes();
+}
+
+// ---------------------------------------------------------------- Kurzer Überblick oben auf der Event-Seite
+export const OV_TILES = [["now", "Stand jetzt (bisher)"], ["income", "Einnahmen bisher"], ["forecast", "Ergebnis geschätzt"], ["tickets", "Tickets verkauft"], ["tasks", "Aufgaben"], ["guests", "Gäste"], ["costs", "Kosten"], ["days", "Tage bis zum Event"], ["perguest", "Pro Gast (Ø)"], ["be", "Break-even"]];
+export const OV_HINT = "So sehen den Überblick auch alle, mit denen du das Event teilst. Sie können ihn für sich selbst umstellen; dein Stand bleibt ihr Standard.";
+export const OV_DEFAULT = ["forecast", "be", "now", "income", "tickets", "tasks", "days", "costs"];
+const ovClean = (t) => { const ok = new Set(OV_TILES.map(([k]) => k)); const l = Array.isArray(t) ? t.filter((k) => ok.has(k)) : null; return l && l.length ? [...new Set(l)] : null; };
+
+// tiles: gespeicherte Reihenfolge/Auswahl · onConfig(tiles|null) speichert · finance: Zahlen aus einer Freigabe (ohne Kalkulation)
+export function overviewStrip({ name, calc, tickets = {}, eventDate, capacity, snaps = [], tasks = [], guests = [], spent = null, budget = null, onTasks = null, tiles = null, onConfig = null, configHint = "", finance = null, hasDefault = false, items = [] }) {
+  const t = tickets || {};
+  const R = calc ? compute(withLive(calc, t)) : null;
+  const A = analyze({ tickets: t, eventDate, capacity, breakEven: R?.be, snaps });
+  const cap = A.cap || num(calc?.guests) || null;
+  const avg = R?.avgPrice || num(t.revenue) / Math.max(1, A.sold) || 0;
+  const money = !!(R || finance || spent !== null);
+  const S = summary({ calc, tickets: t, items });
+  const costs = R ? S.ist.costs : finance ? num(finance.costs) : num(spent);
+  const revNow = t.revenue != null ? num(t.revenue) : finance?.ticket_revenue != null ? num(finance.ticket_revenue) : A.sold * avg;
+  const nowRes = R ? S.heute.result : finance?.result != null ? num(finance.result) : A.sold || t.revenue ? revNow - costs : null;
+  const fc = A.forecast !== null ? Math.min(R?.cap || cap || Infinity, A.forecast) : null;
+  const fcRes = R ? S.prognose.result : null;
+  const done = tasks.filter((x) => x.done).length, late = tasks.filter((x) => !x.done && x.at && new Date(x.at) < Date.now()).length;
+  const checked = num(t.checked_in), conf = guests.filter((g) => g.done).length;
+  const tone = (v) => (v === null ? "" : v >= 0 ? "good" : "bad");
+  const tile = (label, value, sub, cls = "", onclick = null) => h(onclick ? "button.ov-tile" : "div.ov-tile", { class: cls, type: onclick ? "button" : undefined, onclick }, h("small", label), h("b", value), sub ? h("span", sub) : null);
+  const bd = calc ? () => breakdownModal(withLive(calc, t), name) : null;
+  const pct = cap ? Math.round((A.sold / cap) * 100) : null;
+  const make = {
+    now: () => (money ? tile("Stand jetzt (bisher)", nowRes === null ? "–" : fmtEUR(nowRes), nowRes === null ? "noch keine Verkäufe" : R ? `Einnahmen − Kosten${S.heute.extras ? ` · mit geschätzter Garderobe/Bar ${fmtEUR(S.heute.withExtras)}` : ""}` : "nur verkaufte Tickets", tone(nowRes), bd) : null),
+    income: () => (R && (S.ist.revenue || A.sold) ? tile("Einnahmen bisher", fmtEUR(S.ist.income), S.ist.fee || S.ist.other ? `Ticket-Umsatz ${fmtEUR(S.ist.revenue)}` : "Ticket-Umsatz", "", bd) : null),
+    forecast: () => (money && R ? tile("Ergebnis (geschätzt)", fmtEUR(fcRes), `bei ${S.prognose.guests} Gästen${S.prognose.min !== null ? ` · Min ${fmtEUR(S.prognose.min).replace(/,\d\d\s/, " ")} · Max ${fmtEUR(S.prognose.max).replace(/,\d\d\s/, " ")}` : ""}`, tone(fcRes), bd) : null),
+    tickets: () => (t.sold != null || cap ? tile("Tickets verkauft", cap ? `${A.sold} / ${cap}` : String(A.sold), [pct !== null ? `${pct} %` : null, (R?.beAt ?? R?.be) ? `Break-even ${R.beAt ?? R.be}` : null].filter(Boolean).join(" · ") || null, (R?.beAt ?? R?.be) && A.sold >= (R.beAt ?? R.be) ? "good" : "") : null),
+    tasks: () => (tasks.length || onConfig ? tile("Aufgaben", `${done} / ${tasks.length}`, late ? `${late} überfällig` : tasks.length && done === tasks.length ? "alles erledigt" : `${tasks.length - done} offen`, late ? "bad" : "", onTasks) : null),
+    guests: () => (guests.length || checked ? tile("Gäste", checked ? `${checked} drin` : `${conf} / ${guests.length}`, checked ? "eingecheckt" : "Gästeliste bestätigt") : null),
+    costs: () => (money ? tile("Kosten", fmtEUR(costs), budget && !R ? `Budget ${fmtEUR(budget)}` : R ? `noch zu bezahlen ${fmtEUR(S.ist.open)}` : null, budget && !R && costs > budget ? "bad" : "", bd) : null),
+    perguest: () => (R ? tile("Pro Gast (geschätzt)", fmtEUR(R.G ? R.income / R.G : 0), `Kosten ${fmtEUR(R.G ? R.costs / R.G : 0)} pro Gast`, tone(R.result), bd) : null),
+    be: () => (R?.beAt != null ? tile("Break-even", `${R.beAt} Gäste`, `${R.beMore ? `noch ${R.beMore} Tickets` : "erreicht ✓"}${R.beTixAt ? ` · nur Tickets ${R.beTixAt}` : ""}`, R.beMore ? "" : "good", bd) : R?.be ? tile("Break-even", `${R.be} Gäste`, A.sold >= R.be ? "erreicht ✓" : `noch ${Math.max(0, R.be - A.sold)} Tickets`, A.sold >= R.be ? "good" : "", bd) : null),
+    days: () => (eventDate ? tile("Noch", A.daysLeft === 0 ? "heute" : `${A.daysLeft} Tage`, A.rate ? `${A.rate.toFixed(1).replace(".", ",")} Tickets/Tag` : null) : null),
+  };
+  const order = ovClean(tiles) || OV_DEFAULT;
+  const gear = onConfig ? h("button.ov-tile.ov-gear", { type: "button", title: "Überblick anpassen", "aria-label": "Überblick anpassen", onclick: () => ovConfigDialog(order, onConfig, configHint, hasDefault) }, icon("settings")) : null;
+  return h("div.ov-strip", ...order.map((k) => make[k]?.()).filter(Boolean), gear);
+}
+
+function ovConfigDialog(current, onConfig, hint, hasDefault) {
+  let list = [...current, ...OV_DEFAULT.filter((k) => !current.includes(k))].map((k) => ({ k, on: current.includes(k) }));
+  const box = h("div.list");
+  const draw = () => box.replaceChildren(...list.map((x, i) => h("div.list-item",
+    h("input", { type: "checkbox", checked: x.on, "aria-label": `${OV_TILES.find((t) => t[0] === x.k)[1]} anzeigen`, style: { width: "18px", height: "18px", accentColor: "var(--primary)" }, onchange: (e) => { x.on = e.target.checked; } }),
+    h("div.li-main", h("div.li-title", OV_TILES.find((t) => t[0] === x.k)[1])),
+    h("button.icon-btn", { type: "button", "aria-label": "Nach oben", disabled: i === 0, onclick: () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); } }, icon("chevronU")),
+    h("button.icon-btn", { type: "button", "aria-label": "Nach unten", disabled: i === list.length - 1, onclick: () => { [list[i + 1], list[i]] = [list[i], list[i + 1]]; draw(); } }, icon("chevronD")))));
+  draw();
+  const m = modal("Überblick anpassen", h("div.stack", { style: { gap: "10px" } }, hint ? h("p.faint", { style: { margin: 0, fontSize: "13px" } }, hint) : null, box), {
+    foot: [
+      h("button.btn.ghost", { onclick: async () => { await onConfig(null); m.close(); toast(hasDefault ? "Zurück auf die Ansicht des Veranstalters" : "Standard wiederhergestellt"); } }, icon("refresh"), hasDefault ? "Wie vom Veranstalter" : "Standard"),
+      h("button.btn.primary", { onclick: async () => { const sel = list.filter((x) => x.on).map((x) => x.k); if (!sel.length) return toast("Mindestens eine Kachel auswählen", "err"); try { await onConfig(sel); m.close(); toast("Überblick gespeichert"); } catch (er) { toastErr(er); } } }, icon("check"), "Speichern")] });
+}
+
+// Steckbrief zum Lesen (z. B. in Freigaben)
+export function detailsView(d = {}) {
+  const val = (v) => (/^https:\/\/\S+$/.test(String(v).trim()) ? h("a", { href: String(v).trim(), target: "_blank", rel: "noopener noreferrer", style: { color: "var(--primary)" } }, String(v).trim().replace(/^https:\/\//, "").slice(0, 60)) : h("span", { style: { whiteSpace: "pre-wrap" } }, String(v)));
+  const groups = DETAILS.map(([t, fs]) => [t, fs.filter(([k]) => d[k] !== undefined && d[k] !== "")]).filter(([, fs]) => fs.length);
+  const custom = (d.custom || []).filter((x) => x.label && x.value);
+  if (!groups.length && !custom.length) return null;
+  const row = (l, v) => h("div.dv-row", h("small", l), val(v));
+  return h("div.stack", { style: { gap: "12px" } },
+    ...groups.map(([t, fs]) => h("div", h("b", { style: { fontSize: "13.5px" } }, t), h("div.dv-grid", fs.map(([k, l]) => row(l.replace(/ \(.*\)$/, ""), d[k]))))),
+    custom.length ? h("div", h("b", { style: { fontSize: "13.5px" } }, "Weiteres"), h("div.dv-grid", custom.map((x) => row(x.label, x.value)))) : null);
+}
+
+// ---------------------------------------------------------------- Rechenweg: jede Zahl Schritt für Schritt nachvollziehen
+export function explainModal(c0, name = "", mode = "avg") {
+  const c = { ...emptyCalc(), ...(c0 || {}) };
+  const R = compute(c0, mode);
+  const e = (v) => fmtEUR(v);
+  const n2 = (v) => String(Math.round(v * 100) / 100).replace(".", ",");
+  const step = (title, formula, value, tone) => h("div.rw-step", h("div.rw-main", h("b", title), formula ? h("div.rw-f", formula) : null), value !== undefined ? h("div.rw-v", { style: tone ? { color: tone } : null }, value) : null);
+  const sec = (t, ...kids) => h("section.rw-sec", h("h4", t), ...kids.filter(Boolean));
+  const modeTxt = { avg: "Durchschnitt – erwartete Gäste, Ø aus Anfangs- und Endpreis", start: "alle zum Anfangspreis", end: "alle zum Endpreis",
+    min: `Minimum – vorsichtig: weniger Gäste, Anfangspreise${c.barRange === false ? "" : ", Bar & Garderobe × 0,75"}`, max: `Maximum – optimistisch: mehr Gäste, Endpreise${c.barRange === false ? "" : ", Bar & Garderobe × 1,25"}`, now: "Stand jetzt – nur die schon verkauften Tickets, kein weiterer Verkauf" }[mode];
+  const pm = mode === "min" ? "start" : mode === "max" ? "end" : mode;
+  const priceTxt = (x) => { const t = x.t; if (num(t.priceEnd) > 0 && !(t.phases || []).length) return pm === "avg" ? `(${e(num(t.price))} + ${e(num(t.priceEnd))}) ÷ 2 = ${e(x.avg)}` : e(x.avg); return (t.phases || []).length ? `Preisstufen → Ø ${e(x.avg)}` : e(num(t.price)); };
+  const doorQ = num(c.door?.qty);
+  const bar = (c.bar || []).filter((b) => num(b.per) && (num(b.sell) || num(b.buy)));
+  const staff = COSTS.filter(([id, , k]) => k === "staff" && c.costs?.[id]?.st === "cost");
+  const inLoc = COSTS.filter(([id]) => c.costs?.[id]?.st === "loc").map(([, l]) => l);
+  const warn = [];
+  if (R.avail && R.avail < R.G - doorQ) warn.push(`Es gibt nur ${R.avail} Tickets, aber ${R.G - doorQ} Gäste im Vorverkauf – gerechnet wird mit ${R.avail} Tickets.`);
+  if (mode === "avg" && R.avail > R.G - doorQ) warn.push(`Es gibt ${R.avail} Tickets, erwartet sind aber nur ${R.G} Gäste – gerechnet wird mit ${R.presale} verkauften Tickets (in der Reihenfolge der Kategorien). Mehr Gäste? Oben „Erwartete Gäste“ erhöhen.`);
+  if (num(c.free) > R.presale) warn.push("Mehr Freikarten als Tickets – bitte prüfen.");
+  const body = h("div.stack", { style: { gap: "14px" } },
+    h("div.row.wrap", { style: { gap: "6px" } }, ...[...(c.live ? [["now", "Stand jetzt"]] : []), ["min", "Minimum"], ["avg", "Durchschnitt"], ["max", "Maximum"], ["start", "Anfangspreise"], ["end", "Endpreise"]].map(([m, l]) => h("button.chip", { class: m === mode ? "on" : "", onclick: () => { md2.close(); explainModal(c0, name, m); } }, l))),
+    h("p.faint", { style: { margin: 0, fontSize: "13px" } }, `So rechnet Nexus – jede Zeile mit Formel. Szenario: ${modeTxt}.`),
+    (warn.push(...(R.warn || []).filter((w) => !warn.includes(w))), warn.length) ? h("div.sync-err", h("b", "Auffällig: "), h("ul", { style: { margin: "4px 0 0", paddingLeft: "18px" } }, warn.map((w) => h("li", w)))) : null,
+    sec("1 · Gäste",
+      R.lvl !== "avg" ? step(R.lvl === "min" ? "Gäste im Minimum" : "Gäste im Maximum", R.lvl === "min" ? (num(c.guestsMin) ? "von dir eingetragen" : `70 % von ${R.Gexp} erwarteten (eigener Wert: Feld „Gäste min.“)`) : (num(c.guestsMax) ? "von dir eingetragen, höchstens so viele wie Tickets + Abendkasse" : `120 % von ${R.Gexp} erwarteten, höchstens Tickets + Abendkasse`), String(R.G)) : step("Erwartete Gäste", null, String(R.G)),
+      doorQ ? step("davon Abendkasse", null, String(doorQ)) : null,
+      step("Vorverkauf", `min(Tickets verfügbar ${R.avail}, Gäste ${R.G}${doorQ ? ` − Abendkasse ${doorQ}` : ""})`, String(R.presale))),
+    sec("2 · Ticket-Einnahmen",
+      R.live ? h("div.faint", { style: { fontSize: "12.5px" } }, "Live: verkaufte Tickets zählen mit ihrem echten Umsatz, nur der Rest wird zum aktuellen Preis (Minimum) bis Endpreis (Maximum) gerechnet.") : null,
+      ...R.cats.map((x) => x.live
+        ? step(x.name, `${x.sold} verkauft (echt ${e(x.soldRev)})${x.rem ? ` + ${x.rem} noch zu verkaufen × ${e(x.pRem)}${x.pRem !== x.pNow ? ` (jetzt ${e(x.pNow)})` : " (aktueller Preis)"}` : x.sold >= x.qty ? " – ausverkauft" : ""}`, e(x.rev))
+        : step(x.name, `${x.used} von ${x.qty} verkauft × ${priceTxt(x)}`, e(x.rev))),
+      R.feeAmt ? step("Ticket-Gebühr (zahlst du)", `${n2(num(c.feePct))} % von ${e(R.tixGross)}${num(c.feeFixed) ? ` + ${R.tixQty} × ${e(num(c.feeFixed))}` : ""}${num(c.feeVat) ? ` zzgl. ${n2(num(c.feeVat))} % MwSt` : ""}`, `− ${e(R.feeAmt)}`) : c.feeBuyer !== false ? h("div.rw-f", { style: { padding: "0 0 6px" } }, "Ticket-Gebühren zahlen die Käufer – für dich 0 €.") : null,
+      num(c.free) && !R.live ? step("Freikarten", `${num(c.free)} von ${R.presale} Gästen zahlen nicht → ${e(R.tixRev)} × ${R.paid} ÷ ${R.presale}`, `− ${e(R.tixRev - R.tixRev * R.paid / (R.presale || 1))}`) : null,
+      step("Ticket-Einnahmen", `Ø pro Ticket ${e(R.avgPrice)}`, e(R.tixRev))),
+    doorQ || bar.length || R.ward ? sec("3 · Abendkasse, Bar & Garderobe",
+      doorQ ? step("Abendkasse", `${doorQ} × ${e(num(c.door?.price))}`, e(R.doorRev)) : null,
+      ...bar.map((b) => step(b.name || "Getränk", `${R.barG} zahlende Gäste × ${n2(num(b.per) * R.fac)} pro Gast${R.fac !== 1 ? ` (${n2(num(b.per))} × ${n2(R.fac)})` : ""} = ${n2(R.barG * num(b.per) * R.fac)} Stück × Verkauf ${e(num(b.sell))} (Einkauf ${e(num(b.buy))})`, e(R.barG * num(b.per) * R.fac * num(b.sell)))),
+      R.freeG ? step("Freigetränke", `${R.freeG} Gäste mit Freigetränken kaufen nichts an der Bar; ihre Getränke kosten den Einkaufspreis`, `− ${e(R.freeDrinkCost)}`, "var(--bad)") : null,
+      bar.length ? step("Bar-Einkauf (Kosten)", `Summe Stück × Einkaufspreis${R.freeG ? " (inkl. Freigetränke)" : ""}`, `− ${e(R.barBuy)}`, "var(--bad)") : null,
+      R.ward ? step("Garderobe", c.wardrobe?.mode === "person" ? `${R.G} Gäste × ${n2(R.wRate)} % nutzen sie × ${e(num(c.wardrobe?.price))} pro Person` : `${R.G} Gäste × ${n2(R.wRate)} % nutzen sie × ${n2(R.wItems)} Teile pro Person × ${e(num(c.wardrobe?.price))} pro Teil`, e(R.ward)) : null) : null,
+    sec("4 · Kosten",
+      R.locGross ? step("Location", `${e(num(c.location?.net))} netto + ${n2(num(c.location?.vat))} % MwSt`, e(R.locGross)) : null,
+      inLoc.length ? h("div.rw-f", { style: { padding: "0 0 6px" } }, `Im Location-Preis enthalten (0 € extra): ${inLoc.join(", ")}`) : null,
+      ...staff.map(([id, l]) => { const x = c.costs[id]; return step(l, `${num(x.persons)} Pers. × ${n2(num(x.hours))} h × ${e(num(x.rate))}${num(x.amount) ? ` + ${e(num(x.amount))}` : ""}`, e(num(x.persons) * num(x.hours) * num(x.rate) + num(x.amount))); }),
+      ...R.lines.filter(([l]) => l !== "Location (brutto)" && !staff.some(([, sl]) => sl === l)).map(([l, v]) => step(l, null, e(v))),
+      R.buffer ? step("Puffer", `${e(R.fixed)} × ${n2(num(c.buffer))} %`, e(R.buffer)) : null,
+      R.barBuy ? step("Bar-Einkauf", null, e(R.barBuy)) : null,
+      step("Kosten gesamt", `Fixkosten ${e(R.totalFixed)}${R.barBuy ? ` + Bar-Einkauf ${e(R.barBuy)}` : ""}`, e(R.costs))),
+    sec("5 · Ergebnis",
+      step("Einnahmen gesamt", "Tickets + Abendkasse + Bar + Garderobe", e(R.income)),
+      step("− Kosten gesamt", null, e(R.costs)),
+      step("= Ergebnis", null, e(R.result), R.result >= 0 ? "var(--ok)" : "var(--bad)")),
+    sec("6 · Break-even",
+      step("Pro Gast bleibt", `Ø Ticket ${e(R.avgPrice)} + (Bar-Verkauf − Bar-Einkauf + Garderobe) ÷ Gäste ${e(R.perGuestExtra)}`, e(R.avgPrice + R.perGuestExtra)),
+      step("Break-even", `Fixkosten ${e(R.totalFixed)} ÷ ${e(R.avgPrice + R.perGuestExtra)} pro Gast, aufgerundet`, R.be ? `${R.be} Gäste` : "–")),
+    h("div.faint", { style: { fontSize: "12px" } }, "Minimum/Maximum: Gäste-Zahlen kannst du im Formular unter „Gäste min./max.“ selbst festlegen."));
+  const csv = () => { const rowsx = [["Bereich", "Posten", "Formel", "Betrag"]]; body.querySelectorAll(".rw-sec").forEach((sec2) => { const t = sec2.querySelector("h4")?.textContent || ""; sec2.querySelectorAll(".rw-step").forEach((st) => rowsx.push([t, st.querySelector("b")?.textContent || "", st.querySelector(".rw-f")?.textContent || "", st.querySelector(".rw-v")?.textContent || ""])); });
+    const esc2 = (v) => (/[";\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v); const blob = new Blob(["\ufeff" + rowsx.map((r) => r.map(esc2).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = h("a", { href: URL.createObjectURL(blob), download: `Rechenweg_${String(name || "Event").replace(/[^\wäöüÄÖÜß-]+/g, "_")}_${mode}.csv` }); document.body.append(a); a.click(); a.remove(); };
+  const md2 = modal(`Rechenweg${name ? ` – ${name}` : ""}`, body, { wide: true, foot: [h("button.btn.ghost", { onclick: csv }, icon("download"), "Als CSV (Excel)"), h("button.btn.ghost", { onclick: () => { document.body.classList.add("print-modal"); window.print(); setTimeout(() => document.body.classList.remove("print-modal"), 500); } }, icon("file"), "Drucken / PDF")] });
+  return md2;
+}
+
+// Noch keine Kalkulation? Aus den Event-Daten schätzen, damit Min/Ø/Max und Break-even trotzdem sichtbar sind
+export function deriveCalc({ guests, price, tiers = [], costs = [], incomes = [] }) {
+  const G = num(guests) || tiers.reduce((a, t) => a + num(t.capacity), 0) || 100;
+  const tk = tiers.filter((t) => num(t.capacity) || num(t.sold)).map((t) => ({ name: t.name, qty: num(t.capacity) || num(t.sold), price: num(t.price) || (num(t.sold) ? r2(num(t.revenue) / num(t.sold)) : num(price)), phases: [] }));
+  return { ...emptyCalc({ guests: G }), guests: G, tickets: tk.length ? tk : [{ name: "Ticket", qty: G, price: num(price), phases: [] }], wardrobe: { price: 0, rate: 0 },
+    extra: [...costs.filter((c) => num(c.amount)).map((c) => ({ name: String(c.name).slice(0, 80), amount: num(c.amount) })), ...incomes.filter((c) => num(c.amount) && !isTicketItem(c)).map((c) => ({ name: `− ${String(c.name).slice(0, 76)}`, amount: -num(c.amount) }))], derived: true };
+}
+
+// Steckbrief als WhatsApp-/Text-Nachricht (für Team oder Gäste)
+export function detailsMessage(name, d = {}, when = "") {
+  const L = (e, v) => (String(v || "").trim() ? `${e} ${String(v).trim()}` : null);
+  return [`*${name}*${when ? ` – ${when}` : ""}`, L("📍", [d.venue, d.address].filter(Boolean).join(", ")), L("🕙", [d.entry && `Einlass ${d.entry}`, d.start && `Start ${d.start}`, d.end && `Ende ${d.end}`].filter(Boolean).join(" · ")),
+    L("🔞", d.age), L("🎧", d.lineup && String(d.lineup).replace(/\n+/g, ", ")), L("🎟", d.tickets), L("💳", d.payment), L("📜", d.rules && String(d.rules).replace(/\n+/g, " · ")), L("🆘", d.emergency), L("ℹ️", d.info)].filter(Boolean).join("\n");
+}
