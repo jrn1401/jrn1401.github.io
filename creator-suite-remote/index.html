@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Creator Suite Remote</title>
+    <meta name="theme-color" content="#16151c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Creator Remote" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root { --bg: #121117; --card: #1b1a22; --border: #2b2a35; --fg: #f2f1f7; --muted: #a3a1b3; --accent: #a78bfa; --accent2: #38bdf8; --ok: #4ade80; --warn: #fbbf24; --bad: #f87171; }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 -apple-system, system-ui, sans-serif; }
+      main { max-width: 480px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 24px); }
+      h1 { font-size: 1.35rem; margin: 0 0 4px; }
+      .sub { color: var(--muted); font-size: .9rem; margin: 0 0 20px; }
+      .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+      .row { display: flex; align-items: center; gap: 10px; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
+      .dot.ok { background: var(--ok); box-shadow: 0 0 12px var(--ok); }
+      .dot.warn { background: var(--warn); }
+      .dot.bad { background: var(--bad); }
+      .big { font-size: 1.1rem; font-weight: 600; }
+      .muted { color: var(--muted); font-size: .85rem; }
+      button { width: 100%; border: 0; border-radius: 14px; padding: 15px; font-size: 1rem; font-weight: 600; color: #111; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-top: 10px; cursor: pointer; }
+      button.secondary { background: var(--card); color: var(--fg); border: 1px solid var(--border); }
+      button.danger { background: #3a1e24; color: #fecaca; border: 1px solid #5b2a33; }
+      button:disabled { opacity: .5; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+      .google { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #1f1f1f; }
+      .events { list-style: none; padding: 0; margin: 8px 0 0; }
+      .events li { font-size: .82rem; color: var(--muted); padding: 4px 0; border-top: 1px solid var(--border); }
+      .msg { font-size: .9rem; margin-top: 10px; min-height: 1.3em; }
+      .msg.err { color: var(--bad); }
+      .spin { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: s .8s linear infinite; display: inline-block; vertical-align: -3px; }
+      @keyframes s { to { transform: rotate(360deg); } }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Creator Suite Remote</h1>
+      <p class="sub" id="who">PC von unterwegs wecken, starten und öffnen.</p>
+
+      <section id="login" hidden>
+        <div class="card">
+          <p>Melde dich mit deinem freigegebenen Google-Konto an.</p>
+          <button type="button" class="google" id="btn-google">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            Mit Google anmelden
+          </button>
+        </div>
+      </section>
+
+      <section id="app" hidden>
+        <div class="card">
+          <div class="row"><span class="dot" id="pc-dot"></span><span class="big" id="pc-text">PC …</span></div>
+          <div class="row" style="margin-top:8px"><span class="dot" id="suite-dot"></span><span id="suite-text">Creator Suite …</span></div>
+          <p class="muted" id="details"></p>
+          <button type="button" id="btn-open">Creator Suite öffnen</button>
+          <p class="msg" id="msg"></p>
+        </div>
+        <div class="card">
+          <div class="grid">
+            <button type="button" class="secondary" id="btn-wake">PC wecken</button>
+            <button type="button" class="secondary" id="btn-start">Suite starten</button>
+            <button type="button" class="secondary" id="btn-stop">Suite beenden</button>
+            <button type="button" class="danger" id="btn-sleep">Ruhemodus</button>
+          </div>
+          <p class="muted" style="margin-top:12px">Zum Öffnen muss auf dem iPhone die Tailscale-App verbunden sein.</p>
+        </div>
+        <div class="card">
+          <span class="muted">Letzte Ereignisse</span>
+          <ul class="events" id="events"></ul>
+        </div>
+        <button type="button" class="secondary" id="btn-logout">Abmelden</button>
+      </section>
+    </main>
+
+    <script type="module">
+      import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+
+      // Öffentliche Werte (für Webseiten gedacht). Alle Rechte prüft die Funktion "creator-remote" serverseitig.
+      const SUPABASE_URL = 'https://qeomooxbfpwvcprvmows.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_WH_x6GQCKYCG2PASox7mfw_YkyUCptW';
+      const API = `${SUPABASE_URL}/functions/v1/creator-remote`;
+      const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+
+      const $ = (id) => document.getElementById(id);
+      let state = null;
+      let busy = null; // laufender Ablauf: 'open' | 'wake' | 'start'
+
+      async function call(path, body) {
+        const { data } = await supabase.auth.getSession();
+        const token = data.session?.access_token;
+        const res = await fetch(API + path, {
+          method: body === undefined ? 'GET' : 'POST',
+          headers: { authorization: `Bearer ${token}`, apikey: SUPABASE_KEY, 'content-type': 'application/json' },
+          body: body === undefined ? undefined : JSON.stringify(body),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || `Fehler ${res.status}`);
+        return json;
+      }
+
+      function msg(text, err = false) {
+        $('msg').innerHTML = text;
+        $('msg').className = `msg${err ? ' err' : ''}`;
+      }
+
+      const EVENT_TEXT = {
+        wake_sent: 'Wecksignal gesendet', wake_failed: 'Wecken fehlgeschlagen', woke: 'PC ist aufgewacht',
+        auto_sleep: 'Automatisch in den Ruhemodus', command_start: 'Start angefordert', command_stop: 'Beenden angefordert',
+        command_sleep: 'Ruhemodus angefordert', agent_test: 'Agent eingerichtet',
+      };
+
+      function render() {
+        if (!state) return;
+        const d = state.device;
+        const s = d.status || {};
+        const suiteRunning = d.online && s.suite === 'running';
+        $('pc-dot').className = `dot ${d.online ? 'ok' : 'bad'}`;
+        $('pc-text').textContent = d.online ? `${d.name} ist wach` : `${d.name} schläft`;
+        $('suite-dot').className = `dot ${suiteRunning ? 'ok' : d.online ? 'warn' : ''}`;
+        $('suite-text').textContent = suiteRunning ? 'Creator Suite läuft' : d.online ? 'Creator Suite ist aus' : 'Creator Suite nicht erreichbar';
+        const parts = [];
+        if (d.lastSeen) parts.push(`zuletzt gemeldet ${new Date(d.lastSeen).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`);
+        if (d.online && s.engineIdleMinutes != null) parts.push(`App ${Math.round(s.engineIdleMinutes)} min unbenutzt`);
+        if (d.online && s.activeJobs) parts.push(`${s.activeJobs} Job(s) laufen`);
+        if (d.online && s.remoteSession && s.autoSleepMinutes) parts.push(`schläft nach ${s.autoSleepMinutes} min ohne Nutzung wieder ein`);
+        if (!d.wakeReady) parts.push('Wecken noch nicht eingerichtet (FRITZ!Box)');
+        $('details').textContent = parts.join(' · ');
+        $('btn-wake').disabled = d.online || Boolean(busy);
+        $('btn-start').disabled = !d.online || suiteRunning || Boolean(busy);
+        $('btn-stop').disabled = !suiteRunning || Boolean(busy);
+        $('btn-sleep').disabled = !d.online || Boolean(busy);
+        $('btn-open').disabled = Boolean(busy);
+        $('events').innerHTML = (state.events || [])
+          .map((e) => `<li>${new Date(e.at).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${EVENT_TEXT[e.kind] || e.kind}${e.detail && e.kind.endsWith('failed') ? `: ${e.detail}` : ''}</li>`)
+          .join('');
+
+        // Ablauf „Öffnen“: sobald die Suite läuft, App öffnen.
+        if (busy === 'open' && suiteRunning) {
+          busy = null;
+          msg('Bereit – wird geöffnet …');
+          location.href = d.appUrl;
+        }
+        if ((busy === 'wake' && d.online) || (busy === 'start' && suiteRunning)) {
+          busy = null;
+          msg(suiteRunning ? 'Creator Suite läuft.' : 'PC ist wach.');
+          render();
+        }
+      }
+
+      async function refresh() {
+        try {
+          state = await call('/status');
+          render();
+        } catch (e) {
+          if (/angemeldet|freigegeben/.test(e.message)) return showLogin(e.message);
+          msg(e.message, true);
+        }
+      }
+
+      async function wake() {
+        await call('/wake', {});
+        msg('<span class="spin"></span> Wecksignal gesendet – PC startet (ca. 10–30 s) …');
+      }
+
+      $('btn-open').onclick = async () => {
+        if (!state) return;
+        const d = state.device;
+        if (d.online && d.status?.suite === 'running') {
+          location.href = d.appUrl;
+          return;
+        }
+        busy = 'open';
+        render();
+        try {
+          if (!d.online) await wake();
+          else {
+            await call('/command', { command: 'start' });
+            msg('<span class="spin"></span> Creator Suite startet …');
+          }
+        } catch (e) {
+          busy = null;
+          msg(e.message, true);
+          render();
+        }
+      };
+      $('btn-wake').onclick = async () => { busy = 'wake'; render(); try { await wake(); } catch (e) { busy = null; msg(e.message, true); render(); } };
+      $('btn-start').onclick = async () => { busy = 'start'; render(); try { await call('/command', { command: 'start' }); msg('<span class="spin"></span> Creator Suite startet …'); } catch (e) { busy = null; msg(e.message, true); render(); } };
+      $('btn-stop').onclick = async () => { try { await call('/command', { command: 'stop' }); msg('Beenden angefordert.'); } catch (e) { msg(e.message, true); } };
+      $('btn-sleep').onclick = async () => {
+        if (!confirm('PC jetzt in den Ruhemodus schicken?')) return;
+        try { await call('/command', { command: 'sleep' }); msg('Ruhemodus angefordert.'); } catch (e) { msg(e.message, true); }
+      };
+      $('btn-google').onclick = () =>
+        supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+      $('btn-logout').onclick = async () => { await supabase.auth.signOut(); showLogin(); };
+
+      function showLogin(reason) {
+        $('app').hidden = true;
+        $('login').hidden = false;
+        $('who').textContent = reason ? `${reason}.` : 'PC von unterwegs wecken, starten und öffnen.';
+      }
+
+      async function init() {
+        const { data } = await supabase.auth.getSession();
+        if (!data.session) return showLogin();
+        $('login').hidden = true;
+        $('app').hidden = false;
+        $('who').textContent = `Angemeldet als ${data.session.user.email}`;
+        await refresh();
+        // Aktualisieren: schneller, solange ein Ablauf läuft; pausiert im Hintergrund.
+        const tick = async () => {
+          if (document.visibilityState === 'visible') await refresh();
+          setTimeout(tick, busy ? 3000 : 10000);
+        };
+        setTimeout(tick, 3000);
+      }
+      supabase.auth.onAuthStateChange((event) => { if (event === 'SIGNED_IN') init(); });
+      init();
+    </script>
+  </body>
+</html>
