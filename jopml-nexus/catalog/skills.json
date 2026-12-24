@@ -1559,6 +1559,20 @@
       ],
       "output": "Ergebnis plus kurze Angabe, welche Teil-Skills und Werkzeuge genutzt wurden.",
       "limits": "Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist."
+    },
+    {
+      "id": "nexus",
+      "title": "/nexus",
+      "area": "Wissen",
+      "version": "1.0.0",
+      "generated": false,
+      "description": "Mit /nexus vor dem Auftrag nutzt die verbundene KI alles aus Nexus: Auftrag veredeln, Stand, Skills, Helfer, andere KIs.",
+      "triggers": [
+        "/nexus",
+        "nutze nexus"
+      ],
+      "aliases": [],
+      "implies": []
     }
   ]
 }

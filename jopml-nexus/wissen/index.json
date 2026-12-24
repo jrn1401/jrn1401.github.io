@@ -937,6 +937,23 @@
    "zip": "skills/master-wissen.zip"
   },
   {
+   "id": "skill-nexus",
+   "area": "skills",
+   "title": "/nexus",
+   "summary": "Mit /nexus vor dem Auftrag nutzt die verbundene KI alles aus Nexus: Auftrag veredeln, Stand, Skills, Helfer, andere KIs.",
+   "tags": [
+    "/nexus",
+    "nutze nexus",
+    "nexus"
+   ],
+   "date": "2026-12-17",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/nexus/SKILL.md"
+   ],
+   "zip": "skills/nexus.zip"
+  },
+  {
    "id": "plugin-pflichten-fristen",
    "area": "plugins",
    "title": "Event: Pflichten & Fristen",

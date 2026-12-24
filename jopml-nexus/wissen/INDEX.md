@@ -42,6 +42,7 @@ Beispiel: „Nimm die UI aus Nexus“ → unter „UI-Bausteine“ nachsehen und
 - Master Video (`skill-master-video`): Videos, Bilder und Ton: eigene Creator Suite zuerst, fremde Werkzeuge nur wenn nötig. https://jrn1401.github.io/jopml-nexus/skills/master-video/SKILL.md
 - Master Marketing (`skill-master-marketing`): Texte, SEO, Social Media und Messen an einem Einstieg, mit den Regeln für Deutschland. https://jrn1401.github.io/jopml-nexus/skills/master-marketing/SKILL.md
 - Master Büro und Wissen (`skill-master-wissen`): Notizen, Dokumentation, Funde auswerten und alles nach Nexus übertragen. https://jrn1401.github.io/jopml-nexus/skills/master-wissen/SKILL.md
+- /nexus (`skill-nexus`): Mit /nexus vor dem Auftrag nutzt die verbundene KI alles aus Nexus: Auftrag veredeln, Stand, Skills, Helfer, andere KIs. https://jrn1401.github.io/jopml-nexus/skills/nexus/SKILL.md
 
 ## Plugins
 
