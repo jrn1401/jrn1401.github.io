@@ -57,28 +57,60 @@ Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
 ## 13. Pflege
 Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
-## 14. Werkzeuge zu diesem Thema
-Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+## 14. Wann welches Werkzeug
 
-- Impeccable (Plugin, lohnt sich, gratis): Findet und behebt typische KI-Fehler im Design. Lädt beim ersten Start ein eigenes Programm nach (mit Prüfsumme) und läuft nach jeder Dateiänderung mit. Deshalb nicht im Sammelpaket, bitte selbst entscheiden. https://github.com/pbakaus/impeccable Lizenz: Apache-2.0.
+Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
+
+- **Neue Seite oder App gestalten:** UI UX Pro Max (schon da, gratis); Taste (bei bedarf, gratis); SuperDesign (bei bedarf, teils gratis)
+- **KI-Look finden und beheben:** Unslop (lohnt sich, gratis); Impeccable (lohnt sich, gratis)
+- **Fertige Bausteine und Vorlagen holen:** 21st.dev Magic (bei bedarf, teils gratis); Efferd (bei bedarf, teils gratis); Astryx (nicht nötig, gratis); Neuform (bei bedarf, teils gratis); SuperDesign (bei bedarf, teils gratis); LukeW MCP (bei bedarf, gratis)
+- **Animationen und Effekte:** Hairline (bei bedarf, gratis); pixelfx (bei bedarf, gratis); Jitter (bei bedarf, teils gratis)
+- **Entwerfen und zeichnen:** Figma (schon da, teils gratis); Penpot (bei bedarf, gratis); Excalidraw (schon da, gratis); Spline (bei bedarf, teils gratis)
+- **Seite ohne Code bauen:** Framer (bei bedarf, teils gratis); Lovable (bei bedarf, teils gratis); v0 (bei bedarf, teils gratis); Bolt (bei bedarf, teils gratis); Replit (bei bedarf, teils gratis)
+
+## 15. Alle Quellen und Server
+
+Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+
+### Skills
+
 - Unslop (Skill, lohnt sich, gratis): Listet KI-Muster auf und repariert sie in Durchgängen, auch bei reinem HTML und CSS. CC BY 4.0: bei Übernahme von Text den Urheber nennen. https://github.com/heydamir/unslop Lizenz: CC-BY-4.0.
-- 21st.dev Magic (Connector, bei bedarf, teils gratis): Sucht fertige UI-Bausteine bei 21st.dev. Nur für React, API-Schlüssel nötig. https://github.com/21st-dev/magic-mcp Lizenz: ISC.
 - Diagram Design (Skill, bei bedarf, gratis): Diagramme im Magazin-Look für Erklär-Grafiken. https://github.com/cathrynlavery/diagram-design Lizenz: MIT.
 - Hairline (Skill, bei bedarf, gratis): Linien-Animationen, die der Maus folgen, als eine HTML-Datei. https://github.com/lucasmarkes/hairline Lizenz: MIT.
-- LukeW MCP (Connector, bei bedarf, gratis): Gestaltungsrat aus den Texten von Luke Wroblewski. Adresse nur aus dem Video, Betreiber nicht geprüft. https://lukew.com/MCP Lizenz: Anbieter (proprietär oder nicht geprüft).
 - pixelfx (Skill, bei bedarf, gratis): 244 Pixel-Effekte für Browser-Spiele. Nur für Spiele. https://github.com/patch-gg/pixelfx Lizenz: MIT.
 - stack-diagram (Skill, bei bedarf, gratis): Macht aus einem Satz ein Architekturbild mit Logos. https://github.com/caru-ini/stack-diagram Lizenz: MIT.
 - Taste (Skill, bei bedarf, gratis): Geschmacksregeln gegen generische KI-Seiten. Gleiches Ziel wie Impeccable und Unslop. https://github.com/Leonxlnx/taste-skill Lizenz: MIT.
+
+### Plugins
+
+- Impeccable (Plugin, lohnt sich, gratis): Findet und behebt typische KI-Fehler im Design. Lädt beim ersten Start ein eigenes Programm nach (mit Prüfsumme) und läuft nach jeder Dateiänderung mit. Deshalb nicht im Sammelpaket, bitte selbst entscheiden. https://github.com/pbakaus/impeccable Lizenz: Apache-2.0.
+- UI UX Pro Max (Plugin, schon da, gratis): Design-Wissen mit Stil-Datenbank, prüft und gestaltet Oberflächen. https://github.com/nextlevelbuilder/ui-ux-pro-max-skill Lizenz: MIT.
+
+### Connectoren und Server
+
+- 21st.dev Magic (Connector, bei bedarf, teils gratis): Sucht fertige UI-Bausteine bei 21st.dev. Nur für React, API-Schlüssel nötig. https://github.com/21st-dev/magic-mcp Lizenz: ISC.
+- Canva (Connector, schon da, teils gratis): Designs erstellen und exportieren. Als Connector in claude.ai, Konto nötig. https://www.canva.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Figma (Connector, schon da, teils gratis): In Figma-Dateien lesen und arbeiten. Als Connector in claude.ai, Konto nötig. https://www.figma.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Gamma (Connector, schon da, teils gratis): Aus Text eine Präsentation oder Seite machen. Als Connector in claude.ai, Konto und Guthaben nötig. https://gamma.app Lizenz: Anbieter (proprietär oder nicht geprüft).
+- LukeW MCP (Connector, bei bedarf, gratis): Gestaltungsrat aus den Texten von Luke Wroblewski. Adresse nur aus dem Video, Betreiber nicht geprüft. https://lukew.com/MCP Lizenz: Anbieter (proprietär oder nicht geprüft).
+
+### Apps und Dienste
+
 - Bolt (App, bei bedarf, teils gratis): App-Baukasten im Browser. https://bolt.new Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Efferd (App, bei bedarf, teils gratis): Fertige React-Blöcke als Vorbild für Login und Dashboard. https://efferd.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Excalidraw (App, schon da, gratis): Whiteboard für Skizzen. Steckt schon im Drawing Studio. https://github.com/excalidraw/excalidraw Lizenz: MIT.
 - Framer (App, bei bedarf, teils gratis): Websites bauen ohne Code. https://www.framer.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Jitter (App, bei bedarf, teils gratis): Motion-Design im Browser. https://jitter.video Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Lovable (App, bei bedarf, teils gratis): App-Baukasten: aus Text wird eine Web-App. https://lovable.dev Lizenz: Anbieter (proprietär oder nicht geprüft).
-- Neuform (App, bei bedarf, teils gratis): Sammlung von Stilen als DESIGN.md. Adresse war im Video nicht lesbar. Lizenz: unbekannt.
+- Neuform (App, bei bedarf, teils gratis): Sammlung von Stilen als DESIGN.md. Adresse war im Video nicht lesbar. Kein offizieller Link gefunden. Lizenz: unbekannt.
 - Penpot (App, bei bedarf, gratis): Freie Alternative zu Figma. https://github.com/penpot/penpot Lizenz: MPL-2.0.
 - Replit (App, bei bedarf, teils gratis): Bauen und veröffentlichen im Browser. https://replit.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Spline (App, bei bedarf, teils gratis): 3D-Grafiken für Webseiten. https://spline.design Lizenz: Anbieter (proprietär oder nicht geprüft).
 - SuperDesign (App, bei bedarf, teils gratis): Stil-Prompts zum Kopieren. Eigene Lizenz mit AGPL-Teilen, nur Ideen übernehmen. https://github.com/superdesigndev/superdesign Lizenz: eigene Lizenz.
 - v0 (App, bei bedarf, teils gratis): Oberflächen aus Text erzeugen. https://v0.app Lizenz: Anbieter (proprietär oder nicht geprüft).
 
-Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-website@jopml`.
+Nicht nötig oder ersetzt: Astryx, Mixpanel, Typeform.
+
+Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
+
+Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-website@jopml`.

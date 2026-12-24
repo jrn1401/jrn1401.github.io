@@ -57,16 +57,40 @@ Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
 ## 13. Pflege
 Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
-## 14. Werkzeuge zu diesem Thema
-Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+## 14. Wann welches Werkzeug
 
-- OBS Studio (App, lohnt sich, gratis): Aufnehmen und streamen, frei. https://github.com/obsproject/obs-studio Lizenz: GPL-2.0.
+Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
+
+- **Bilder und Videos direkt in Claude erzeugen:** OpenArt (bei bedarf, teils gratis); Higgsfield (bei bedarf, bezahlt); fal (nicht nötig, bezahlt)
+- **Kino- und KI-Video bei Anbietern:** Runway (nicht nötig, bezahlt, nicht mehr gepflegt); Kling (bei bedarf, teils gratis); Google Flow (Veo) (bei bedarf, teils gratis); HeyGen (nicht nötig, teils gratis); Synthesia (nicht nötig, bezahlt)
+- **Video per Code oder Prompt schneiden:** HyperFrames (bei bedarf, gratis); Remotion (bei bedarf, teils gratis)
+- **Schnitt und Aufnahme:** OBS Studio (lohnt sich, gratis); Descript (bei bedarf, teils gratis); CapCut (bei bedarf, teils gratis); Screen Studio (bei bedarf, bezahlt); Opus Clip (bei bedarf, teils gratis); Captions (bei bedarf, teils gratis)
+- **Stimme und Musik:** ElevenLabs (bei bedarf, teils gratis, nicht mehr gepflegt); Fish Audio (bei bedarf, teils gratis); VoiceStudio (bei bedarf, gratis); Suno (bei bedarf, teils gratis)
+- **3D und Grafik:** Blender (bei bedarf, gratis); Midjourney (bei bedarf, bezahlt); Krea (bei bedarf, teils gratis); Lightroom (bei bedarf, bezahlt)
+
+## 15. Alle Quellen und Server
+
+Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+
+### Skills
+
+- Remotion (Skill, bei bedarf, teils gratis): Animierte Videos mit React. Firmen ab einer Größe brauchen eine Lizenz. https://github.com/remotion-dev/skills Lizenz: keine Lizenz erkannt.
+
+### Plugins
+
+- HyperFrames (Plugin, bei bedarf, gratis): Video aus HTML und Prompts schneiden. Sehr großes Repository, einzeln installieren. https://github.com/heygen-com/hyperframes Lizenz: Apache-2.0.
+
+### Connectoren und Server
+
 - ElevenLabs (Connector, bei bedarf, teils gratis): Stimmen erzeugen. Kostet nach Verbrauch. Stimmen nur mit Erlaubnis klonen. https://github.com/elevenlabs/elevenlabs-mcp Lizenz: MIT.
 - Higgsfield (Connector, bei bedarf, bezahlt): Kino-Videos erzeugen. Uploads dürfen laut AGB fürs Training genutzt werden. https://higgsfield.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
-- HyperFrames (Plugin, bei bedarf, gratis): Video aus HTML und Prompts schneiden. Sehr großes Repository, einzeln installieren. https://github.com/heygen-com/hyperframes Lizenz: Apache-2.0.
 - OpenArt (Connector, bei bedarf, teils gratis): Bilder und Videos direkt in Claude erzeugen. Als eigener Connector eintragen. https://mcp.openart.ai/mcp Lizenz: Anbieter (proprietär oder nicht geprüft).
-- Remotion (Skill, bei bedarf, teils gratis): Animierte Videos mit React. Firmen ab einer Größe brauchen eine Lizenz. https://github.com/remotion-dev/skills Lizenz: keine Lizenz erkannt.
 - YouTube Transcripts (Connector, bei bedarf, gratis): Untertitel holen und zusammenfassen. https://github.com/jkawamoto/mcp-youtube-transcript Lizenz: MIT.
+
+### Apps und Dienste
+
+- OBS Studio (App, lohnt sich, gratis): Aufnehmen und streamen, frei. https://github.com/obsproject/obs-studio Lizenz: GPL-2.0.
+- Blender (App, bei bedarf, gratis): 3D-Modelle, Animationen und Renderings. Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern. https://github.com/blender/blender Lizenz: GPL-3.0.
 - CapCut (App, bei bedarf, teils gratis): Videos schneiden. https://www.capcut.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Captions (App, bei bedarf, teils gratis): Untertitel und Kurzvideos. https://www.captions.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Descript (App, bei bedarf, teils gratis): Video wie Text schneiden. https://www.descript.com Lizenz: Anbieter (proprietär oder nicht geprüft).
@@ -81,4 +105,8 @@ Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https:
 - Suno (App, bei bedarf, teils gratis): Musik erzeugen. Rechte je nach Tarif prüfen. https://suno.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - VoiceStudio (App, bei bedarf, gratis): Lokal Stimmen klonen und vertonen. AGPL. Nur mit Erlaubnis der Person. https://github.com/debpalash/VoiceStudio Lizenz: AGPL-3.0.
 
-Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-video@jopml`.
+Nicht nötig oder ersetzt: HeyGen, Loom, Runway, Synthesia, fal.
+
+Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
+
+Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-video@jopml`.

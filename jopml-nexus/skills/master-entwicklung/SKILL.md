@@ -57,17 +57,40 @@ Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
 ## 13. Pflege
 Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
-## 14. Werkzeuge zu diesem Thema
-Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+## 14. Wann welches Werkzeug
 
-- Context7 (Connector, lohnt sich, teils gratis): Aktuelle Doku zu Bibliotheken, weniger falsche Aufrufe. Anfragen gehen an den Server von Context7. https://github.com/upstash/context7 Lizenz: MIT.
+Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
+
+- **Große Aufgabe erst planen:** Superpowers (lohnt sich, gratis); Task Master (bei bedarf, gratis)
+- **Aktuelle Doku zu Bibliotheken:** Context7 (lohnt sich, teils gratis)
+- **Weniger Code, weniger Verbrauch:** Ponytail (lohnt sich, gratis)
+- **Code als Karte verstehen:** Graphify (bei bedarf, gratis)
+- **Datenbank, Hosting, Fehler:** Supabase (schon da, teils gratis); Vercel (bei bedarf, teils gratis); Sentry (nicht nötig, teils gratis); PostHog (bei bedarf, teils gratis); Stripe (bei bedarf, teils gratis)
+- **Vorlagen und Sammlungen:** Official Plugins (lohnt sich, gratis); Anthropic Skills (schon da, gratis); Awesome Claude Code (bei bedarf, gratis); Claude Code Templates (bei bedarf, gratis)
+
+## 15. Alle Quellen und Server
+
+Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+
+### Plugins
+
 - Ponytail (Plugin, lohnt sich, gratis): Wählt den einfachsten Weg und schreibt weniger Code. Schreibt lokal eine Aufgabenliste. Ein Webhook ist möglich, aber ab Werk aus. https://github.com/DietrichGebert/ponytail Lizenz: MIT.
 - Superpowers (Plugin, lohnt sich, gratis): Fester Ablauf: erst klären und planen, dann bauen und testen. Gut für große Aufgaben, kostet mehr Verbrauch. https://github.com/obra/superpowers Lizenz: MIT.
-- Official Plugins (App, lohnt sich, gratis): Anthropics Plugin-Verzeichnis, hier zuerst suchen. https://github.com/anthropics/claude-plugins-official Lizenz: Apache-2.0.
+- Task Master (Plugin, bei bedarf, gratis): Zerlegt Projekte in Aufgaben und verwaltet sie. Eigene Lizenz. https://github.com/eyaltoledano/claude-task-master Lizenz: eigene Lizenz.
+
+### Connectoren und Server
+
+- Context7 (Connector, lohnt sich, teils gratis): Aktuelle Doku zu Bibliotheken, weniger falsche Aufrufe. Anfragen gehen an den Server von Context7. https://github.com/upstash/context7 Lizenz: MIT.
+- GitHub (Connector, schon da, teils gratis): Code, Pull Requests und CI. https://github.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - PayPal (Connector, bei bedarf, teils gratis): PayPal-Zahlungen. https://github.com/paypal/agent-toolkit Lizenz: Apache-2.0.
 - Stripe (Connector, bei bedarf, teils gratis): Zahlungen, Abos und Rechnungen. Erst im Testmodus. Unter 18 nur mit Eltern. https://github.com/stripe/ai Lizenz: MIT.
-- Task Master (Plugin, bei bedarf, gratis): Zerlegt Projekte in Aufgaben und verwaltet sie. Eigene Lizenz. https://github.com/eyaltoledano/claude-task-master Lizenz: eigene Lizenz.
+- Supabase (Connector, schon da, teils gratis): Datenbank, Login und Server-Funktionen. Nexus läuft schon darauf. https://supabase.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+
+### Apps und Dienste
+
+- Official Plugins (App, lohnt sich, gratis): Anthropics Plugin-Verzeichnis, hier zuerst suchen. https://github.com/anthropics/claude-plugins-official Lizenz: Apache-2.0.
 - Awesome Claude Code (App, bei bedarf, gratis): Kuratierte Linkliste zum Stöbern. https://github.com/hesreallyhim/awesome-claude-code Lizenz: eigene Lizenz.
+- Claude Code (App, schon da, bezahlt): Programmier-Agent im Terminal, Web und am Handy. https://github.com/anthropics/claude-code Lizenz: keine Lizenz erkannt.
 - Claude Code Templates (App, bei bedarf, gratis): Vorlagen für Befehle, Agenten und Einstellungen. Einzelne Vorlagen vor dem Kopieren lesen. https://github.com/davila7/claude-code-templates Lizenz: MIT.
 - Clerk (App, bei bedarf, teils gratis): Fertiger Login. Nur ohne Supabase Auth nötig. https://clerk.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Cloudflare DNS (App, bei bedarf, teils gratis): Domain verwalten und schützen. https://www.cloudflare.com Lizenz: Anbieter (proprietär oder nicht geprüft).
@@ -83,4 +106,8 @@ Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https:
 - Upstash (App, bei bedarf, teils gratis): Zwischenspeicher und Rate-Limits. https://upstash.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Vercel (App, bei bedarf, teils gratis): Hosting mit Auto-Deploy. https://vercel.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 
-Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-entwicklung@jopml`.
+Nicht nötig oder ersetzt: 100+ Subagents, ECC (großes Setup-Paket), ProductBridge, Sentry, Shopify, wshobson Agents.
+
+Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
+
+Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-entwicklung@jopml`.

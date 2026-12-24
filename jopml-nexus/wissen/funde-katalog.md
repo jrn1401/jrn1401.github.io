@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-207 Einträge, Stand 2026-12-23. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+234 Einträge, Stand 2026-12-24. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -21,7 +21,7 @@ Sammel-Skill: `master-website`
 - pixelfx (Skill, bei bedarf, gratis): 244 Pixel-Effekte für Browser-Spiele. Nur für Spiele. https://github.com/patch-gg/pixelfx Lizenz: MIT.
 - SuperDesign (App, bei bedarf, teils gratis): Stil-Prompts zum Kopieren. Eigene Lizenz mit AGPL-Teilen, nur Ideen übernehmen. https://github.com/superdesigndev/superdesign Lizenz: eigene Lizenz.
 - LukeW MCP (Connector, bei bedarf, gratis): Gestaltungsrat aus den Texten von Luke Wroblewski. Adresse nur aus dem Video, Betreiber nicht geprüft. https://lukew.com/MCP Lizenz: Anbieter (proprietär oder nicht geprüft).
-- Neuform (App, bei bedarf, teils gratis): Sammlung von Stilen als DESIGN.md. Adresse war im Video nicht lesbar. Lizenz: unbekannt.
+- Neuform (App, bei bedarf, teils gratis): Sammlung von Stilen als DESIGN.md. Adresse war im Video nicht lesbar. Kein offizieller Link gefunden. Lizenz: unbekannt.
 - Efferd (App, bei bedarf, teils gratis): Fertige React-Blöcke als Vorbild für Login und Dashboard. https://efferd.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Lovable (App, bei bedarf, teils gratis): App-Baukasten: aus Text wird eine Web-App. https://lovable.dev Lizenz: Anbieter (proprietär oder nicht geprüft).
 - v0 (App, bei bedarf, teils gratis): Oberflächen aus Text erzeugen. https://v0.app Lizenz: Anbieter (proprietär oder nicht geprüft).
@@ -32,6 +32,8 @@ Sammel-Skill: `master-website`
 - Excalidraw (App, schon da, gratis): Whiteboard für Skizzen. Steckt schon im Drawing Studio. https://github.com/excalidraw/excalidraw Lizenz: MIT.
 - Spline (App, bei bedarf, teils gratis): 3D-Grafiken für Webseiten. https://spline.design Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Jitter (App, bei bedarf, teils gratis): Motion-Design im Browser. https://jitter.video Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Typeform (App, nicht nötig, teils gratis): Formulare und Umfragen. Im Video ersetzt durch Google Forms. https://www.typeform.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Mixpanel (App, nicht nötig, teils gratis): Nutzung einer App messen. Im Video ersetzt durch PostHog. https://mixpanel.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ## Programmieren
 
@@ -63,7 +65,7 @@ Sammel-Skill: `master-entwicklung`
 - Upstash (App, bei bedarf, teils gratis): Zwischenspeicher und Rate-Limits. https://upstash.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Pinecone (App, bei bedarf, teils gratis): Suche über eigene Texte (Vektoren). https://www.pinecone.io Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Sentry (App, nicht nötig, teils gratis): Abstürze melden. Nexus hat eine eigene Fehlerzentrale. https://sentry.io Lizenz: Anbieter (proprietär oder nicht geprüft).
-- ProductBridge (App, nicht nötig, teils gratis): Wünsche der Nutzer sammeln. Nexus hat Rückmeldungen schon eingebaut; Anbieterseite nicht geprüft. Lizenz: unbekannt.
+- ProductBridge (App, nicht nötig, teils gratis): Wünsche der Nutzer sammeln. Nexus hat Rückmeldungen schon eingebaut; Anbieterseite nicht geprüft. Kein offizieller Link gefunden. Lizenz: unbekannt.
 - Stripe (Connector, bei bedarf, teils gratis): Zahlungen, Abos und Rechnungen. Erst im Testmodus. Unter 18 nur mit Eltern. https://github.com/stripe/ai Lizenz: MIT.
 - PayPal (Connector, bei bedarf, teils gratis): PayPal-Zahlungen. https://github.com/paypal/agent-toolkit Lizenz: Apache-2.0.
 - Shopify (Plugin, nicht nötig, bezahlt): Online-Shop. Nur mit eigenem Shop. https://github.com/Shopify/Shopify-AI-Toolkit Lizenz: MIT.
@@ -78,6 +80,7 @@ Sammel-Skill: `master-sicherheit`
 - Vaultwarden (App, lohnt sich, gratis): Eigener Passwort-Tresor für die Bitwarden-Apps. Nur mit HTTPS und geprüftem Backup. https://github.com/dani-garcia/vaultwarden Lizenz: AGPL-3.0.
 - Bitwarden (App, bei bedarf, teils gratis): Passwort-Manager. https://bitwarden.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - 1Password (App, nicht nötig, bezahlt): Passwort-Manager im Abo. Vaultwarden oder Bitwarden reichen. https://1password.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- LastPass (App, nicht nötig, teils gratis): Passwortmanager. Im Video ersetzt durch Vaultwarden. https://www.lastpass.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ## KI und Verbrauch
 
@@ -139,6 +142,17 @@ Sammel-Skill: `master-homelab`
 - Zigbee2MQTT (App, bei bedarf, gratis): Smarte Lampen ohne Hersteller-Bridge. https://github.com/Koenkk/zigbee2mqtt Lizenz: GPL-3.0.
 - Syncthing (App, bei bedarf, gratis): Ordner zwischen Geräten abgleichen. https://github.com/syncthing/syncthing Lizenz: MPL-2.0.
 - iSponsorBlockTV (App, nicht nötig, gratis): Überspringt Sponsor-Teile auf dem Fernseher. Berührt die Nutzungsbedingungen von YouTube. https://github.com/dmunozv04/iSponsorBlockTV Lizenz: GPL-3.0.
+- Dropbox (App, nicht nötig, teils gratis): Dateien in der Cloud speichern und teilen. Im Video ersetzt durch Nextcloud. https://www.dropbox.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- TeamViewer (App, nicht nötig, teils gratis): Fernzugriff auf andere Rechner. Im Video ersetzt durch Apache Guacamole. https://www.teamviewer.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- UptimeRobot (App, nicht nötig, teils gratis): Prüft, ob Websites erreichbar sind. Im Video ersetzt durch Uptime Kuma. https://uptimerobot.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Pingdom (App, nicht nötig, bezahlt): Website-Überwachung. Im Video ersetzt durch Uptime Kuma. https://www.pingdom.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Termius (App, nicht nötig, teils gratis): SSH-Programm für Handy und PC. Im Video ersetzt durch Termphin. https://termius.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Grafana (App, nicht nötig, teils gratis): Messwerte in Dashboards zeigen. Im Video ersetzt durch Beszel. https://github.com/grafana/grafana Lizenz: AGPL-3.0.
+- Portainer (App, nicht nötig, teils gratis): Docker-Container verwalten. Im Video ersetzt durch Komodo. https://github.com/portainer/portainer Lizenz: Zlib.
+- Philips Hue Bridge (App, nicht nötig, bezahlt): Zentrale für Hue-Lampen. Im Video ersetzt durch Zigbee2MQTT. https://www.philips-hue.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Proxmox VE (App, bei bedarf, gratis): Virtuelle Maschinen und Container auf einem Server. Lohnt erst mit eigenem Homelab-Server. https://www.proxmox.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Docker (App, bei bedarf, teils gratis): Programme als Container starten; Grundlage vieler Homelab-Dienste. https://github.com/moby/moby Lizenz: Apache-2.0.
+- MappleBox (App, bei bedarf, gratis): Anleitungsseite mit Schritt-für-Schritt-Guides fürs Homelab. Adresse nur aus dem Video. https://mapplebox.de Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ## Video, Bild und Ton
 
@@ -168,6 +182,8 @@ Sammel-Skill: `master-video`
 - Opus Clip (App, bei bedarf, teils gratis): Lange Videos in Clips schneiden. https://www.opus.pro Lizenz: Anbieter (proprietär oder nicht geprüft).
 - OBS Studio (App, lohnt sich, gratis): Aufnehmen und streamen, frei. https://github.com/obsproject/obs-studio Lizenz: GPL-2.0.
 - Lightroom (App, bei bedarf, bezahlt): Fotos bearbeiten. https://www.adobe.com/products/photoshop-lightroom.html Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Loom (App, nicht nötig, teils gratis): Bildschirm aufnehmen und per Link teilen. Im Video ersetzt durch OBS Studio. https://www.loom.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Blender (App, bei bedarf, gratis): 3D-Modelle, Animationen und Renderings. Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern. https://github.com/blender/blender Lizenz: GPL-3.0.
 
 ## Marketing und Verkaufen
 
@@ -208,7 +224,9 @@ Sammel-Skill: `master-marketing`
 - Hormozi Offer Audit (Skill, bei bedarf, gratis): Angebot und Preisseite prüfen. Ob es das Gemeinte ist, ist unklar. https://github.com/johnericforte/claude-skill-hormozi-offer-audit Lizenz: MIT.
 - Wondel Skills (Plugin, bei bedarf, gratis): Skills nach Business-Büchern. Einzelne auswählen. https://github.com/wondelai/skills Lizenz: MIT.
 - Sellbird (App, nicht nötig, gratis): Sucht Firmen und schreibt Kalt-Mails. Werbemails ohne Einwilligung sind in Deutschland unzulässig. https://github.com/ethanplusai/sellbird Lizenz: AGPL-3.0.
-- Stanley (App, bei bedarf, teils gratis): Marketing-Werkzeug aus dem Bild. Original nicht eindeutig. Lizenz: unbekannt.
+- Stanley (App, bei bedarf, teils gratis): Marketing-Werkzeug aus dem Bild. Original nicht eindeutig. https://stan.store/blog/stanley/ Lizenz: unbekannt.
+- Mailchimp (App, nicht nötig, teils gratis): Newsletter verschicken. Im Video ersetzt durch Listmonk. https://mailchimp.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Intercom (App, nicht nötig, bezahlt): Support-Chat für Kunden. Im Video ersetzt durch Chatwoot. https://www.intercom.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ## Büro und Wissen
 
@@ -248,6 +266,15 @@ Sammel-Skill: `master-wissen`
 - CleanShot X (App, bei bedarf, bezahlt): Screenshots am Mac. https://cleanshot.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Setapp (App, nicht nötig, bezahlt): App-Abo für den Mac. https://setapp.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Kostenlose KI-Kurse (App, bei bedarf, gratis): Lernkurse zu KI. https://anthropic.skilljar.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Otter.ai (App, nicht nötig, teils gratis): Meetings mitschreiben und zusammenfassen. Im Video ersetzt durch Granola. https://otter.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Airtable (App, nicht nötig, teils gratis): Datenbank mit Tabellenoberfläche. Im Video ersetzt durch Baserow. https://www.airtable.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Calendly (App, nicht nötig, teils gratis): Termine buchen lassen. Im Video ersetzt durch Cal.com. https://calendly.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Adobe Acrobat (App, nicht nötig, teils gratis): PDFs bearbeiten und signieren. Im Video ersetzt durch Stirling PDF. https://www.adobe.com/acrobat.html Lizenz: Anbieter (proprietär oder nicht geprüft).
+- DeepL (App, nicht nötig, teils gratis): Sehr gute Übersetzungen. Im Video ersetzt durch LibreTranslate (laut Video deutlich schwächer). https://www.deepl.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Todoist (App, nicht nötig, teils gratis): Aufgabenliste. Im Video ersetzt durch Vikunja. https://todoist.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Miro (App, nicht nötig, teils gratis): Online-Whiteboard. Im Video ersetzt durch Excalidraw. https://miro.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- YNAB (App, nicht nötig, bezahlt): Haushaltsbudget planen. Im Video ersetzt durch Actual Budget. https://www.ynab.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- iCloud+ (App, bei bedarf, bezahlt): Apple-Speicher für Fotos und Dateien. https://www.apple.com/icloud/ Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ## Bewusst nicht aufgenommen
 

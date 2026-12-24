@@ -60,3 +60,73 @@ Kein Ersatz für Rechtsberatung, Steuerberatung oder Sicherheitsaudit durch Fach
 
 ## 13. Pflege
 Version 1.1.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
+
+## 14. Grundlagen je Bereich
+
+Nur das Nötigste. Für Einzelheiten den Themen-Master dazunehmen.
+
+### Website und Design: `master-website`
+
+- Neue Seite oder App gestalten: UI UX Pro Max
+- KI-Look finden und beheben: Unslop
+- Fertige Bausteine und Vorlagen holen: 21st.dev Magic
+- Animationen und Effekte: Hairline
+- Entwerfen und zeichnen: Figma
+- Seite ohne Code bauen: Framer
+
+### Programmieren: `master-entwicklung`
+
+- Große Aufgabe erst planen: Superpowers
+- Aktuelle Doku zu Bibliotheken: Context7
+- Weniger Code, weniger Verbrauch: Ponytail
+- Code als Karte verstehen: Graphify
+- Datenbank, Hosting, Fehler: Supabase
+- Vorlagen und Sammlungen: Official Plugins
+
+### Sicherheit und Recht: `master-sicherheit`
+
+- Fremde Skills vor dem Installieren prüfen: SkillSpector
+- Code beim Schreiben absichern: Security Guidance
+- Passwörter: Bitwarden
+- Fernzugriff sicher: Tailscale
+
+### KI und Verbrauch: `master-ki`
+
+- Verbrauch messen und senken: CodeBurn
+- Lokale Modelle: Ollama
+- Automatisieren: n8n
+- Gedächtnis: Claude-Mem
+
+### Homelab: `master-homelab`
+
+- Überwachen: Uptime Kuma
+- Eigene Cloud und Fotos: Nextcloud
+- Zugriff von unterwegs: Tailscale
+- Server und Container: Proxmox VE
+- Werbung und DNS: Pi-hole
+
+### Video, Bild und Ton: `master-video`
+
+- Bilder und Videos direkt in Claude erzeugen: OpenArt
+- Kino- und KI-Video bei Anbietern: Runway
+- Video per Code oder Prompt schneiden: HyperFrames
+- Schnitt und Aufnahme: OBS Studio
+- Stimme und Musik: ElevenLabs
+- 3D und Grafik: Blender
+
+### Marketing und Verkaufen: `master-marketing`
+
+- Texte, SEO, Wachstum: Marketing Skills
+- Posts planen: Postiz
+- Zahlungen: Stripe
+- Mails: Resend
+- Messen (nur mit Einwilligung): PostHog
+
+### Büro und Wissen: `master-wissen`
+
+- Unterlagen lernen: NotebookLM
+- PDF und Dokumente: Stirling PDF
+- Notizen und zweites Gedächtnis: Obsidian
+- Aufgaben und Termine: Vikunja
+- Recherche: Agent Reach
+- Diktieren und Meetings: Wispr Flow

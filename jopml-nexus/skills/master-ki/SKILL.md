@@ -57,16 +57,37 @@ Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
 ## 13. Pflege
 Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
-## 14. Werkzeuge zu diesem Thema
-Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+## 14. Wann welches Werkzeug
+
+Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
+
+- **Verbrauch messen und senken:** CodeBurn (lohnt sich, gratis); Ponytail (lohnt sich, gratis)
+- **Lokale Modelle:** Ollama (schon da, gratis); LM Studio (bei bedarf, gratis); Open WebUI (bei bedarf, gratis)
+- **Automatisieren:** n8n (lohnt sich, gratis); Zapier (bei bedarf, teils gratis); Make (bei bedarf, teils gratis); Relay.app (bei bedarf, teils gratis)
+- **Gedächtnis:** Claude-Mem (bei bedarf, gratis); Obsidian (bei bedarf, gratis)
+
+## 15. Alle Quellen und Server
+
+Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+
+### Skills
+
+- Agent Reach (Skill, bei bedarf, gratis): Liest X, Reddit, YouTube und GitHub. Nutzungsbedingungen der Plattformen und Zugangsdaten prüfen. https://github.com/Panniantong/Agent-Reach Lizenz: MIT.
+- Graphify (Skill, bei bedarf, gratis): Macht aus Code und PDFs eine Wissenskarte, spart Lesen. https://github.com/Graphify-Labs/graphify Lizenz: Apache-2.0.
+- Last 30 Days (Skill, bei bedarf, gratis): Was in den letzten 30 Tagen zu einem Thema los war. https://github.com/mvanhorn/last30days-skill Lizenz: MIT.
+
+### Plugins
+
+- Claude-Mem (Plugin, bei bedarf, gratis): Gedächtnis über Sitzungen. Läuft im Hintergrund mit. Vault und Projekt-Speicher decken viel ab. https://github.com/thedotmack/claude-mem Lizenz: Apache-2.0.
+
+### Connectoren und Server
+
+- Firecrawl (Connector, bei bedarf, teils gratis): Websites als sauberen Text holen. Konto nötig. https://github.com/firecrawl/firecrawl-mcp-server Lizenz: MIT.
+
+### Apps und Dienste
 
 - CodeBurn (App, lohnt sich, gratis): Zeigt lokal, was wie viel Verbrauch kostet. https://github.com/getagentseal/codeburn Lizenz: MIT.
 - SearXNG (App, lohnt sich, gratis): Private Suche, auch für lokale KI. https://github.com/searxng/searxng Lizenz: AGPL-3.0.
-- Agent Reach (Skill, bei bedarf, gratis): Liest X, Reddit, YouTube und GitHub. Nutzungsbedingungen der Plattformen und Zugangsdaten prüfen. https://github.com/Panniantong/Agent-Reach Lizenz: MIT.
-- Claude-Mem (Plugin, bei bedarf, gratis): Gedächtnis über Sitzungen. Läuft im Hintergrund mit. Vault und Projekt-Speicher decken viel ab. https://github.com/thedotmack/claude-mem Lizenz: Apache-2.0.
-- Firecrawl (Connector, bei bedarf, teils gratis): Websites als sauberen Text holen. Konto nötig. https://github.com/firecrawl/firecrawl-mcp-server Lizenz: MIT.
-- Graphify (Skill, bei bedarf, gratis): Macht aus Code und PDFs eine Wissenskarte, spart Lesen. https://github.com/Graphify-Labs/graphify Lizenz: Apache-2.0.
-- Last 30 Days (Skill, bei bedarf, gratis): Was in den letzten 30 Tagen zu einem Thema los war. https://github.com/mvanhorn/last30days-skill Lizenz: MIT.
 - ChatGPT (App, bei bedarf, teils gratis): KI-Chat von OpenAI, kann sich mit Nexus verbinden. https://chatgpt.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Comet (App, bei bedarf, teils gratis): KI-Browser. https://www.perplexity.ai/comet Lizenz: Anbieter (proprietär oder nicht geprüft).
 - CrewAI (App, bei bedarf, gratis): Mehrere Agenten arbeiten als Team. https://github.com/crewAIInc/crewAI Lizenz: MIT.
@@ -80,8 +101,13 @@ Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https:
 - Langflow (App, bei bedarf, gratis): KI-Abläufe zum Zusammenklicken. https://github.com/langflow-ai/langflow Lizenz: MIT.
 - LM Studio (App, bei bedarf, gratis): Lokale Modelle mit Oberfläche. https://lmstudio.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Manus (App, bei bedarf, teils gratis): Allzweck-Agent. https://manus.im Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Ollama (App, schon da, gratis): Lokale Modelle auf dem eigenen PC. Das KI-Netz nutzt es schon. https://github.com/ollama/ollama Lizenz: MIT.
 - Open WebUI (App, bei bedarf, gratis): Chat-Oberfläche für lokale Modelle. Eigene Lizenz. https://github.com/open-webui/open-webui Lizenz: eigene Lizenz.
 - OpenClaw (App, bei bedarf, gratis): Persönlicher Assistent auf dem eigenen Gerät. Hat weite Rechte, nur auf einem getrennten Rechner ausprobieren. https://github.com/openclaw/openclaw Lizenz: MIT.
 - RAGFlow (App, bei bedarf, gratis): Fragen an eigene Dokumente. https://github.com/infiniflow/ragflow Lizenz: Apache-2.0.
 
-Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-ki@jopml`.
+Nicht nötig oder ersetzt: Agency Agents, Council Skill, Exa, Perplexity, Ruflo, Tavily, Understand Anything.
+
+Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
+
+Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-ki@jopml`.

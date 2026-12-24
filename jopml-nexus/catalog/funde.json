@@ -1,47 +1,403 @@
 {
  "schema": "nexus-funde/1",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "note": "Alle Skills, Plugins, Connectoren und Apps aus jrns Videos und Bildern. files = Nummer im Videoarchiv. Lizenz und letzter Stand: GitHub-Suche vom 23.12.2026. Nichts davon ist in Nexus eingebaut oder fremder Code kopiert; es wird verlinkt.",
  "topics": [
   {
    "id": "website",
    "title": "Website und Design",
-   "master": "master-website"
+   "master": "master-website",
+   "wann": [
+    {
+     "fall": "Neue Seite oder App gestalten",
+     "ids": [
+      "ui-ux-pro-max",
+      "taste",
+      "superdesign"
+     ]
+    },
+    {
+     "fall": "KI-Look finden und beheben",
+     "ids": [
+      "unslop",
+      "impeccable"
+     ]
+    },
+    {
+     "fall": "Fertige Bausteine und Vorlagen holen",
+     "ids": [
+      "magic-mcp",
+      "efferd",
+      "astryx",
+      "neuform",
+      "superdesign",
+      "lukew-mcp"
+     ]
+    },
+    {
+     "fall": "Animationen und Effekte",
+     "ids": [
+      "hairline",
+      "pixelfx",
+      "jitter"
+     ]
+    },
+    {
+     "fall": "Entwerfen und zeichnen",
+     "ids": [
+      "figma",
+      "penpot",
+      "excalidraw",
+      "spline"
+     ]
+    },
+    {
+     "fall": "Seite ohne Code bauen",
+     "ids": [
+      "framer",
+      "lovable",
+      "v0",
+      "bolt",
+      "replit"
+     ]
+    }
+   ]
   },
   {
    "id": "entwicklung",
    "title": "Programmieren",
-   "master": "master-entwicklung"
+   "master": "master-entwicklung",
+   "wann": [
+    {
+     "fall": "Große Aufgabe erst planen",
+     "ids": [
+      "superpowers",
+      "claude-task-master"
+     ]
+    },
+    {
+     "fall": "Aktuelle Doku zu Bibliotheken",
+     "ids": [
+      "context7"
+     ]
+    },
+    {
+     "fall": "Weniger Code, weniger Verbrauch",
+     "ids": [
+      "ponytail"
+     ]
+    },
+    {
+     "fall": "Code als Karte verstehen",
+     "ids": [
+      "graphify"
+     ]
+    },
+    {
+     "fall": "Datenbank, Hosting, Fehler",
+     "ids": [
+      "supabase",
+      "vercel",
+      "sentry",
+      "posthog",
+      "stripe"
+     ]
+    },
+    {
+     "fall": "Vorlagen und Sammlungen",
+     "ids": [
+      "official-plugins",
+      "anthropic-skills",
+      "awesome-claude-code",
+      "claude-code-templates"
+     ]
+    }
+   ]
   },
   {
    "id": "sicherheit",
    "title": "Sicherheit und Recht",
-   "master": "master-sicherheit"
+   "master": "master-sicherheit",
+   "wann": [
+    {
+     "fall": "Fremde Skills vor dem Installieren prüfen",
+     "ids": [
+      "skillspector"
+     ]
+    },
+    {
+     "fall": "Code beim Schreiben absichern",
+     "ids": [
+      "security-guidance"
+     ]
+    },
+    {
+     "fall": "Passwörter",
+     "ids": [
+      "bitwarden",
+      "vaultwarden",
+      "onepassword"
+     ]
+    },
+    {
+     "fall": "Fernzugriff sicher",
+     "ids": [
+      "tailscale",
+      "twingate",
+      "wireguard",
+      "cloudflared"
+     ]
+    }
+   ]
   },
   {
    "id": "ki",
    "title": "KI und Verbrauch",
-   "master": "master-ki"
+   "master": "master-ki",
+   "wann": [
+    {
+     "fall": "Verbrauch messen und senken",
+     "ids": [
+      "codeburn",
+      "ponytail"
+     ]
+    },
+    {
+     "fall": "Lokale Modelle",
+     "ids": [
+      "ollama",
+      "lm-studio",
+      "open-webui"
+     ]
+    },
+    {
+     "fall": "Automatisieren",
+     "ids": [
+      "n8n",
+      "zapier",
+      "make",
+      "relay"
+     ]
+    },
+    {
+     "fall": "Gedächtnis",
+     "ids": [
+      "claude-mem",
+      "obsidian"
+     ]
+    }
+   ]
   },
   {
    "id": "homelab",
    "title": "Homelab",
-   "master": "master-homelab"
+   "master": "master-homelab",
+   "wann": [
+    {
+     "fall": "Überwachen",
+     "ids": [
+      "uptime-kuma",
+      "beszel"
+     ]
+    },
+    {
+     "fall": "Eigene Cloud und Fotos",
+     "ids": [
+      "nextcloud",
+      "opencloud",
+      "immich",
+      "syncthing"
+     ]
+    },
+    {
+     "fall": "Zugriff von unterwegs",
+     "ids": [
+      "tailscale",
+      "twingate",
+      "wireguard",
+      "cloudflared",
+      "frp",
+      "netbird"
+     ]
+    },
+    {
+     "fall": "Server und Container",
+     "ids": [
+      "proxmox",
+      "docker",
+      "coolify",
+      "komodo"
+     ]
+    },
+    {
+     "fall": "Werbung und DNS",
+     "ids": [
+      "pi-hole"
+     ]
+    }
+   ]
   },
   {
    "id": "video",
    "title": "Video, Bild und Ton",
-   "master": "master-video"
+   "master": "master-video",
+   "wann": [
+    {
+     "fall": "Bilder und Videos direkt in Claude erzeugen",
+     "ids": [
+      "openart",
+      "higgsfield",
+      "fal"
+     ]
+    },
+    {
+     "fall": "Kino- und KI-Video bei Anbietern",
+     "ids": [
+      "runway",
+      "kling",
+      "veo-flow",
+      "heygen",
+      "synthesia"
+     ]
+    },
+    {
+     "fall": "Video per Code oder Prompt schneiden",
+     "ids": [
+      "hyperframes",
+      "remotion"
+     ]
+    },
+    {
+     "fall": "Schnitt und Aufnahme",
+     "ids": [
+      "obs",
+      "descript",
+      "capcut",
+      "screen-studio",
+      "opus-clip",
+      "captions"
+     ]
+    },
+    {
+     "fall": "Stimme und Musik",
+     "ids": [
+      "elevenlabs",
+      "fish-audio",
+      "voicestudio",
+      "suno"
+     ]
+    },
+    {
+     "fall": "3D und Grafik",
+     "ids": [
+      "blender",
+      "midjourney",
+      "krea",
+      "lightroom"
+     ]
+    }
+   ]
   },
   {
    "id": "marketing",
    "title": "Marketing und Verkaufen",
-   "master": "master-marketing"
+   "master": "master-marketing",
+   "wann": [
+    {
+     "fall": "Texte, SEO, Wachstum",
+     "ids": [
+      "marketingskills",
+      "claude-seo",
+      "geo-seo",
+      "open-seo",
+      "gsc-mcp"
+     ]
+    },
+    {
+     "fall": "Posts planen",
+     "ids": [
+      "postiz",
+      "social-media-skills",
+      "buffer"
+     ]
+    },
+    {
+     "fall": "Zahlungen",
+     "ids": [
+      "stripe",
+      "paypal"
+     ]
+    },
+    {
+     "fall": "Mails",
+     "ids": [
+      "resend",
+      "listmonk"
+     ]
+    },
+    {
+     "fall": "Messen (nur mit Einwilligung)",
+     "ids": [
+      "posthog",
+      "clarity",
+      "google-analytics"
+     ]
+    }
+   ]
   },
   {
    "id": "wissen",
    "title": "Büro und Wissen",
-   "master": "master-wissen"
+   "master": "master-wissen",
+   "wann": [
+    {
+     "fall": "Unterlagen lernen",
+     "ids": [
+      "notebooklm"
+     ]
+    },
+    {
+     "fall": "PDF und Dokumente",
+     "ids": [
+      "stirling-pdf",
+      "anthropic-skills",
+      "docmost"
+     ]
+    },
+    {
+     "fall": "Notizen und zweites Gedächtnis",
+     "ids": [
+      "obsidian",
+      "readwise",
+      "notion"
+     ]
+    },
+    {
+     "fall": "Aufgaben und Termine",
+     "ids": [
+      "vikunja",
+      "linear",
+      "cal-com",
+      "motion"
+     ]
+    },
+    {
+     "fall": "Recherche",
+     "ids": [
+      "agent-reach",
+      "last30days",
+      "firecrawl",
+      "youtube-transcript"
+     ]
+    },
+    {
+     "fall": "Diktieren und Meetings",
+     "ids": [
+      "wispr-flow",
+      "granola"
+     ]
+    }
+   ]
   }
  ],
  "external": [
@@ -226,7 +582,7 @@
   {"id": "pixelfx", "name": "pixelfx", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "244 Pixel-Effekte für Browser-Spiele.", "files": [188], "note": "Nur für Spiele.", "url": "https://github.com/patch-gg/pixelfx", "license": "MIT", "repo_stand": "2026-11-13"},
   {"id": "superdesign", "name": "SuperDesign", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Stil-Prompts zum Kopieren.", "files": [187], "note": "Eigene Lizenz mit AGPL-Teilen, nur Ideen übernehmen.", "url": "https://github.com/superdesigndev/superdesign", "license": "eigene Lizenz", "repo_stand": "2026-06-29"},
   {"id": "lukew-mcp", "name": "LukeW MCP", "kind": "connector", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Gestaltungsrat aus den Texten von Luke Wroblewski.", "files": [189], "note": "Adresse nur aus dem Video, Betreiber nicht geprüft.", "url": "https://lukew.com/MCP", "license": "Anbieter (proprietär oder nicht geprüft)"},
-  {"id": "neuform", "name": "Neuform", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Sammlung von Stilen als DESIGN.md.", "files": [187], "note": "Adresse war im Video nicht lesbar.", "license": "unbekannt"},
+  {"id": "neuform", "name": "Neuform", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Sammlung von Stilen als DESIGN.md.", "files": [187], "note": "Adresse war im Video nicht lesbar. Kein offizieller Link gefunden.", "license": "unbekannt"},
   {"id": "efferd", "name": "Efferd", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Fertige React-Blöcke als Vorbild für Login und Dashboard.", "files": [187], "url": "https://efferd.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
   {"id": "lovable", "name": "Lovable", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "App-Baukasten: aus Text wird eine Web-App.", "files": [98], "url": "https://lovable.dev", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install lovable@claude-plugins-official"},
   {"id": "v0", "name": "v0", "kind": "app", "topic": "website", "verdict": "bedarf", "cost": "teils gratis", "desc": "Oberflächen aus Text erzeugen.", "files": [98], "url": "https://v0.app", "license": "Anbieter (proprietär oder nicht geprüft)"},
@@ -263,7 +619,7 @@
   {"id": "upstash", "name": "Upstash", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Zwischenspeicher und Rate-Limits.", "files": [114], "url": "https://upstash.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
   {"id": "pinecone", "name": "Pinecone", "kind": "app", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Suche über eigene Texte (Vektoren).", "files": [114], "url": "https://www.pinecone.io", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install pinecone@claude-plugins-official"},
   {"id": "sentry", "name": "Sentry", "kind": "app", "topic": "entwicklung", "verdict": "nein", "cost": "teils gratis", "desc": "Abstürze melden.", "files": [114], "note": "Nexus hat eine eigene Fehlerzentrale.", "url": "https://sentry.io", "license": "Anbieter (proprietär oder nicht geprüft)", "install": "/plugin install sentry@claude-plugins-official"},
-  {"id": "productbridge", "name": "ProductBridge", "kind": "app", "topic": "entwicklung", "verdict": "nein", "cost": "teils gratis", "desc": "Wünsche der Nutzer sammeln.", "files": [114], "note": "Nexus hat Rückmeldungen schon eingebaut; Anbieterseite nicht geprüft.", "license": "unbekannt"},
+  {"id": "productbridge", "name": "ProductBridge", "kind": "app", "topic": "entwicklung", "verdict": "nein", "cost": "teils gratis", "desc": "Wünsche der Nutzer sammeln.", "files": [114], "note": "Nexus hat Rückmeldungen schon eingebaut; Anbieterseite nicht geprüft. Kein offizieller Link gefunden.", "license": "unbekannt"},
   {"id": "stripe", "name": "Stripe", "kind": "connector", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "Zahlungen, Abos und Rechnungen.", "files": [114, 211], "note": "Erst im Testmodus. Unter 18 nur mit Eltern.", "url": "https://github.com/stripe/ai", "license": "MIT", "repo_stand": "2026-12-22", "install": "/plugin install stripe@claude-plugins-official"},
   {"id": "paypal", "name": "PayPal", "kind": "connector", "topic": "entwicklung", "verdict": "bedarf", "cost": "teils gratis", "desc": "PayPal-Zahlungen.", "files": [211], "url": "https://github.com/paypal/agent-toolkit", "license": "Apache-2.0", "repo_stand": "2026-09-01", "install": "/plugin install paypal@claude-plugins-official"},
   {"id": "shopify", "name": "Shopify", "kind": "plugin", "topic": "entwicklung", "verdict": "nein", "cost": "bezahlt", "desc": "Online-Shop.", "files": [211], "note": "Nur mit eigenem Shop.", "url": "https://github.com/Shopify/Shopify-AI-Toolkit", "license": "MIT", "repo_stand": "2026-12-17", "install": "/plugin install shopify-ai-toolkit@claude-plugins-official"},
@@ -383,7 +739,7 @@
   {"id": "hormozi-audit", "name": "Hormozi Offer Audit", "kind": "skill", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Angebot und Preisseite prüfen.", "files": [205, 211], "note": "Ob es das Gemeinte ist, ist unklar.", "url": "https://github.com/johnericforte/claude-skill-hormozi-offer-audit", "license": "MIT", "repo_stand": "2026-05-13"},
   {"id": "wondel-skills", "name": "Wondel Skills", "kind": "plugin", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Skills nach Business-Büchern.", "files": [211], "note": "Einzelne auswählen.", "url": "https://github.com/wondelai/skills", "license": "MIT", "repo_stand": "2026-12-19"},
   {"id": "sellbird", "name": "Sellbird", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "gratis", "desc": "Sucht Firmen und schreibt Kalt-Mails.", "files": [181], "note": "Werbemails ohne Einwilligung sind in Deutschland unzulässig.", "url": "https://github.com/ethanplusai/sellbird", "license": "AGPL-3.0", "repo_stand": "2026-12-23"},
-  {"id": "stanley", "name": "Stanley", "kind": "app", "topic": "marketing", "verdict": "bedarf", "cost": "teils gratis", "desc": "Marketing-Werkzeug aus dem Bild.", "files": [98], "note": "Original nicht eindeutig.", "license": "unbekannt"},
+  {"id": "stanley", "name": "Stanley", "kind": "app", "topic": "marketing", "verdict": "bedarf", "cost": "teils gratis", "desc": "Marketing-Werkzeug aus dem Bild.", "files": [98], "note": "Original nicht eindeutig.", "license": "unbekannt", "url": "https://stan.store/blog/stanley/"},
   {"id": "anthropic-skills", "name": "Anthropic Skills", "kind": "plugin", "topic": "wissen", "verdict": "da", "cost": "gratis", "desc": "Word, Excel, PowerPoint, PDF.", "files": [208], "note": "In claude.ai eingebaut. Lizenz je Ordner.", "url": "https://github.com/anthropics/skills", "license": "keine Lizenz erkannt", "repo_stand": "2026-12-22"},
   {"id": "knowledge-work", "name": "Knowledge Work Plugins", "kind": "plugin", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Anthropic-Plugins für Büro, Recht, Finanzen, Vertrieb.", "files": [211], "note": "Nur die Bereiche, die gebraucht werden.", "url": "https://github.com/anthropics/knowledge-work-plugins", "license": "Apache-2.0", "repo_stand": "2026-12-18"},
   {"id": "zapier", "name": "Zapier", "kind": "connector", "topic": "wissen", "verdict": "bedarf", "cost": "teils gratis", "desc": "Viele Apps verbinden.", "files": [208], "note": "Nur wenn ein direkter Connector fehlt.", "url": "https://github.com/zapier/mcp", "license": "MIT", "repo_stand": "2026-12-18", "install": "/plugin install zapier@claude-plugins-official"},
@@ -417,7 +773,34 @@
   {"id": "readwise", "name": "Readwise", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "bezahlt", "desc": "Markierungen wiederholen.", "files": [98], "url": "https://readwise.io", "license": "Anbieter (proprietär oder nicht geprüft)"},
   {"id": "cleanshot", "name": "CleanShot X", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "bezahlt", "desc": "Screenshots am Mac.", "files": [98], "url": "https://cleanshot.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
   {"id": "setapp", "name": "Setapp", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "bezahlt", "desc": "App-Abo für den Mac.", "files": [98], "url": "https://setapp.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
-  {"id": "ai-courses", "name": "Kostenlose KI-Kurse", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Lernkurse zu KI.", "files": [140, 159], "url": "https://anthropic.skilljar.com", "license": "Anbieter (proprietär oder nicht geprüft)"}
+  {"id": "ai-courses", "name": "Kostenlose KI-Kurse", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Lernkurse zu KI.", "files": [140, 159], "url": "https://anthropic.skilljar.com", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "dropbox", "name": "Dropbox", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "teils gratis", "desc": "Dateien in der Cloud speichern und teilen.", "files": [50], "url": "https://www.dropbox.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Nextcloud."},
+  {"id": "otter-ai", "name": "Otter.ai", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Meetings mitschreiben und zusammenfassen.", "files": [120], "url": "https://otter.ai", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Granola."},
+  {"id": "loom", "name": "Loom", "kind": "app", "topic": "video", "verdict": "nein", "cost": "teils gratis", "desc": "Bildschirm aufnehmen und per Link teilen.", "files": [67], "url": "https://www.loom.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch OBS Studio."},
+  {"id": "typeform", "name": "Typeform", "kind": "app", "topic": "website", "verdict": "nein", "cost": "teils gratis", "desc": "Formulare und Umfragen.", "files": [101], "url": "https://www.typeform.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Google Forms."},
+  {"id": "mixpanel", "name": "Mixpanel", "kind": "app", "topic": "website", "verdict": "nein", "cost": "teils gratis", "desc": "Nutzung einer App messen.", "files": [27], "url": "https://mixpanel.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch PostHog."},
+  {"id": "airtable", "name": "Airtable", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Datenbank mit Tabellenoberfläche.", "files": [118], "url": "https://www.airtable.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Baserow."},
+  {"id": "calendly", "name": "Calendly", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Termine buchen lassen.", "files": [63], "url": "https://calendly.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Cal.com."},
+  {"id": "mailchimp", "name": "Mailchimp", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "teils gratis", "desc": "Newsletter verschicken.", "files": [84], "url": "https://mailchimp.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Listmonk."},
+  {"id": "intercom", "name": "Intercom", "kind": "app", "topic": "marketing", "verdict": "nein", "cost": "bezahlt", "desc": "Support-Chat für Kunden.", "files": [112], "url": "https://www.intercom.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Chatwoot."},
+  {"id": "teamviewer", "name": "TeamViewer", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "teils gratis", "desc": "Fernzugriff auf andere Rechner.", "files": [46], "url": "https://www.teamviewer.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Apache Guacamole."},
+  {"id": "uptimerobot", "name": "UptimeRobot", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "teils gratis", "desc": "Prüft, ob Websites erreichbar sind.", "files": [25], "url": "https://uptimerobot.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Uptime Kuma."},
+  {"id": "pingdom", "name": "Pingdom", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "bezahlt", "desc": "Website-Überwachung.", "files": [25], "url": "https://www.pingdom.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Uptime Kuma."},
+  {"id": "adobe-acrobat", "name": "Adobe Acrobat", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "PDFs bearbeiten und signieren.", "files": [42], "url": "https://www.adobe.com/acrobat.html", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Stirling PDF."},
+  {"id": "deepl", "name": "DeepL", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Sehr gute Übersetzungen.", "files": [38], "url": "https://www.deepl.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch LibreTranslate (laut Video deutlich schwächer)."},
+  {"id": "todoist", "name": "Todoist", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Aufgabenliste.", "files": [11], "url": "https://todoist.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Vikunja."},
+  {"id": "miro", "name": "Miro", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "teils gratis", "desc": "Online-Whiteboard.", "files": [117], "url": "https://miro.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Excalidraw."},
+  {"id": "lastpass", "name": "LastPass", "kind": "app", "topic": "sicherheit", "verdict": "nein", "cost": "teils gratis", "desc": "Passwortmanager.", "files": [33], "url": "https://www.lastpass.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Vaultwarden."},
+  {"id": "ynab", "name": "YNAB", "kind": "app", "topic": "wissen", "verdict": "nein", "cost": "bezahlt", "desc": "Haushaltsbudget planen.", "files": [31], "url": "https://www.ynab.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Actual Budget."},
+  {"id": "termius", "name": "Termius", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "teils gratis", "desc": "SSH-Programm für Handy und PC.", "files": [7], "url": "https://termius.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Termphin."},
+  {"id": "grafana", "name": "Grafana", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "teils gratis", "desc": "Messwerte in Dashboards zeigen.", "files": [6], "url": "https://github.com/grafana/grafana", "license": "AGPL-3.0", "note": "Im Video ersetzt durch Beszel."},
+  {"id": "portainer", "name": "Portainer", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "teils gratis", "desc": "Docker-Container verwalten.", "files": [70], "url": "https://github.com/portainer/portainer", "license": "Zlib", "note": "Im Video ersetzt durch Komodo."},
+  {"id": "hue-bridge", "name": "Philips Hue Bridge", "kind": "app", "topic": "homelab", "verdict": "nein", "cost": "bezahlt", "desc": "Zentrale für Hue-Lampen.", "files": [46], "url": "https://www.philips-hue.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Im Video ersetzt durch Zigbee2MQTT."},
+  {"id": "proxmox", "name": "Proxmox VE", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Virtuelle Maschinen und Container auf einem Server.", "files": [34, 194, 198], "url": "https://www.proxmox.com", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Lohnt erst mit eigenem Homelab-Server."},
+  {"id": "docker", "name": "Docker", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "teils gratis", "desc": "Programme als Container starten; Grundlage vieler Homelab-Dienste.", "files": [19, 100], "url": "https://github.com/moby/moby", "license": "Apache-2.0"},
+  {"id": "blender", "name": "Blender", "kind": "app", "topic": "video", "verdict": "bedarf", "cost": "gratis", "desc": "3D-Modelle, Animationen und Renderings.", "files": [163], "url": "https://github.com/blender/blender", "license": "GPL-3.0", "note": "Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern."},
+  {"id": "icloud", "name": "iCloud+", "kind": "app", "topic": "wissen", "verdict": "bedarf", "cost": "bezahlt", "desc": "Apple-Speicher für Fotos und Dateien.", "files": [98, 145], "url": "https://www.apple.com/icloud/", "license": "Anbieter (proprietär oder nicht geprüft)"},
+  {"id": "mapplebox", "name": "MappleBox", "kind": "app", "topic": "homelab", "verdict": "bedarf", "cost": "gratis", "desc": "Anleitungsseite mit Schritt-für-Schritt-Guides fürs Homelab.", "files": [15, 119], "url": "https://mapplebox.de", "license": "Anbieter (proprietär oder nicht geprüft)", "note": "Adresse nur aus dem Video."}
  ],
  "leftOut": [
   {"name": "abliterated-Modell", "files": [164], "why": "Sicherungen des Modells wurden entfernt."},

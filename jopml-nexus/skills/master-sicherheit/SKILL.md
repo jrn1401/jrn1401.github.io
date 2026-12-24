@@ -57,12 +57,31 @@ Kein Ersatz für ein Sicherheitsaudit oder Rechtsberatung.
 ## 13. Pflege
 Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
-## 14. Werkzeuge zu diesem Thema
-Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+## 14. Wann welches Werkzeug
+
+Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
+
+- **Fremde Skills vor dem Installieren prüfen:** SkillSpector (lohnt sich, gratis)
+- **Code beim Schreiben absichern:** Security Guidance (lohnt sich, gratis)
+- **Passwörter:** Bitwarden (bei bedarf, teils gratis); Vaultwarden (lohnt sich, gratis); 1Password (nicht nötig, bezahlt)
+- **Fernzugriff sicher:** Tailscale (schon da, teils gratis); Twingate (bei bedarf, teils gratis); WireGuard (bei bedarf, gratis); Cloudflare Tunnel (bei bedarf, teils gratis)
+
+## 15. Alle Quellen und Server
+
+Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+
+### Plugins
 
 - Security Guidance (Plugin, lohnt sich, gratis): Warnt beim Programmieren vor Sicherheitslücken. Von Anthropic. Prüft nach Antworten mit, das kostet Verbrauch. https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance Lizenz: Apache-2.0.
+
+### Apps und Dienste
+
 - SkillSpector (App, lohnt sich, gratis): Bewertet fremde Skills vor dem Installieren von 0 bis 100. Ersetzt das Lesen nicht. https://github.com/NVIDIA/SkillSpector Lizenz: Apache-2.0.
 - Vaultwarden (App, lohnt sich, gratis): Eigener Passwort-Tresor für die Bitwarden-Apps. Nur mit HTTPS und geprüftem Backup. https://github.com/dani-garcia/vaultwarden Lizenz: AGPL-3.0.
 - Bitwarden (App, bei bedarf, teils gratis): Passwort-Manager. https://bitwarden.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 
-Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-sicherheit@jopml`.
+Nicht nötig oder ersetzt: 1Password, LastPass.
+
+Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
+
+Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-sicherheit@jopml`.

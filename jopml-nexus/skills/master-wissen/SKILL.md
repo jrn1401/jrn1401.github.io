@@ -57,14 +57,36 @@ Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
 ## 13. Pflege
 Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
-## 14. Werkzeuge zu diesem Thema
-Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https://jrn1401.github.io/jopml-nexus/#/erweitern
+## 14. Wann welches Werkzeug
+
+Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
+
+- **Unterlagen lernen:** NotebookLM (lohnt sich, gratis)
+- **PDF und Dokumente:** Stirling PDF (lohnt sich, gratis); Anthropic Skills (schon da, gratis); Docmost (bei bedarf, gratis)
+- **Notizen und zweites Gedächtnis:** Obsidian (bei bedarf, gratis); Readwise (bei bedarf, bezahlt); Notion (nicht nötig, teils gratis)
+- **Aufgaben und Termine:** Vikunja (bei bedarf, gratis); Linear (nicht nötig, teils gratis); Cal.diy (Cal.com) (bei bedarf, gratis); Motion (bei bedarf, bezahlt)
+- **Recherche:** Agent Reach (bei bedarf, gratis); Last 30 Days (bei bedarf, gratis); Firecrawl (bei bedarf, teils gratis); YouTube Transcripts (bei bedarf, gratis)
+- **Diktieren und Meetings:** Wispr Flow (bei bedarf, teils gratis); Granola (bei bedarf, teils gratis)
+
+## 15. Alle Quellen und Server
+
+Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+
+### Plugins
+
+- Anthropic Skills (Plugin, schon da, gratis): Word, Excel, PowerPoint, PDF. In claude.ai eingebaut. Lizenz je Ordner. https://github.com/anthropics/skills Lizenz: keine Lizenz erkannt.
+- Knowledge Work Plugins (Plugin, bei bedarf, gratis): Anthropic-Plugins für Büro, Recht, Finanzen, Vertrieb. Nur die Bereiche, die gebraucht werden. https://github.com/anthropics/knowledge-work-plugins Lizenz: Apache-2.0.
+
+### Connectoren und Server
+
+- Google Workspace (Connector, schon da, teils gratis): Gmail, Kalender, Docs und Drive. Connectoren in claude.ai. https://workspace.google.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Zapier (Connector, bei bedarf, teils gratis): Viele Apps verbinden. Nur wenn ein direkter Connector fehlt. https://github.com/zapier/mcp Lizenz: MIT.
+
+### Apps und Dienste
 
 - n8n (App, lohnt sich, gratis): Automatisierungen selbst hosten. Eigene Lizenz. https://github.com/n8n-io/n8n Lizenz: eigene Lizenz.
 - NotebookLM (App, lohnt sich, gratis): Aus Unterlagen Zusammenfassungen und Podcasts machen. https://notebooklm.google Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Stirling PDF (App, lohnt sich, gratis): PDF zusammenfügen, komprimieren, unterschreiben, lokal. Eigene Lizenz. https://github.com/Stirling-Tools/Stirling-PDF Lizenz: eigene Lizenz.
-- Knowledge Work Plugins (Plugin, bei bedarf, gratis): Anthropic-Plugins für Büro, Recht, Finanzen, Vertrieb. Nur die Bereiche, die gebraucht werden. https://github.com/anthropics/knowledge-work-plugins Lizenz: Apache-2.0.
-- Zapier (Connector, bei bedarf, teils gratis): Viele Apps verbinden. Nur wenn ein direkter Connector fehlt. https://github.com/zapier/mcp Lizenz: MIT.
 - Actual Budget (App, bei bedarf, gratis): Haushaltsbuch statt YNAB. https://github.com/actualbudget/actual Lizenz: MIT.
 - Baserow (App, bei bedarf, gratis): Datenbank wie Airtable. Eigene Lizenz. https://github.com/baserow/baserow Lizenz: eigene Lizenz.
 - Cal.diy (Cal.com) (App, bei bedarf, gratis): Termine buchen lassen. https://github.com/calcom/cal.diy Lizenz: MIT.
@@ -73,6 +95,7 @@ Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https:
 - Google Forms (App, bei bedarf, gratis): Formulare. https://forms.google.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Granola (App, bei bedarf, teils gratis): Meeting-Notizen. Vorher alle fragen. https://www.granola.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Gumloop (App, bei bedarf, teils gratis): KI-Abläufe zum Klicken. https://www.gumloop.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- iCloud+ (App, bei bedarf, bezahlt): Apple-Speicher für Fotos und Dateien. https://www.apple.com/icloud/ Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Kostenlose KI-Kurse (App, bei bedarf, gratis): Lernkurse zu KI. https://anthropic.skilljar.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - LibreTranslate (App, bei bedarf, gratis): Eigener Übersetzer. Schwächer als DeepL. https://github.com/LibreTranslate/LibreTranslate Lizenz: AGPL-3.0.
 - Lindy (App, bei bedarf, teils gratis): KI-Assistenten für Büroaufgaben. https://www.lindy.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
@@ -86,4 +109,8 @@ Stand 2026-12-23. Fremde Werkzeuge, nur verlinkt. Alles andere zum Thema: https:
 - Vikunja (App, bei bedarf, gratis): Aufgabenlisten statt Todoist. https://github.com/go-vikunja/vikunja Lizenz: AGPL-3.0.
 - Wispr Flow (App, bei bedarf, teils gratis): Diktieren in jede App. https://wisprflow.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 
-Alles in einem Schritt (Claude Code): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-wissen@jopml`.
+Nicht nötig oder ersetzt: Adobe Acrobat, Airtable, Calendly, DeepL, Fireflies, Linear, Miro, Notion, Otter.ai, Setapp, Slack, Superhuman, Things 3, Todoist, YNAB.
+
+Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
+
+Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-wissen@jopml`.
