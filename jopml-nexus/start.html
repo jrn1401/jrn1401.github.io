@@ -24,11 +24,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JOPML Nexus","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS, Windows","url":"https://jrn1401.github.io/jopml-nexus/","description":"Kostenlose KI-Hilfe: Chat, Projekte und Aufgaben, Website-Baukasten, eigene Dateien, verbundene KIs, Rechtsvorlagen.","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":["Ein Chat mit Cloud-KI, KI-Netz oder eigenem PC","Claude, ChatGPT und Gemini verbinden","Projekte, Module, Aufgaben und Kalender","Website-Baukasten mit Impressum und Datenschutz","Eigene Dateien auf dem eigenen PC (Meine Cloud)","Teilen per Link mit eigener Übersicht","Recht & Formulare: Muttizettel, Foto-Einwilligung, Impressum","Handy-App mit Push-Benachrichtigungen"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was kostet JOPML Nexus?","acceptedAnswer":{"@type":"Answer","text":"Nichts. Die Nutzung ist kostenlos. Für KI gibt es ein Tageslimit; mit eigenem KI-Schlüssel entfällt es."}},{"@type":"Question","name":"Brauche ich ein Konto?","acceptedAnswer":{"@type":"Answer","text":"Du kannst ohne Konto als Gast 7 Tage ausprobieren. Mit Google-Anmeldung bleiben deine Daten dauerhaft."}},{"@type":"Question","name":"Wo liegen meine Daten?","acceptedAnswer":{"@type":"Answer","text":"In einer Datenbank im Rechenzentrum Frankfurt am Main. Jede Person sieht nur ihre eigenen Daten, API-Schlüssel liegen verschlüsselt."}},{"@type":"Question","name":"Kann ich damit eine Website erstellen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Der Website-Baukasten erstellt per Formular oder KI eine fertige Seite mit Impressum und Datenschutz, die du herunterladen oder online stellen kannst."}}]}]}</script>
   <link rel="stylesheet" href="start.css">
-  <link rel="stylesheet" href="demo.css">
 </head>
 <body>
 <nav aria-label="Hauptmenü"><div class="w"><a class="b" href="#top"><img src="icons/icon.svg" alt="" width="30" height="30"><span>JOPML <b>Nexus</b></span></a>
-  <div class="links"><a href="#aufbau">So geht's</a><a href="#moeglich">Möglichkeiten</a><a href="#verbinden">Verbinden</a><a href="#vorlagen">Vorlagen</a><a href="#vergleich">Vergleich</a><a href="#abo">Abos</a><a href="#faq">Fragen</a></div>
+  <div class="links"><a href="#aufbau">So geht's</a><a href="#probieren">Ausprobieren</a><a href="#werkstatt">Werkstatt</a><a href="#moeglich">Möglichkeiten</a><a href="#verbinden">Verbinden</a><a href="#vorlagen">Vorlagen</a><a href="#vergleich">Vergleich</a><a href="#abo">Abos</a><a href="#faq">Fragen</a></div>
   <a class="btn g sm" href="./">Anmelden</a></div><i class="bar" aria-hidden="true"></i></nav>
 
 <main id="top">
@@ -36,8 +35,8 @@
   <picture class="art"><source srcset="img/start/hero-light-s.webp" media="(prefers-color-scheme: light) and (max-width: 800px)"><source srcset="img/start/hero-light.webp" media="(prefers-color-scheme: light)"><source srcset="img/start/hero-dark-s.webp" media="(max-width: 800px)"><img src="img/start/hero-dark.webp" alt="" width="2200" height="1240" fetchpriority="high"></picture>
   <div class="w hero-text">
     <h1>Eine KI fängt an. <span>Die nächste macht weiter.</span></h1>
-    <p class="lead">JOPML Nexus verbindet Claude, ChatGPT, Gemini und deine eigene KI. Ein Stand für alle, dazu Projekte, Websites, Zeichnungen und deine Dateien an einem Ort.</p>
-    <div class="cta"><a class="btn" href="./">Kostenlos starten</a><a class="btn g" href="#aufbau">So funktioniert es</a></div>
+    <p class="lead">Alles für die Arbeit mit KI und fürs Vibe-Coding an einem Ort. Zeichne oder sprich deine Idee ein, deine KIs arbeiten am selben Stand weiter, ohne langes Suchen und Einrichten.</p>
+    <div class="cta"><a class="btn" href="./">Kostenlos starten</a><a class="btn g" href="#probieren">Gleich ausprobieren</a></div>
     <p class="note">Kostenlos, ohne Tracking, Daten in Frankfurt. Als Gast brauchst du kein Konto.</p>
   </div>
   <div class="w"><div class="stage"><div class="window"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span>JOPML Nexus · Beispieldaten</span></div><picture><source srcset="img/start/chatpc-light.webp" media="(prefers-color-scheme: light)"><img src="img/start/chatpc-dark.webp" alt="Nexus am PC: Eingabefeld, Werkzeuge und deine Projekte" width="1600" height="1000"></picture></div></div></div>
@@ -49,7 +48,8 @@
 </div>
 
 <section id="wozu"><div class="w">
-  <p class="big" id="words">Du erklärst jeder KI alles von vorn. Ein Limit ist voll und die Arbeit steht. Dateien liegen irgendwo. Nexus hält deinen Stand zusammen, damit du einfach weitermachst.</p>
+  <p class="big" id="words">Tools, Skills, Baukästen und deine KIs an einem Ort. Ist eine KI am Limit, macht die nächste mit demselben Stand weiter. Du musst nicht erst herausfinden, was du installieren sollst.</p>
+  <ul class="all"><li class="rise"><b>Werkzeuge und Skills</b><span>234 Apps, Skills, Plugins und Verbindungen sind schon eingeordnet, dazu 37 eigene Skills. Du suchst nicht stundenlang selbst.</span></li><li class="rise"><b>Im Browser bauen</b><span>Websites, Zeichnungen, 3D und eigene Werkzeuge laufen ohne Installation. Du siehst sie sofort.</span></li><li class="rise"><b>Limit voll? Weiter geht’s</b><span>Nimm die nächste KI oder eine lokale KI. Die hat kein Nachrichtenlimit, braucht aber einen passenden PC.</span></li><li class="rise"><b>Alle auf demselben Stand</b><span>Aufträge, Entscheidungen, Code und offene Punkte liegen im Vault. Jede verbundene KI liest dort.</span></li><li class="rise"><b>Alles kontrollieren</b><span>Projekte ordnen, ansehen, teilen, veröffentlichen und im Blick behalten, von einer Stelle aus.</span></li><li class="rise hot"><b>Bessere Aufträge <em class="soon-tag" data-feature="auftrags-studio">Kommt bald</em></b><span>Das Auftrags-Studio macht aus einem kurzen Satz einen ausführlichen Auftrag mit Anforderungen und Skizzen. So brauchst du weniger Nachfragen und Nachrichten.</span><ol class="refine" aria-label="Beispiel"><li>„Seite für mein Café“</li><li>Anforderungen ergänzt</li><li>Skizze dazu</li><li>An deine KI</li></ol></li></ul>
   <div class="ba">
     <div class="seg" role="group" aria-label="Vergleich ansehen"><button type="button" data-ba="ohne" aria-pressed="false">Ohne Nexus</button><button type="button" data-ba="mit" aria-pressed="true">Mit Nexus</button></div>
     <ul class="ba-list" data-show="mit" aria-live="polite">
@@ -62,16 +62,38 @@
 </div></section>
 
 <section id="aufbau"><div class="w">
-  <h2>So geht's</h2>
-  <p class="sub">Vier Schritte. Die Einführung in der App begleitet dich und lässt sich jederzeit überspringen.</p>
+  <h2>Von der Idee zum Ergebnis</h2>
+  <p class="sub">So arbeitet Nexus wie eine Zentrale: Du gibst die Idee, deine KIs arbeiten sie nacheinander ab.</p>
   <div class="story">
-    <ol class="steps"><li class="step" data-step="0"><span class="num">1</span><h3>Anmelden oder als Gast starten</h3><p>Mit Google, mit E-Mail-Link oder sieben Tage ohne Konto. Du landest direkt im Chat und kannst lostippen.</p><div class="step-img"><picture><source srcset="img/start/chatpc-light.webp" media="(prefers-color-scheme: light)"><img src="img/start/chatpc-dark.webp" alt="Die Startseite von Nexus: ein Eingabefeld und Werkzeuge zum Antippen" width="1600" height="1000" loading="lazy" decoding="async"></picture></div></li><li class="step" data-step="1"><span class="num">2</span><h3>Deine KI verbinden</h3><p>Claude, ChatGPT oder Gemini bekommen deinen persönlichen Link. Die Seite „KI verbinden“ führt dich mit fertigem Text durch jeden Schritt.</p><div class="step-img"><img class="phone" src="img/start/verbinden.webp" alt="Die Seite „KI verbinden“ mit den Schritten" width="732" height="1120" loading="lazy" decoding="async"></div></li><li class="step" data-step="2"><span class="num">3</span><h3>Projekte anlegen</h3><p>Alles, was du vorhast, bekommt Aufgaben, Module, Dateien und auf Wunsch eine Website. Nichts trägst du doppelt ein.</p><div class="step-img"><picture><source srcset="img/start/projekte-light.webp" media="(prefers-color-scheme: light)"><img src="img/start/projekte-dark.webp" alt="Projektübersicht mit Beispielprojekten" width="1600" height="1000" loading="lazy" decoding="async"></picture></div></li><li class="step" data-step="3"><span class="num">4</span><h3>Weiterarbeiten, womit du willst</h3><p>Am nächsten Tag liest die nächste KI denselben Stand aus deinem Vault und macht an der offenen Stelle weiter.</p><div class="step-img"><picture><source srcset="img/start/aufgaben-light.webp" media="(prefers-color-scheme: light)"><img src="img/start/aufgaben-dark.webp" alt="Aufgabenliste mit Beispielaufgaben" width="1600" height="1000" loading="lazy" decoding="async"></picture></div></li></ol>
-    <div class="pin" aria-hidden="true"><div class="shot on" data-shot="0"><picture><source srcset="img/start/chatpc-light.webp" media="(prefers-color-scheme: light)"><img src="img/start/chatpc-dark.webp" alt="Die Startseite von Nexus: ein Eingabefeld und Werkzeuge zum Antippen" width="1600" height="1000" loading="lazy" decoding="async"></picture></div><div class="shot" data-shot="1"><img class="phone" src="img/start/verbinden.webp" alt="Die Seite „KI verbinden“ mit den Schritten" width="732" height="1120" loading="lazy" decoding="async"></div><div class="shot" data-shot="2"><picture><source srcset="img/start/projekte-light.webp" media="(prefers-color-scheme: light)"><img src="img/start/projekte-dark.webp" alt="Projektübersicht mit Beispielprojekten" width="1600" height="1000" loading="lazy" decoding="async"></picture></div><div class="shot" data-shot="3"><picture><source srcset="img/start/aufgaben-light.webp" media="(prefers-color-scheme: light)"><img src="img/start/aufgaben-dark.webp" alt="Aufgabenliste mit Beispielaufgaben" width="1600" height="1000" loading="lazy" decoding="async"></picture></div></div>
+    <ol class="steps"><li class="step" data-step="0"><span class="num">1</span><h3>Zeichnen oder einsprechen</h3><p>Mach im Drawing Studio eine Skizze oder sprich deine Idee ein. Aus Sprache wird Text.</p><div class="step-img"></div></li><li class="step" data-step="1"><span class="num">2</span><h3>Daraus wird ein Auftrag</h3><p>Nexus und die KI bringen deine Worte in Form, damit nichts verloren geht. Du kannst alles ändern.</p><div class="step-img"></div></li><li class="step" data-step="2"><span class="num">3</span><h3>In 3D ansehen</h3><p>Ein Knopf macht aus der Zeichnung eine Szene zum Drehen und Animieren. Exportieren geht als Bild, Video oder 3D-Datei.</p><div class="step-img"></div></li><li class="step" data-step="3"><span class="num">4</span><h3>An deine KI geben</h3><p>Such dir aus, wer weitermacht: Claude, ChatGPT, Gemini oder eine KI auf deinem PC. Jede kann das, was sie am besten kann.</p><div class="step-img"></div></li><li class="step" data-step="4"><span class="num">5</span><h3>Alles landet im Vault</h3><p>Jede KI legt ihr Ergebnis dort ab, die nächste liest es und macht weiter. Bei großen Aufgaben startet eine verbundene KI auch Helfer.</p><div class="step-img"></div></li><li class="step" data-step="5"><span class="num">6</span><h3>Unterwegs weitermachen</h3><p>Du gehst vom Schreibtisch weg und hast alles auf dem Handy: Projekte, Stand, Vault und Chat.</p><div class="step-img"></div></li></ol>
+    <div class="pin"><div class="shot on" data-shot="0"></div><div class="shot" data-shot="1"></div><div class="shot" data-shot="2"></div><div class="shot" data-shot="3"></div><div class="shot" data-shot="4"></div><div class="shot" data-shot="5"></div></div>
   </div>
-  <div class="split swap">
-    <div class="rise"><h3 class="h">Wenn ein Limit voll ist</h3><p>Du arbeitest mit Gemini und legst das Ergebnis in den Vault. Ist das Limit erreicht, liest Claude den Vault über deinen Link und macht weiter. Sind alle aufgebraucht, nimmst du den Nexus-Chat mit eigenem Tageslimit oder eine lokale KI auf deinem PC.</p><p class="note">Rechts läuft ein Beispiel. Unten kannst du weitere ansehen.</p></div>
-    <div id="demo" class="rise"></div>
+  <p class="note center">Die Szenen zeigen ein Beispiel.</p>
+</div></section>
+
+<section id="probieren"><div class="w">
+  <h2>Probier es gleich hier</h2>
+  <p class="sub">Ohne Konto. Alles läuft nur in deinem Browser, nichts wird gesendet.</p>
+  <div class="seg" role="group" aria-label="Was ausprobieren" id="play-tabs"></div>
+  <div id="play"><noscript>Zum Ausprobieren braucht die Seite JavaScript.</noscript></div>
+</div></section>
+
+<section id="werkstatt"><div class="w">
+  <h2>Deine Projekte sind eine Werkstatt</h2>
+  <p class="sub">Bauen, ansehen, ändern und teilen an einem Ort. Du sagst in einem Satz, was passieren soll.</p>
+  <div class="split">
+    <ul class="feat">
+      <li class="rise"><b>Website-Baukasten mit Vorschau</b><span>Für Handy, Tablet und PC, bevor etwas online geht.</span></li>
+      <li class="rise"><b>Eigene Flächen</b><span>Beschreibe ein Werkzeug, etwa ein DJ-Pult, und nutze es im Projekt.</span></li>
+      <li class="rise"><b>Vorschau und Testen im Projekt <em class="soon-tag" data-feature="vorschau">Kommt bald</em></b><span>Deine App ansehen, ohne sie zu installieren.</span></li>
+      <li class="rise"><b>Teilen per Link</b><span>Andere machen mit, auch ohne Anmeldung.</span></li>
+      <li class="rise"><b>Eigene API-Schlüssel</b><span>Neue KIs und Dienste anschließen, ohne an Nexus zu zahlen. Schlüssel liegen verschlüsselt.</span></li>
+      <li class="rise"><b>Im Blick behalten</b><span>Websites, Dienste und Geräte mit ihrem Stand.</span></li>
+      <li class="rise"><b>Lokale KI mit einem Klick <em class="soon-tag" data-feature="lokal-ki">Kommt bald</em></b><span>Der Nexus-Launcher richtet passende Modelle auf deinem PC ein.</span></li>
+    </ul>
+    <div id="workshop" class="rise"></div>
   </div>
+  <figure class="shotwide rise"><img src="img/start/flaeche-dj.webp" alt="Aufnahme aus Nexus: ein selbst beschriebenes DJ-Pult mit zwei Decks als Fläche im Projekt" width="1100" height="820" loading="lazy" decoding="async"><figcaption>Eine eigene Fläche in Nexus: zwei Decks, Regler und Pads.</figcaption></figure>
 </div></section>
 
 <section id="moeglich"><div class="w">
