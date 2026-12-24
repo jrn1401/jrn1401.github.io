@@ -113,4 +113,4 @@ Nicht nötig oder ersetzt: Astryx, Mixpanel, Typeform.
 
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
-Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-website@jopml`.
+Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-website@jopml`.

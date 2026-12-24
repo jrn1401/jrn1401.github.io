@@ -84,4 +84,4 @@ Nicht nötig oder ersetzt: 1Password, LastPass.
 
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
-Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-sicherheit@jopml`.
+Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-sicherheit@jopml`.

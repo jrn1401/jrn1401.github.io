@@ -110,4 +110,4 @@ Nicht nötig oder ersetzt: 100+ Subagents, ECC (großes Setup-Paket), ProductBri
 
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
-Als Paket in Claude Code (nur mit Zugriff auf das private Repo): `/plugin marketplace add jrn1401/jopml-nexus`, dann `/plugin install master-entwicklung@jopml`.
+Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-entwicklung@jopml`.
