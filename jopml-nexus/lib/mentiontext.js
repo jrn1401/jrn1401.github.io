@@ -1,0 +1,1 @@
+export const MENTION_LINE=/^\s*(?:[-*]\s+)?(?:(?:danach|dann)\s+)?@(claude|chatgpt|gpt|openai|gemini|grok|deepseek|mistral|meta|perplexity|ollama|meinpc|pc|auto|automatisch)\b\s*[:,]?\s+\S/im,hasMention=t=>MENTION_LINE.test(String(t||""));
