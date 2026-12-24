@@ -1,0 +1,1 @@
+import{h as e}from"../lib/ui.js";import{launcherCard as r}from"./public.js";export default async function i(){return e("div",e("div.page-head",e("div",e("h1","Weitere Apps von uns"),e("p","Unsere anderen Programme. Du brauchst sie nicht, um Nexus zu nutzen."))),e("div",{style:{maxWidth:"720px"}},r()))}
