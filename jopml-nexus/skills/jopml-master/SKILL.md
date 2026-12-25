@@ -67,7 +67,8 @@ Nur das Nötigste. Für Einzelheiten den Themen-Master dazunehmen.
 
 ### Website und Design: `master-website`
 
-- Neue Seite oder App gestalten: UI UX Pro Max
+- Oberfläche prüfen: Web Design Guidelines (Vercel)
+- Neue Seite oder App gestalten: Frontend Design (Anthropic)
 - KI-Look finden und beheben: Unslop
 - Fertige Bausteine und Vorlagen holen: 21st.dev Magic
 - Animationen und Effekte: Hairline
@@ -76,6 +77,8 @@ Nur das Nötigste. Für Einzelheiten den Themen-Master dazunehmen.
 
 ### Programmieren: `master-entwicklung`
 
+- Eigenen MCP-Server bauen: MCP Builder (Anthropic)
+- Web-App testen: Webapp Testing (Anthropic)
 - Große Aufgabe erst planen: Superpowers
 - Aktuelle Doku zu Bibliotheken: Context7
 - Roblox-Spiel bauen: Roblox Studio MCP
@@ -93,6 +96,7 @@ Nur das Nötigste. Für Einzelheiten den Themen-Master dazunehmen.
 
 ### KI und Verbrauch: `master-ki`
 
+- Skill suchen oder selbst bauen: Find Skills
 - Verbrauch messen und senken: CodeBurn
 - Lokale Modelle: Ollama
 - Automatisieren: n8n
@@ -125,6 +129,7 @@ Nur das Nötigste. Für Einzelheiten den Themen-Master dazunehmen.
 
 ### Büro und Wissen: `master-wissen`
 
+- Passenden Skill finden: Find Skills
 - Unterlagen lernen: NotebookLM
 - PDF und Dokumente: Stirling PDF
 - Notizen und zweites Gedächtnis: Obsidian

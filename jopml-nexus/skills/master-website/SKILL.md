@@ -61,8 +61,9 @@ Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/b
 
 Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
 
-- **Neue Seite oder App gestalten:** UI UX Pro Max (schon da, gratis); Taste (bei bedarf, gratis); SuperDesign (bei bedarf, teils gratis)
-- **KI-Look finden und beheben:** Unslop (lohnt sich, gratis); Impeccable (lohnt sich, gratis)
+- **Oberfläche prüfen:** Web Design Guidelines (Vercel) (lohnt sich, gratis)
+- **Neue Seite oder App gestalten:** Frontend Design (Anthropic) (lohnt sich, gratis); UI UX Pro Max (schon da, gratis); Taste (bei bedarf, gratis); SuperDesign (bei bedarf, teils gratis)
+- **KI-Look finden und beheben:** Unslop (lohnt sich, gratis); Impeccable (lohnt sich, gratis); Hallmark (bei bedarf, gratis)
 - **Fertige Bausteine und Vorlagen holen:** 21st.dev Magic (bei bedarf, teils gratis); Efferd (bei bedarf, teils gratis); Astryx (nicht nötig, gratis); Neuform (bei bedarf, teils gratis); SuperDesign (bei bedarf, teils gratis); LukeW MCP (bei bedarf, gratis)
 - **Animationen und Effekte:** Hairline (bei bedarf, gratis); pixelfx (bei bedarf, gratis); Jitter (bei bedarf, teils gratis)
 - **Entwerfen und zeichnen:** Figma (schon da, teils gratis); Penpot (bei bedarf, gratis); Excalidraw (schon da, gratis); Spline (bei bedarf, teils gratis)
@@ -74,10 +75,14 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 ### Skills
 
+- Frontend Design (Anthropic) (Skill, lohnt sich, gratis): Oberflächen mit eigener Handschrift statt KI-Einheitslook. Auf vier der fünf Bestenlisten. https://github.com/anthropics/skills/tree/main/skills/frontend-design Lizenz: Apache-2.0.
 - Unslop (Skill, lohnt sich, gratis): Listet KI-Muster auf und repariert sie in Durchgängen, auch bei reinem HTML und CSS. CC BY 4.0: bei Übernahme von Text den Urheber nennen. https://github.com/heydamir/unslop Lizenz: CC-BY-4.0.
+- Web Design Guidelines (Vercel) (Skill, lohnt sich, gratis): Prüft eine Oberfläche gegen über 100 Regeln zu Bedienung und Barrierefreiheit. Nur verlinkt. https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines Lizenz: keine Lizenzdatei erkannt.
 - Diagram Design (Skill, bei bedarf, gratis): Diagramme im Magazin-Look für Erklär-Grafiken. https://github.com/cathrynlavery/diagram-design Lizenz: MIT.
+- Frontend Slides (Skill, bei bedarf, gratis): Präsentationen als HTML-Seiten gestalten. https://github.com/zarazhangrui/frontend-slides Lizenz: MIT.
 - GSAP Skills (Skill, bei bedarf, gratis): Offizielle Anleitungen für Animationen mit der Bibliothek GSAP (Scroll, Zeitleisten). Von GreenSock. Die Bibliothek GSAP hat eigene Bedingungen, vorher lesen. https://github.com/greensock/gsap-skills Lizenz: MIT.
 - Hairline (Skill, bei bedarf, gratis): Linien-Animationen, die der Maus folgen, als eine HTML-Datei. https://github.com/lucasmarkes/hairline Lizenz: MIT.
+- Hallmark (Skill, bei bedarf, gratis): Regeln gegen generische KI-Seiten. Gleiches Ziel wie Unslop und Impeccable. https://github.com/Nutlope/hallmark Lizenz: MIT.
 - pixelfx (Skill, bei bedarf, gratis): 244 Pixel-Effekte für Browser-Spiele. Nur für Spiele. https://github.com/patch-gg/pixelfx Lizenz: MIT.
 - Skills von Emil Kowalski (Skill, bei bedarf, gratis): Regeln für gute Oberflächen und Bewegung im Detail. https://github.com/emilkowalski/skills Lizenz: MIT.
 - stack-diagram (Skill, bei bedarf, gratis): Macht aus einem Satz ein Architekturbild mit Logos. https://github.com/caru-ini/stack-diagram Lizenz: MIT.

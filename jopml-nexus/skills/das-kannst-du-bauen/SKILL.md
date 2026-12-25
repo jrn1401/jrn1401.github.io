@@ -20,6 +20,7 @@ Such das Vorhaben, lade nur die genannten Einträge (im Nexus-KI-Link: `read_wis
 | Spiel | Roblox-Spiel planen und bauen | skill-roblox-spiel, roblox-mit-ki |
 | Homelab | Dienste, Abos ersetzen, Fernzugriff, lokale Modelle | skill-master-homelab, homelab-start, abos-ersetzen |
 | Recht | Impressum, Datenschutz, Verkaufen, Barrierefreiheit, KI-Hinweise (keine Rechtsberatung) | skill-master-sicherheit, recht-impressum, recht-datenschutz |
+| Ein Skill fehlt | passenden fremden Skill finden, prüfen, erst nach Zustimmung installieren | funde-katalog (find-skills), skills-pruefen |
 | Sicherheit prüfen | KI-Code, fremde Skills | vibe-coding-sicherheit, skills-pruefen, skill-sicherheit |
 
 Fremde Werkzeuge mit GitHub-Link und Lizenz stehen im jeweiligen Sammel-Skill (skill-master-…) und in funde-katalog. Erst lesen, dann installieren, nur mit Zustimmung.

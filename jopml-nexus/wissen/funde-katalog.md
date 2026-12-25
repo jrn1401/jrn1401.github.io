@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-246 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+268 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -38,6 +38,10 @@ Sammel-Skill: `master-website`
 - Skills von Emil Kowalski (Skill, bei bedarf, gratis): Regeln für gute Oberflächen und Bewegung im Detail. https://github.com/emilkowalski/skills Lizenz: MIT.
 - Vercel Agent Skills (Skill, bei bedarf, gratis): Sammlung von Vercel, unter anderem Prüfregeln für Web-Oberflächen und React. Nur verlinkt. https://github.com/vercel-labs/agent-skills Lizenz: keine Lizenzdatei erkannt.
 - Stitch Skills (Skill, bei bedarf, gratis): Entwürfe mit Google Stitch in Code überführen. Braucht den Stitch-MCP-Server. https://github.com/google-labs-code/stitch-skills Lizenz: Apache-2.0.
+- Frontend Design (Anthropic) (Skill, lohnt sich, gratis): Oberflächen mit eigener Handschrift statt KI-Einheitslook. Auf vier der fünf Bestenlisten. https://github.com/anthropics/skills/tree/main/skills/frontend-design Lizenz: Apache-2.0.
+- Web Design Guidelines (Vercel) (Skill, lohnt sich, gratis): Prüft eine Oberfläche gegen über 100 Regeln zu Bedienung und Barrierefreiheit. Nur verlinkt. https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines Lizenz: keine Lizenzdatei erkannt.
+- Hallmark (Skill, bei bedarf, gratis): Regeln gegen generische KI-Seiten. Gleiches Ziel wie Unslop und Impeccable. https://github.com/Nutlope/hallmark Lizenz: MIT.
+- Frontend Slides (Skill, bei bedarf, gratis): Präsentationen als HTML-Seiten gestalten. https://github.com/zarazhangrui/frontend-slides Lizenz: MIT.
 
 ## Programmieren
 
@@ -79,6 +83,16 @@ Sammel-Skill: `master-entwicklung`
 - Cloudflare Skills (Skill, bei bedarf, gratis): Bauen und Veröffentlichen auf Cloudflare. https://github.com/cloudflare/skills Lizenz: Apache-2.0.
 - Expo Skills (Skill, bei bedarf, gratis): Handy-Apps mit Expo bauen und veröffentlichen. https://github.com/expo/skills Lizenz: MIT.
 - Playwright MCP (Connector, bei bedarf, gratis): Die KI bedient einen Browser und testet Webseiten. https://github.com/microsoft/playwright-mcp Lizenz: Apache-2.0.
+- Webapp Testing (Anthropic) (Skill, lohnt sich, gratis): Die KI testet eine Web-App im echten Browser. https://github.com/anthropics/skills/tree/main/skills/webapp-testing Lizenz: Apache-2.0.
+- MCP Builder (Anthropic) (Skill, bei bedarf, gratis): Eigene MCP-Server sauber bauen. https://github.com/anthropics/skills/tree/main/skills/mcp-builder Lizenz: Apache-2.0.
+- React Best Practices (Vercel) (Skill, bei bedarf, gratis): Regeln für schnelle React- und Next.js-Apps. Nur verlinkt. https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices Lizenz: keine Lizenzdatei erkannt.
+- Agent Skills von Addy Osmani (Skill, lohnt sich, gratis): Planen, Aufgaben schneiden, Schnittstellen, Oberflächen und Absichern als einzelne Arbeitsregeln. https://github.com/addyosmani/agent-skills Lizenz: MIT.
+- Skills von Matt Pocock (Skill, lohnt sich, gratis): Ausfragen bis der Plan steht (grill-me), Test zuerst, Fehlersuche, Übergabe an den nächsten Chat. https://github.com/mattpocock/skills Lizenz: MIT.
+- Planning with Files (Skill, bei bedarf, gratis): Plan und Fortschritt als Dateien, damit die Arbeit nach Abbruch weitergeht. Bringt Hooks mit, vor dem Installieren ansehen. https://github.com/OthmanAdi/planning-with-files Lizenz: MIT.
+- Agent Browser (Skill, bei bedarf, gratis): Browser per Kommandozeile für KI-Agenten. https://github.com/vercel-labs/agent-browser Lizenz: Apache-2.0.
+- Archify (Skill, bei bedarf, gratis): Aus Idee oder Code ein interaktives Diagramm oder eine Seite zur Erklärung. https://github.com/tt-a1i/archify Lizenz: Apache-2.0.
+- Game Dev Agent Skills (Skill, bei bedarf, gratis): Sammlung für Spiele mit Godot, Unity, Roblox und anderen. Sammlung: nur den passenden Skill nehmen. https://github.com/gamedev-skills/awesome-gamedev-agent-skills Lizenz: Apache-2.0.
+- Karpathy Guidelines (Skill, bei bedarf, gratis): Eine kurze Regeldatei gegen typische Programmierfehler von KIs. Nur verlinkt. https://github.com/multica-ai/andrej-karpathy-skills Lizenz: keine Lizenzdatei erkannt.
 
 ## Sicherheit und Recht
 
@@ -127,6 +141,10 @@ Sammel-Skill: `master-ki`
 - Manus (App, bei bedarf, teils gratis): Allzweck-Agent. https://manus.im Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Genspark (App, bei bedarf, teils gratis): Agenten-Suite. https://www.genspark.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Comet (App, bei bedarf, teils gratis): KI-Browser. https://www.perplexity.ai/comet Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Caveman (Skill, bei bedarf, gratis): Sehr knappe Antworten, spart Verbrauch. Das Paket bringt auch einen lokalen Proxy mit; der Skill allein reicht. https://github.com/JuliusBrussee/caveman Lizenz: Apache-2.0.
+- Prompt Master (Skill, bei bedarf, gratis): Schreibt passgenaue Prompts für andere KI-Werkzeuge. https://github.com/nidhinjs/prompt-master Lizenz: MIT.
+- Skill Creator (Anthropic) (Skill, lohnt sich, gratis): Eigene Skills bauen, testen und nachschärfen. https://github.com/anthropics/skills/tree/main/skills/skill-creator Lizenz: Apache-2.0.
+- Skill Seekers (Skill, bei bedarf, gratis): Macht aus Doku-Seiten, Repos und PDFs einen Skill. https://github.com/yusufkaraaslan/Skill_Seekers Lizenz: MIT.
 
 ## Homelab
 
@@ -237,6 +255,7 @@ Sammel-Skill: `master-marketing`
 - Stanley (App, bei bedarf, teils gratis): Marketing-Werkzeug aus dem Bild. Original nicht eindeutig. https://stan.store/blog/stanley/ Lizenz: unbekannt.
 - Mailchimp (App, nicht nötig, teils gratis): Newsletter verschicken. Im Video ersetzt durch Listmonk. https://mailchimp.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Intercom (App, nicht nötig, bezahlt): Support-Chat für Kunden. Im Video ersetzt durch Chatwoot. https://www.intercom.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- PM Skills (Skill, bei bedarf, gratis): Produktidee prüfen, Zielgruppe, Strategie. https://github.com/phuryn/pm-skills Lizenz: MIT.
 
 ## Büro und Wissen
 
@@ -287,6 +306,9 @@ Sammel-Skill: `master-wissen`
 - YNAB (App, nicht nötig, bezahlt): Haushaltsbudget planen. Im Video ersetzt durch Actual Budget. https://www.ynab.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - iCloud+ (App, bei bedarf, bezahlt): Apple-Speicher für Fotos und Dateien. https://www.apple.com/icloud/ Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Awesome Claude Skills (Skill, bei bedarf, gratis): Liste weiterer Skills zum Stöbern. Nur eine Liste, jeden Eintrag einzeln prüfen. https://github.com/ComposioHQ/awesome-claude-skills Lizenz: keine Lizenzdatei erkannt.
+- Find Skills (Skill, lohnt sich, gratis): Sucht zu einer Aufgabe den passenden Skill, prüft Verbreitung und Herkunft und fragt vor dem Installieren. Verzeichnis dazu: skills.sh. Gezeigt im Short „Finding a Claude Skill Without Knowing Its Name“ von Kayvon Jafarzadeh: https://www.youtube.com/shorts/3LEYflkbqSQ https://github.com/vercel-labs/skills/tree/main/skills/find-skills Lizenz: MIT.
+- Obsidian Skills (Skill, bei bedarf, gratis): Notizen, Basen und Canvas in Obsidian bearbeiten. https://github.com/obsidianmd/obsidian-skills Lizenz: MIT.
+- Scientific Agent Skills (Skill, bei bedarf, gratis): Große Sammlung für Recherche und Naturwissenschaften. Nur einzelne Skills nehmen; die Anleitung installiert Zusatzprogramme. https://github.com/K-Dense-AI/scientific-agent-skills Lizenz: MIT.
 
 ## Bewusst nicht aufgenommen
 
@@ -299,3 +321,4 @@ Sammel-Skill: `master-wissen`
 - Plugin mit 61 Agenten, 246 Skills, 76 Befehlen: Name gab es nur per Nachricht.
 - Content Skills, YouTube MCP, Hormozi Skills: Kein eindeutiges Original gefunden.
 - Werbe- und Spaßfolien, Waffen-Nachricht, Trading-Bot: Kein nutzbarer Inhalt.
+- gstack (garrytan): Startet in jedem Skill Skripte mit Nutzungsmessung; nicht ungeprüft empfehlen.

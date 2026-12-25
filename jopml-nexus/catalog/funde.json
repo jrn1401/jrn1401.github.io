@@ -8,20 +8,14 @@
    "title": "Website und Design",
    "master": "master-website",
    "wann": [
+    {"fall": "Oberfläche prüfen", "ids": ["web-design-guidelines"]},
     {
      "fall": "Neue Seite oder App gestalten",
-     "ids": [
-      "ui-ux-pro-max",
-      "taste",
-      "superdesign"
-     ]
+     "ids": ["frontend-design", "ui-ux-pro-max", "taste", "superdesign"]
     },
     {
      "fall": "KI-Look finden und beheben",
-     "ids": [
-      "unslop",
-      "impeccable"
-     ]
+     "ids": ["unslop", "impeccable", "hallmark"]
     },
     {
      "fall": "Fertige Bausteine und Vorlagen holen",
@@ -68,12 +62,11 @@
    "title": "Programmieren",
    "master": "master-entwicklung",
    "wann": [
+    {"fall": "Eigenen MCP-Server bauen", "ids": ["mcp-builder"]},
+    {"fall": "Web-App testen", "ids": ["webapp-testing", "agent-browser"]},
     {
      "fall": "Große Aufgabe erst planen",
-     "ids": [
-      "superpowers",
-      "claude-task-master"
-     ]
+     "ids": ["superpowers", "claude-task-master", "mattpocock-skills", "addyosmani-agent-skills", "planning-with-files"]
     },
     {
      "fall": "Aktuelle Doku zu Bibliotheken",
@@ -83,11 +76,7 @@
     },
     {
      "fall": "Roblox-Spiel bauen",
-     "ids": [
-      "roblox-studio-mcp",
-      "blender",
-      "figma"
-     ]
+     "ids": ["roblox-studio-mcp", "blender", "figma", "gamedev-skills"]
     },
     {
      "fall": "Weniger Code, weniger Verbrauch",
@@ -163,12 +152,10 @@
    "title": "KI und Verbrauch",
    "master": "master-ki",
    "wann": [
+    {"fall": "Skill suchen oder selbst bauen", "ids": ["find-skills", "skill-creator", "skill-seekers"]},
     {
      "fall": "Verbrauch messen und senken",
-     "ids": [
-      "codeburn",
-      "ponytail"
-     ]
+     "ids": ["codeburn", "ponytail", "caveman"]
     },
     {
      "fall": "Lokale Modelle",
@@ -358,6 +345,7 @@
    "title": "Büro und Wissen",
    "master": "master-wissen",
    "wann": [
+    {"fall": "Passenden Skill finden", "ids": ["find-skills"]},
     {
      "fall": "Unterlagen lernen",
      "ids": [
@@ -820,7 +808,29 @@
   {"id": "expo-skills", "name": "Expo Skills", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Handy-Apps mit Expo bauen und veröffentlichen.", "files": [], "added": true, "url": "https://github.com/expo/skills", "license": "MIT", "repo_stand": "2026-12-18", "install": "npx skills add expo/skills"},
   {"id": "playwright-mcp", "name": "Playwright MCP", "kind": "connector", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Die KI bedient einen Browser und testet Webseiten.", "files": [], "added": true, "url": "https://github.com/microsoft/playwright-mcp", "license": "Apache-2.0", "repo_stand": "2026-12-23"},
   {"id": "trailofbits-skills", "name": "Trail of Bits Skills", "kind": "skill", "topic": "sicherheit", "verdict": "bedarf", "cost": "gratis", "desc": "Sicherheitsprüfung von Code.", "files": [], "added": true, "url": "https://github.com/trailofbits/skills", "license": "CC-BY-SA-4.0", "repo_stand": "2026-12-23", "note": "Bei Übernahme von Text Urheber nennen und gleich lizenzieren.", "install": "npx skills add trailofbits/skills"},
-  {"id": "awesome-claude-skills", "name": "Awesome Claude Skills", "kind": "skill", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Liste weiterer Skills zum Stöbern.", "files": [], "added": true, "url": "https://github.com/ComposioHQ/awesome-claude-skills", "license": "keine Lizenzdatei erkannt", "repo_stand": "2026-09-18", "note": "Nur eine Liste, jeden Eintrag einzeln prüfen."}
+  {"id": "awesome-claude-skills", "name": "Awesome Claude Skills", "kind": "skill", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Liste weiterer Skills zum Stöbern.", "files": [], "added": true, "url": "https://github.com/ComposioHQ/awesome-claude-skills", "license": "keine Lizenzdatei erkannt", "repo_stand": "2026-09-18", "note": "Nur eine Liste, jeden Eintrag einzeln prüfen."},
+  {"id": "find-skills", "name": "Find Skills", "kind": "skill", "topic": "wissen", "verdict": "nimm", "cost": "gratis", "desc": "Sucht zu einer Aufgabe den passenden Skill, prüft Verbreitung und Herkunft und fragt vor dem Installieren.", "files": [], "added": true, "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills", "license": "MIT", "repo_stand": "2026-12-23", "note": "Verzeichnis dazu: skills.sh. Gezeigt im Short „Finding a Claude Skill Without Knowing Its Name“ von Kayvon Jafarzadeh: https://www.youtube.com/shorts/3LEYflkbqSQ", "install": "npx skills add vercel-labs/skills@find-skills"},
+  {"id": "frontend-design", "name": "Frontend Design (Anthropic)", "kind": "skill", "topic": "website", "verdict": "nimm", "cost": "gratis", "desc": "Oberflächen mit eigener Handschrift statt KI-Einheitslook. Auf vier der fünf Bestenlisten.", "files": [], "added": true, "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design", "license": "Apache-2.0", "repo_stand": "2026-12-22", "install": "npx skills add anthropics/skills@frontend-design"},
+  {"id": "web-design-guidelines", "name": "Web Design Guidelines (Vercel)", "kind": "skill", "topic": "website", "verdict": "nimm", "cost": "gratis", "desc": "Prüft eine Oberfläche gegen über 100 Regeln zu Bedienung und Barrierefreiheit.", "files": [], "added": true, "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines", "license": "keine Lizenzdatei erkannt", "repo_stand": "2026-12-11", "note": "Nur verlinkt.", "install": "npx skills add vercel-labs/agent-skills@web-design-guidelines"},
+  {"id": "hallmark", "name": "Hallmark", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Regeln gegen generische KI-Seiten.", "files": [], "added": true, "url": "https://github.com/Nutlope/hallmark", "license": "MIT", "repo_stand": "2026-11-11", "note": "Gleiches Ziel wie Unslop und Impeccable."},
+  {"id": "frontend-slides", "name": "Frontend Slides", "kind": "skill", "topic": "website", "verdict": "bedarf", "cost": "gratis", "desc": "Präsentationen als HTML-Seiten gestalten.", "files": [], "added": true, "url": "https://github.com/zarazhangrui/frontend-slides", "license": "MIT", "repo_stand": "2026-06-23"},
+  {"id": "webapp-testing", "name": "Webapp Testing (Anthropic)", "kind": "skill", "topic": "entwicklung", "verdict": "nimm", "cost": "gratis", "desc": "Die KI testet eine Web-App im echten Browser.", "files": [], "added": true, "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing", "license": "Apache-2.0", "repo_stand": "2026-12-22", "install": "npx skills add anthropics/skills@webapp-testing"},
+  {"id": "mcp-builder", "name": "MCP Builder (Anthropic)", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Eigene MCP-Server sauber bauen.", "files": [], "added": true, "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder", "license": "Apache-2.0", "repo_stand": "2026-12-22", "install": "npx skills add anthropics/skills@mcp-builder"},
+  {"id": "react-best-practices", "name": "React Best Practices (Vercel)", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Regeln für schnelle React- und Next.js-Apps.", "files": [], "added": true, "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices", "license": "keine Lizenzdatei erkannt", "repo_stand": "2026-12-11", "note": "Nur verlinkt.", "install": "npx skills add vercel-labs/agent-skills@react-best-practices"},
+  {"id": "addyosmani-agent-skills", "name": "Agent Skills von Addy Osmani", "kind": "skill", "topic": "entwicklung", "verdict": "nimm", "cost": "gratis", "desc": "Planen, Aufgaben schneiden, Schnittstellen, Oberflächen und Absichern als einzelne Arbeitsregeln.", "files": [], "added": true, "url": "https://github.com/addyosmani/agent-skills", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "mattpocock-skills", "name": "Skills von Matt Pocock", "kind": "skill", "topic": "entwicklung", "verdict": "nimm", "cost": "gratis", "desc": "Ausfragen bis der Plan steht (grill-me), Test zuerst, Fehlersuche, Übergabe an den nächsten Chat.", "files": [], "added": true, "url": "https://github.com/mattpocock/skills", "license": "MIT", "repo_stand": "2026-12-23"},
+  {"id": "planning-with-files", "name": "Planning with Files", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Plan und Fortschritt als Dateien, damit die Arbeit nach Abbruch weitergeht.", "files": [], "added": true, "url": "https://github.com/OthmanAdi/planning-with-files", "license": "MIT", "repo_stand": "2026-12-23", "note": "Bringt Hooks mit, vor dem Installieren ansehen."},
+  {"id": "agent-browser", "name": "Agent Browser", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Browser per Kommandozeile für KI-Agenten.", "files": [], "added": true, "url": "https://github.com/vercel-labs/agent-browser", "license": "Apache-2.0", "repo_stand": "2026-12-25"},
+  {"id": "archify", "name": "Archify", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Aus Idee oder Code ein interaktives Diagramm oder eine Seite zur Erklärung.", "files": [], "added": true, "url": "https://github.com/tt-a1i/archify", "license": "Apache-2.0", "repo_stand": "2026-12-25"},
+  {"id": "gamedev-skills", "name": "Game Dev Agent Skills", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Sammlung für Spiele mit Godot, Unity, Roblox und anderen.", "files": [], "added": true, "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills", "license": "Apache-2.0", "repo_stand": "2026-12-20", "note": "Sammlung: nur den passenden Skill nehmen."},
+  {"id": "karpathy-guidelines", "name": "Karpathy Guidelines", "kind": "skill", "topic": "entwicklung", "verdict": "bedarf", "cost": "gratis", "desc": "Eine kurze Regeldatei gegen typische Programmierfehler von KIs.", "files": [], "added": true, "url": "https://github.com/multica-ai/andrej-karpathy-skills", "license": "keine Lizenzdatei erkannt", "repo_stand": "2026-04-20", "note": "Nur verlinkt."},
+  {"id": "caveman", "name": "Caveman", "kind": "skill", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Sehr knappe Antworten, spart Verbrauch.", "files": [], "added": true, "url": "https://github.com/JuliusBrussee/caveman", "license": "Apache-2.0", "repo_stand": "2026-12-23", "note": "Das Paket bringt auch einen lokalen Proxy mit; der Skill allein reicht."},
+  {"id": "prompt-master", "name": "Prompt Master", "kind": "skill", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Schreibt passgenaue Prompts für andere KI-Werkzeuge.", "files": [], "added": true, "url": "https://github.com/nidhinjs/prompt-master", "license": "MIT", "repo_stand": "2026-12-11"},
+  {"id": "skill-creator", "name": "Skill Creator (Anthropic)", "kind": "skill", "topic": "ki", "verdict": "nimm", "cost": "gratis", "desc": "Eigene Skills bauen, testen und nachschärfen.", "files": [], "added": true, "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator", "license": "Apache-2.0", "repo_stand": "2026-12-22", "install": "npx skills add anthropics/skills@skill-creator"},
+  {"id": "skill-seekers", "name": "Skill Seekers", "kind": "skill", "topic": "ki", "verdict": "bedarf", "cost": "gratis", "desc": "Macht aus Doku-Seiten, Repos und PDFs einen Skill.", "files": [], "added": true, "url": "https://github.com/yusufkaraaslan/Skill_Seekers", "license": "MIT", "repo_stand": "2026-12-16"},
+  {"id": "obsidian-skills", "name": "Obsidian Skills", "kind": "skill", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Notizen, Basen und Canvas in Obsidian bearbeiten.", "files": [], "added": true, "url": "https://github.com/obsidianmd/obsidian-skills", "license": "MIT", "repo_stand": "2026-12-14"},
+  {"id": "pm-skills", "name": "PM Skills", "kind": "skill", "topic": "marketing", "verdict": "bedarf", "cost": "gratis", "desc": "Produktidee prüfen, Zielgruppe, Strategie.", "files": [], "added": true, "url": "https://github.com/phuryn/pm-skills", "license": "MIT", "repo_stand": "2026-11-08"},
+  {"id": "scientific-agent-skills", "name": "Scientific Agent Skills", "kind": "skill", "topic": "wissen", "verdict": "bedarf", "cost": "gratis", "desc": "Große Sammlung für Recherche und Naturwissenschaften.", "files": [], "added": true, "url": "https://github.com/K-Dense-AI/scientific-agent-skills", "license": "MIT", "repo_stand": "2026-12-21", "note": "Nur einzelne Skills nehmen; die Anleitung installiert Zusatzprogramme."}
  ],
  "leftOut": [
   {"name": "abliterated-Modell", "files": [164], "why": "Sicherungen des Modells wurden entfernt."},
@@ -831,6 +841,7 @@
   {"name": "Komprimierer-Plugin", "files": [151], "why": "Name im Video verpixelt, Original nicht bestimmbar."},
   {"name": "Plugin mit 61 Agenten, 246 Skills, 76 Befehlen", "files": [3], "why": "Name gab es nur per Nachricht."},
   {"name": "Content Skills, YouTube MCP, Hormozi Skills", "files": [205, 207], "why": "Kein eindeutiges Original gefunden."},
-  {"name": "Werbe- und Spaßfolien, Waffen-Nachricht, Trading-Bot", "files": [1, 8, 9, 12, 20, 122, 149, 154, 169, 170, 213], "why": "Kein nutzbarer Inhalt."}
+  {"name": "Werbe- und Spaßfolien, Waffen-Nachricht, Trading-Bot", "files": [1, 8, 9, 12, 20, 122, 149, 154, 169, 170, 213], "why": "Kein nutzbarer Inhalt."},
+  {"name": "gstack (garrytan)", "why": "Startet in jedem Skill Skripte mit Nutzungsmessung; nicht ungeprüft empfehlen."}
  ]
 }

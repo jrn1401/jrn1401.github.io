@@ -61,9 +61,11 @@ Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/b
 
 Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
 
-- **Große Aufgabe erst planen:** Superpowers (lohnt sich, gratis); Task Master (bei bedarf, gratis)
+- **Eigenen MCP-Server bauen:** MCP Builder (Anthropic) (bei bedarf, gratis)
+- **Web-App testen:** Webapp Testing (Anthropic) (lohnt sich, gratis); Agent Browser (bei bedarf, gratis)
+- **Große Aufgabe erst planen:** Superpowers (lohnt sich, gratis); Task Master (bei bedarf, gratis); Skills von Matt Pocock (lohnt sich, gratis); Agent Skills von Addy Osmani (lohnt sich, gratis); Planning with Files (bei bedarf, gratis)
 - **Aktuelle Doku zu Bibliotheken:** Context7 (lohnt sich, teils gratis)
-- **Roblox-Spiel bauen:** Roblox Studio MCP (bei bedarf, gratis); Blender (bei bedarf, gratis); Figma (schon da, teils gratis)
+- **Roblox-Spiel bauen:** Roblox Studio MCP (bei bedarf, gratis); Blender (bei bedarf, gratis); Figma (schon da, teils gratis); Game Dev Agent Skills (bei bedarf, gratis)
 - **Weniger Code, weniger Verbrauch:** Ponytail (lohnt sich, gratis)
 - **Code als Karte verstehen:** Graphify (bei bedarf, gratis)
 - **Datenbank, Hosting, Fehler:** Supabase (schon da, teils gratis); Vercel (bei bedarf, teils gratis); Sentry (nicht nötig, teils gratis); PostHog (bei bedarf, teils gratis); Stripe (bei bedarf, teils gratis)
@@ -75,8 +77,18 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 ### Skills
 
+- Agent Skills von Addy Osmani (Skill, lohnt sich, gratis): Planen, Aufgaben schneiden, Schnittstellen, Oberflächen und Absichern als einzelne Arbeitsregeln. https://github.com/addyosmani/agent-skills Lizenz: MIT.
+- Skills von Matt Pocock (Skill, lohnt sich, gratis): Ausfragen bis der Plan steht (grill-me), Test zuerst, Fehlersuche, Übergabe an den nächsten Chat. https://github.com/mattpocock/skills Lizenz: MIT.
+- Webapp Testing (Anthropic) (Skill, lohnt sich, gratis): Die KI testet eine Web-App im echten Browser. https://github.com/anthropics/skills/tree/main/skills/webapp-testing Lizenz: Apache-2.0.
+- Agent Browser (Skill, bei bedarf, gratis): Browser per Kommandozeile für KI-Agenten. https://github.com/vercel-labs/agent-browser Lizenz: Apache-2.0.
+- Archify (Skill, bei bedarf, gratis): Aus Idee oder Code ein interaktives Diagramm oder eine Seite zur Erklärung. https://github.com/tt-a1i/archify Lizenz: Apache-2.0.
 - Cloudflare Skills (Skill, bei bedarf, gratis): Bauen und Veröffentlichen auf Cloudflare. https://github.com/cloudflare/skills Lizenz: Apache-2.0.
 - Expo Skills (Skill, bei bedarf, gratis): Handy-Apps mit Expo bauen und veröffentlichen. https://github.com/expo/skills Lizenz: MIT.
+- Game Dev Agent Skills (Skill, bei bedarf, gratis): Sammlung für Spiele mit Godot, Unity, Roblox und anderen. Sammlung: nur den passenden Skill nehmen. https://github.com/gamedev-skills/awesome-gamedev-agent-skills Lizenz: Apache-2.0.
+- Karpathy Guidelines (Skill, bei bedarf, gratis): Eine kurze Regeldatei gegen typische Programmierfehler von KIs. Nur verlinkt. https://github.com/multica-ai/andrej-karpathy-skills Lizenz: keine Lizenzdatei erkannt.
+- MCP Builder (Anthropic) (Skill, bei bedarf, gratis): Eigene MCP-Server sauber bauen. https://github.com/anthropics/skills/tree/main/skills/mcp-builder Lizenz: Apache-2.0.
+- Planning with Files (Skill, bei bedarf, gratis): Plan und Fortschritt als Dateien, damit die Arbeit nach Abbruch weitergeht. Bringt Hooks mit, vor dem Installieren ansehen. https://github.com/OthmanAdi/planning-with-files Lizenz: MIT.
+- React Best Practices (Vercel) (Skill, bei bedarf, gratis): Regeln für schnelle React- und Next.js-Apps. Nur verlinkt. https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices Lizenz: keine Lizenzdatei erkannt.
 - Supabase Agent Skills (Skill, bei bedarf, gratis): Offizielle Regeln für Datenbank und Rechte mit Supabase. https://github.com/supabase/agent-skills Lizenz: MIT.
 
 ### Plugins

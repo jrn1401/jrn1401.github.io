@@ -61,6 +61,7 @@ Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/b
 
 Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
 
+- **Passenden Skill finden:** Find Skills (lohnt sich, gratis)
 - **Unterlagen lernen:** NotebookLM (lohnt sich, gratis)
 - **PDF und Dokumente:** Stirling PDF (lohnt sich, gratis); Anthropic Skills (schon da, gratis); Docmost (bei bedarf, gratis)
 - **Notizen und zweites Gedächtnis:** Obsidian (bei bedarf, gratis); Readwise (bei bedarf, bezahlt); Notion (nicht nötig, teils gratis)
@@ -74,7 +75,10 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 ### Skills
 
+- Find Skills (Skill, lohnt sich, gratis): Sucht zu einer Aufgabe den passenden Skill, prüft Verbreitung und Herkunft und fragt vor dem Installieren. Verzeichnis dazu: skills.sh. Gezeigt im Short „Finding a Claude Skill Without Knowing Its Name“ von Kayvon Jafarzadeh: https://www.youtube.com/shorts/3LEYflkbqSQ https://github.com/vercel-labs/skills/tree/main/skills/find-skills Lizenz: MIT.
 - Awesome Claude Skills (Skill, bei bedarf, gratis): Liste weiterer Skills zum Stöbern. Nur eine Liste, jeden Eintrag einzeln prüfen. https://github.com/ComposioHQ/awesome-claude-skills Lizenz: keine Lizenzdatei erkannt.
+- Obsidian Skills (Skill, bei bedarf, gratis): Notizen, Basen und Canvas in Obsidian bearbeiten. https://github.com/obsidianmd/obsidian-skills Lizenz: MIT.
+- Scientific Agent Skills (Skill, bei bedarf, gratis): Große Sammlung für Recherche und Naturwissenschaften. Nur einzelne Skills nehmen; die Anleitung installiert Zusatzprogramme. https://github.com/K-Dense-AI/scientific-agent-skills Lizenz: MIT.
 
 ### Plugins
 

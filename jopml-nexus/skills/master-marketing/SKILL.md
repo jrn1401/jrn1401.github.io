@@ -76,6 +76,7 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - GEO SEO (Skill, bei bedarf, gratis): Sichtbarkeit in KI-Antworten. https://github.com/zubair-trabzada/geo-seo-claude Lizenz: MIT.
 - Hormozi Offer Audit (Skill, bei bedarf, gratis): Angebot und Preisseite prüfen. Ob es das Gemeinte ist, ist unklar. https://github.com/johnericforte/claude-skill-hormozi-offer-audit Lizenz: MIT.
 - Humanizer (Skill, bei bedarf, gratis): KI-Spuren aus Texten entfernen. Für Englisch gemacht. Nicht nutzen, um KI-Herkunft zu verschleiern, wo sie genannt werden muss. https://github.com/blader/humanizer Lizenz: MIT.
+- PM Skills (Skill, bei bedarf, gratis): Produktidee prüfen, Zielgruppe, Strategie. https://github.com/phuryn/pm-skills Lizenz: MIT.
 - Social Media Skills (Skill, bei bedarf, gratis): Strategie und Beiträge. https://github.com/charlie947/social-media-skills Lizenz: MIT.
 
 ### Plugins

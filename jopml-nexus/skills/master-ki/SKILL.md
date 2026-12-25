@@ -61,7 +61,8 @@ Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/b
 
 Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht vor, Bezahltes nur mit Zustimmung.
 
-- **Verbrauch messen und senken:** CodeBurn (lohnt sich, gratis); Ponytail (lohnt sich, gratis)
+- **Skill suchen oder selbst bauen:** Find Skills (lohnt sich, gratis); Skill Creator (Anthropic) (lohnt sich, gratis); Skill Seekers (bei bedarf, gratis)
+- **Verbrauch messen und senken:** CodeBurn (lohnt sich, gratis); Ponytail (lohnt sich, gratis); Caveman (bei bedarf, gratis)
 - **Lokale Modelle:** Ollama (schon da, gratis); LM Studio (bei bedarf, gratis); Open WebUI (bei bedarf, gratis)
 - **Automatisieren:** n8n (lohnt sich, gratis); Zapier (bei bedarf, teils gratis); Make (bei bedarf, teils gratis); Relay.app (bei bedarf, teils gratis)
 - **Gedächtnis:** Claude-Mem (bei bedarf, gratis); Obsidian (bei bedarf, gratis)
@@ -72,9 +73,13 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 ### Skills
 
+- Skill Creator (Anthropic) (Skill, lohnt sich, gratis): Eigene Skills bauen, testen und nachschärfen. https://github.com/anthropics/skills/tree/main/skills/skill-creator Lizenz: Apache-2.0.
 - Agent Reach (Skill, bei bedarf, gratis): Liest X, Reddit, YouTube und GitHub. Nutzungsbedingungen der Plattformen und Zugangsdaten prüfen. https://github.com/Panniantong/Agent-Reach Lizenz: MIT.
+- Caveman (Skill, bei bedarf, gratis): Sehr knappe Antworten, spart Verbrauch. Das Paket bringt auch einen lokalen Proxy mit; der Skill allein reicht. https://github.com/JuliusBrussee/caveman Lizenz: Apache-2.0.
 - Graphify (Skill, bei bedarf, gratis): Macht aus Code und PDFs eine Wissenskarte, spart Lesen. https://github.com/Graphify-Labs/graphify Lizenz: Apache-2.0.
 - Last 30 Days (Skill, bei bedarf, gratis): Was in den letzten 30 Tagen zu einem Thema los war. https://github.com/mvanhorn/last30days-skill Lizenz: MIT.
+- Prompt Master (Skill, bei bedarf, gratis): Schreibt passgenaue Prompts für andere KI-Werkzeuge. https://github.com/nidhinjs/prompt-master Lizenz: MIT.
+- Skill Seekers (Skill, bei bedarf, gratis): Macht aus Doku-Seiten, Repos und PDFs einen Skill. https://github.com/yusufkaraaslan/Skill_Seekers Lizenz: MIT.
 
 ### Plugins
 
