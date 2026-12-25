@@ -101,7 +101,7 @@ Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - Lindy (App, bei bedarf, teils gratis): KI-Assistenten für Büroaufgaben. https://www.lindy.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Make (App, bei bedarf, teils gratis): Automatisierungen zum Klicken. https://www.make.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Motion (App, bei bedarf, bezahlt): KI-Kalender. https://www.usemotion.com Lizenz: Anbieter (proprietär oder nicht geprüft).
-- Obsidian (App, bei bedarf, gratis): Notizen als verknüpfter Vault. https://obsidian.md Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Obsidian (App, bei bedarf, gratis): Notizen als verknüpfter Vault. In Nexus deckt der Creator Vault das ab; Obsidian-Ordner abgleichen und Markdown ein- und ausgeben geht dort. https://obsidian.md Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Raycast (App, bei bedarf, teils gratis): Schnellstarter. https://www.raycast.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Readwise (App, bei bedarf, bezahlt): Markierungen wiederholen. https://readwise.io Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Relay.app (App, bei bedarf, teils gratis): Automatisierung mit Freigabe durch Menschen. https://www.relay.app Lizenz: Anbieter (proprietär oder nicht geprüft).

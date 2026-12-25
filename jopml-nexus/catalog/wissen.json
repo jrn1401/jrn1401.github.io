@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "note": "Quelle für das Modul „Wissen“. Neuer Fund: wissen/<id>.md anlegen, hier eintragen, python3 tools/catalog/build.py. Skills und Plugins kommen automatisch aus skills.json und plugins.json.",
  "areas": [
   {
@@ -109,7 +109,22 @@
   }
  ],
  "entries": [
-  {"id": "funde-katalog", "area": "plugins", "title": "Alle Funde aus den Videos", "summary": "Jeder Skill, jedes Plugin und jede App aus den Videos mit Link, Lizenz, Kosten und Urteil.", "tags": ["skills", "plugins", "apps", "github", "videos"], "date": "2026-12-23", "source": "catalog/funde.json", "open": "#/erweitern"},
+  {
+   "id": "funde-katalog",
+   "area": "plugins",
+   "title": "Alle Funde aus den Videos",
+   "summary": "Jeder Skill, jedes Plugin und jede App aus den Videos mit Link, Lizenz, Kosten und Urteil.",
+   "tags": [
+    "skills",
+    "plugins",
+    "apps",
+    "github",
+    "videos"
+   ],
+   "date": "2026-12-23",
+   "source": "catalog/funde.json",
+   "open": "#/erweitern"
+  },
   {
    "id": "guter-auftrag",
    "area": "tipps",
@@ -1002,6 +1017,57 @@
    "date": "2026-12-23",
    "source": "Videoauswertung, Datei 202 bis 213",
    "warn": "Nicht installiert oder ausprobiert."
+  },
+  {
+   "id": "roblox-mit-ki",
+   "area": "tipps",
+   "title": "Roblox-Spiel mit KI bauen",
+   "summary": "Ablauf von der Idee bis zum Test, Studio verbinden und fertige Aufträge zum Kopieren.",
+   "tags": [
+    "roblox",
+    "spiel",
+    "spielebau",
+    "game",
+    "studio",
+    "mcp",
+    "blender",
+    "figma",
+    "github",
+    "context7"
+   ],
+   "date": "2026-12-24",
+   "source": "Videoauswertung, Dateien 214 und 215",
+   "warn": "Werkzeuge nicht ausprobiert."
+  },
+  {
+   "id": "gespraeche-festhalten",
+   "area": "tipps",
+   "title": "Gespräche und Calls festhalten",
+   "summary": "Abschrift zusammenfassen, in den Vault legen und später danach fragen.",
+   "tags": [
+    "call",
+    "transkript",
+    "meeting",
+    "protokoll",
+    "gespräch"
+   ],
+   "date": "2026-12-24",
+   "source": "Videoauswertung, Dateien 214 und 215"
+  },
+  {
+   "id": "ki-zentrale",
+   "area": "tipps",
+   "title": "KI-Zentrale: Bereiche und Helfer",
+   "summary": "Je Bereich ein Auftrag für deine KI, ein gemeinsames Gedächtnis.",
+   "tags": [
+    "zentrale",
+    "agenten",
+    "abteilung",
+    "firma",
+    "verein"
+   ],
+   "date": "2026-12-24",
+   "source": "Videoauswertung, Dateien 214 und 215"
   }
  ]
 }

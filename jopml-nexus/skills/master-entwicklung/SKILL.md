@@ -63,6 +63,7 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 
 - **Große Aufgabe erst planen:** Superpowers (lohnt sich, gratis); Task Master (bei bedarf, gratis)
 - **Aktuelle Doku zu Bibliotheken:** Context7 (lohnt sich, teils gratis)
+- **Roblox-Spiel bauen:** Roblox Studio MCP (bei bedarf, gratis); Blender (bei bedarf, gratis); Figma (schon da, teils gratis)
 - **Weniger Code, weniger Verbrauch:** Ponytail (lohnt sich, gratis)
 - **Code als Karte verstehen:** Graphify (bei bedarf, gratis)
 - **Datenbank, Hosting, Fehler:** Supabase (schon da, teils gratis); Vercel (bei bedarf, teils gratis); Sentry (nicht nötig, teils gratis); PostHog (bei bedarf, teils gratis); Stripe (bei bedarf, teils gratis)
@@ -80,9 +81,10 @@ Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 ### Connectoren und Server
 
-- Context7 (Connector, lohnt sich, teils gratis): Aktuelle Doku zu Bibliotheken, weniger falsche Aufrufe. Anfragen gehen an den Server von Context7. https://github.com/upstash/context7 Lizenz: MIT.
-- GitHub (Connector, schon da, teils gratis): Code, Pull Requests und CI. https://github.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Context7 (Connector, lohnt sich, teils gratis): Aktuelle Doku zu Bibliotheken, weniger falsche Aufrufe. Anfragen gehen an den Server von Context7. Kostenlos 1.000 Abfragen im Monat, mit Konto und Schlüssel (Stand 24.12.). https://github.com/upstash/context7 Lizenz: MIT.
+- GitHub (Connector, schon da, teils gratis): Code, Pull Requests und CI. Für die KI braucht es einen Zugangsschlüssel (Token), nie in einen Chat eingeben. https://github.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - PayPal (Connector, bei bedarf, teils gratis): PayPal-Zahlungen. https://github.com/paypal/agent-toolkit Lizenz: Apache-2.0.
+- Roblox Studio MCP (Connector, bei bedarf, gratis): Deine KI liest, baut und testet in Roblox Studio. Steckt in Roblox Studio. Kann jedes öffenbare Spiel ändern. https://create.roblox.com/docs/studio/mcp Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Stripe (Connector, bei bedarf, teils gratis): Zahlungen, Abos und Rechnungen. Erst im Testmodus. Unter 18 nur mit Eltern. https://github.com/stripe/ai Lizenz: MIT.
 - Supabase (Connector, schon da, teils gratis): Datenbank, Login und Server-Funktionen. Nexus läuft schon darauf. https://supabase.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 

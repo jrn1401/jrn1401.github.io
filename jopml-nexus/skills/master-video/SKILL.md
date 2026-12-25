@@ -90,7 +90,7 @@ Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 ### Apps und Dienste
 
 - OBS Studio (App, lohnt sich, gratis): Aufnehmen und streamen, frei. https://github.com/obsproject/obs-studio Lizenz: GPL-2.0.
-- Blender (App, bei bedarf, gratis): 3D-Modelle, Animationen und Renderings. Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern. https://github.com/blender/blender Lizenz: GPL-3.0.
+- Blender (App, bei bedarf, gratis): 3D-Modelle, Animationen und Renderings. Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern. Der Claude-Connector braucht Claude Desktop und Blender ab 4.2. https://github.com/blender/blender Lizenz: GPL-3.0.
 - CapCut (App, bei bedarf, teils gratis): Videos schneiden. https://www.capcut.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Captions (App, bei bedarf, teils gratis): Untertitel und Kurzvideos. https://www.captions.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Descript (App, bei bedarf, teils gratis): Video wie Text schneiden. https://www.descript.com Lizenz: Anbieter (proprietär oder nicht geprüft).

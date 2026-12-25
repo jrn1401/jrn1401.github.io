@@ -78,6 +78,7 @@ Nur das Nötigste. Für Einzelheiten den Themen-Master dazunehmen.
 
 - Große Aufgabe erst planen: Superpowers
 - Aktuelle Doku zu Bibliotheken: Context7
+- Roblox-Spiel bauen: Roblox Studio MCP
 - Weniger Code, weniger Verbrauch: Ponytail
 - Code als Karte verstehen: Graphify
 - Datenbank, Hosting, Fehler: Supabase

@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-234 Einträge, Stand 2026-12-24. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+235 Einträge, Stand 2026-12-24. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -13,7 +13,7 @@ Sammel-Skill: `master-website`
 - Diagram Design (Skill, bei bedarf, gratis): Diagramme im Magazin-Look für Erklär-Grafiken. https://github.com/cathrynlavery/diagram-design Lizenz: MIT.
 - stack-diagram (Skill, bei bedarf, gratis): Macht aus einem Satz ein Architekturbild mit Logos. https://github.com/caru-ini/stack-diagram Lizenz: MIT.
 - 21st.dev Magic (Connector, bei bedarf, teils gratis): Sucht fertige UI-Bausteine bei 21st.dev. Nur für React, API-Schlüssel nötig. https://github.com/21st-dev/magic-mcp Lizenz: ISC.
-- Figma (Connector, schon da, teils gratis): In Figma-Dateien lesen und arbeiten. Als Connector in claude.ai, Konto nötig. https://www.figma.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Figma (Connector, schon da, teils gratis): In Figma-Dateien lesen und arbeiten. Als Connector in claude.ai, Konto nötig. Kostenloser Tarif: 20 Lese-Aufrufe im Monat (Stand 24.12.). https://www.figma.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Canva (Connector, schon da, teils gratis): Designs erstellen und exportieren. Als Connector in claude.ai, Konto nötig. https://www.canva.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Gamma (Connector, schon da, teils gratis): Aus Text eine Präsentation oder Seite machen. Als Connector in claude.ai, Konto und Guthaben nötig. https://gamma.app Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Hairline (Skill, bei bedarf, gratis): Linien-Animationen, die der Maus folgen, als eine HTML-Datei. https://github.com/lucasmarkes/hairline Lizenz: MIT.
@@ -40,7 +40,8 @@ Sammel-Skill: `master-website`
 Sammel-Skill: `master-entwicklung`
 
 - Superpowers (Plugin, lohnt sich, gratis): Fester Ablauf: erst klären und planen, dann bauen und testen. Gut für große Aufgaben, kostet mehr Verbrauch. https://github.com/obra/superpowers Lizenz: MIT.
-- Context7 (Connector, lohnt sich, teils gratis): Aktuelle Doku zu Bibliotheken, weniger falsche Aufrufe. Anfragen gehen an den Server von Context7. https://github.com/upstash/context7 Lizenz: MIT.
+- Context7 (Connector, lohnt sich, teils gratis): Aktuelle Doku zu Bibliotheken, weniger falsche Aufrufe. Anfragen gehen an den Server von Context7. Kostenlos 1.000 Abfragen im Monat, mit Konto und Schlüssel (Stand 24.12.). https://github.com/upstash/context7 Lizenz: MIT.
+- Roblox Studio MCP (Connector, bei bedarf, gratis): Deine KI liest, baut und testet in Roblox Studio. Steckt in Roblox Studio. Kann jedes öffenbare Spiel ändern. https://create.roblox.com/docs/studio/mcp Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Ponytail (Plugin, lohnt sich, gratis): Wählt den einfachsten Weg und schreibt weniger Code. Schreibt lokal eine Aufgabenliste. Ein Webhook ist möglich, aber ab Werk aus. https://github.com/DietrichGebert/ponytail Lizenz: MIT.
 - Task Master (Plugin, bei bedarf, gratis): Zerlegt Projekte in Aufgaben und verwaltet sie. Eigene Lizenz. https://github.com/eyaltoledano/claude-task-master Lizenz: eigene Lizenz.
 - Claude Code Templates (App, bei bedarf, gratis): Vorlagen für Befehle, Agenten und Einstellungen. Einzelne Vorlagen vor dem Kopieren lesen. https://github.com/davila7/claude-code-templates Lizenz: MIT.
@@ -57,7 +58,7 @@ Sammel-Skill: `master-entwicklung`
 - T3 Code (App, bei bedarf, gratis): Eine Oberfläche für mehrere Coding-Agenten, auch vom Handy. https://github.com/pingdotgg/t3code Lizenz: MIT.
 - Supabase (Connector, schon da, teils gratis): Datenbank, Login und Server-Funktionen. Nexus läuft schon darauf. https://supabase.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Vercel (App, bei bedarf, teils gratis): Hosting mit Auto-Deploy. https://vercel.com Lizenz: Anbieter (proprietär oder nicht geprüft).
-- GitHub (Connector, schon da, teils gratis): Code, Pull Requests und CI. https://github.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- GitHub (Connector, schon da, teils gratis): Code, Pull Requests und CI. Für die KI braucht es einen Zugangsschlüssel (Token), nie in einen Chat eingeben. https://github.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Neon (App, bei bedarf, teils gratis): Postgres mit Branches. https://neon.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Namecheap (App, bei bedarf, bezahlt): Eigene Domain kaufen. https://www.namecheap.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Cloudflare DNS (App, bei bedarf, teils gratis): Domain verwalten und schützen. https://www.cloudflare.com Lizenz: Anbieter (proprietär oder nicht geprüft).
@@ -183,7 +184,7 @@ Sammel-Skill: `master-video`
 - OBS Studio (App, lohnt sich, gratis): Aufnehmen und streamen, frei. https://github.com/obsproject/obs-studio Lizenz: GPL-2.0.
 - Lightroom (App, bei bedarf, bezahlt): Fotos bearbeiten. https://www.adobe.com/products/photoshop-lightroom.html Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Loom (App, nicht nötig, teils gratis): Bildschirm aufnehmen und per Link teilen. Im Video ersetzt durch OBS Studio. https://www.loom.com Lizenz: Anbieter (proprietär oder nicht geprüft).
-- Blender (App, bei bedarf, gratis): 3D-Modelle, Animationen und Renderings. Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern. https://github.com/blender/blender Lizenz: GPL-3.0.
+- Blender (App, bei bedarf, gratis): 3D-Modelle, Animationen und Renderings. Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern. Der Claude-Connector braucht Claude Desktop und Blender ab 4.2. https://github.com/blender/blender Lizenz: GPL-3.0.
 
 ## Marketing und Verkaufen
 
@@ -247,7 +248,7 @@ Sammel-Skill: `master-wissen`
 - Granola (App, bei bedarf, teils gratis): Meeting-Notizen. Vorher alle fragen. https://www.granola.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Wispr Flow (App, bei bedarf, teils gratis): Diktieren in jede App. https://wisprflow.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - NotebookLM (App, lohnt sich, gratis): Aus Unterlagen Zusammenfassungen und Podcasts machen. https://notebooklm.google Lizenz: Anbieter (proprietär oder nicht geprüft).
-- Obsidian (App, bei bedarf, gratis): Notizen als verknüpfter Vault. https://obsidian.md Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Obsidian (App, bei bedarf, gratis): Notizen als verknüpfter Vault. In Nexus deckt der Creator Vault das ab; Obsidian-Ordner abgleichen und Markdown ein- und ausgeben geht dort. https://obsidian.md Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Docmost (App, bei bedarf, gratis): Wiki mit Live-Zusammenarbeit. https://github.com/docmost/docmost Lizenz: AGPL-3.0.
 - Vikunja (App, bei bedarf, gratis): Aufgabenlisten statt Todoist. https://github.com/go-vikunja/vikunja Lizenz: AGPL-3.0.
 - Cal.diy (Cal.com) (App, bei bedarf, gratis): Termine buchen lassen. https://github.com/calcom/cal.diy Lizenz: MIT.

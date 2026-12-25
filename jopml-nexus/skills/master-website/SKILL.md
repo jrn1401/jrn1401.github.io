@@ -90,7 +90,7 @@ Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 - 21st.dev Magic (Connector, bei bedarf, teils gratis): Sucht fertige UI-Bausteine bei 21st.dev. Nur für React, API-Schlüssel nötig. https://github.com/21st-dev/magic-mcp Lizenz: ISC.
 - Canva (Connector, schon da, teils gratis): Designs erstellen und exportieren. Als Connector in claude.ai, Konto nötig. https://www.canva.com Lizenz: Anbieter (proprietär oder nicht geprüft).
-- Figma (Connector, schon da, teils gratis): In Figma-Dateien lesen und arbeiten. Als Connector in claude.ai, Konto nötig. https://www.figma.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Figma (Connector, schon da, teils gratis): In Figma-Dateien lesen und arbeiten. Als Connector in claude.ai, Konto nötig. Kostenloser Tarif: 20 Lese-Aufrufe im Monat (Stand 24.12.). https://www.figma.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Gamma (Connector, schon da, teils gratis): Aus Text eine Präsentation oder Seite machen. Als Connector in claude.ai, Konto und Guthaben nötig. https://gamma.app Lizenz: Anbieter (proprietär oder nicht geprüft).
 - LukeW MCP (Connector, bei bedarf, gratis): Gestaltungsrat aus den Texten von Luke Wroblewski. Adresse nur aus dem Video, Betreiber nicht geprüft. https://lukew.com/MCP Lizenz: Anbieter (proprietär oder nicht geprüft).
 

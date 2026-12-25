@@ -22,6 +22,7 @@ Beispiel: „Nimm die UI aus Nexus“ → unter „UI-Bausteine“ nachsehen und
 - Projekt-Doku und Übertragung ins Nexus (`skill-projekt-doku-sync`): Chat-Ergebnisse festhalten: Projekt-Kontext, Artefakte, Docs und Übertragung ins JOPML Nexus. https://jrn1401.github.io/jopml-nexus/skills/projekt-doku-sync/SKILL.md
 - Events planen und rechnen (`skill-event-management`): Events (z. B. Raveanation) planen: Kalkulation, Break-even, Tickets, Pflichten und Fristen. https://jrn1401.github.io/jopml-nexus/skills/event-management/SKILL.md
 - Gaming (`skill-gaming`): Spiele, Spielzeiten und das Zusammenspiel mit dem KI-Netz (Pause beim Spielen) im Nexus verwalten. https://jrn1401.github.io/jopml-nexus/skills/gaming/SKILL.md
+- Roblox-Spiel bauen (`skill-roblox-spiel`): Roblox-Spiel planen, in kleinen Schritten mit Luau bauen, mit Roblox Studio MCP prüfen und Blender-Skripte für Modelle schreiben. https://jrn1401.github.io/jopml-nexus/skills/roblox-spiel/SKILL.md
 - Website-Recht und Pflichtangaben (`skill-website-compliance`): Impressum, Datenschutz, Cookies, AGB, Barrierefreiheit und Event-Pflichtangaben als Checkliste – ohne Rechtsberatung. https://jrn1401.github.io/jopml-nexus/skills/website-compliance/SKILL.md
 - nexus-sync (`skill-nexus-sync`): Überträgt Inhalte aus Chats und Claude-Projekten ins JOPML Nexus (Steckbrief). https://jrn1401.github.io/jopml-nexus/skills/nexus-sync/SKILL.md
 - nexus-board (`skill-nexus-board`): Erstellt einen Nexus-Steckbrief (Kennzahlen, Diagramme, Listen) zum Einfügen. https://jrn1401.github.io/jopml-nexus/skills/nexus-board/SKILL.md
@@ -78,6 +79,9 @@ Beispiel: „Nimm die UI aus Nexus“ → unter „UI-Bausteine“ nachsehen und
 - Was KI aus Videos lesen kann und wie du dich schützt (`ki-risiken`): PIN, Handschrift, Schredder, Lippen: die gezeigten Fähigkeiten und Gegenmittel. https://jrn1401.github.io/jopml-nexus/wissen/ki-risiken.md
 - Videos und Zertifikate zum KI-Lernen (`lernen-ki-videos`): Drei gute Lernvideos und sieben kostenlose Kurse mit Nachweis. https://jrn1401.github.io/jopml-nexus/wissen/lernen-ki-videos.md
 - Alle Videofunde: 213 Dateien einzeln (`video-funde-alle`): Vollständiges Verzeichnis, was in jedem Video und Bild steckt. https://jrn1401.github.io/jopml-nexus/wissen/video-funde-alle.md
+- Roblox-Spiel mit KI bauen (`roblox-mit-ki`): Ablauf von der Idee bis zum Test, Studio verbinden und fertige Aufträge zum Kopieren. https://jrn1401.github.io/jopml-nexus/wissen/roblox-mit-ki.md
+- Gespräche und Calls festhalten (`gespraeche-festhalten`): Abschrift zusammenfassen, in den Vault legen und später danach fragen. https://jrn1401.github.io/jopml-nexus/wissen/gespraeche-festhalten.md
+- KI-Zentrale: Bereiche und Helfer (`ki-zentrale`): Je Bereich ein Auftrag für deine KI, ein gemeinsames Gedächtnis. https://jrn1401.github.io/jopml-nexus/wissen/ki-zentrale.md
 
 ## Apps und Dienste
 

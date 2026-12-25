@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "base": "https://jrn1401.github.io/jopml-nexus/",
  "areas": [
   {
@@ -542,6 +542,27 @@
     "skills/gaming/SKILL.md"
    ],
    "zip": "skills/gaming.zip"
+  },
+  {
+   "id": "skill-roblox-spiel",
+   "area": "skills",
+   "title": "Roblox-Spiel bauen",
+   "summary": "Roblox-Spiel planen, in kleinen Schritten mit Luau bauen, mit Roblox Studio MCP prüfen und Blender-Skripte für Modelle schreiben.",
+   "tags": [
+    "roblox",
+    "luau",
+    "roblox studio",
+    "spiel bauen",
+    "obby",
+    "tycoon",
+    "roblox-spiel"
+   ],
+   "date": "2026-12-24",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/roblox-spiel/SKILL.md"
+   ],
+   "zip": "skills/roblox-spiel.zip"
   },
   {
    "id": "skill-website-compliance",
@@ -2103,6 +2124,66 @@
    "warn": "Nicht installiert oder ausprobiert.",
    "files": [
     "wissen/claude-erweiterungen.md"
+   ]
+  },
+  {
+   "id": "roblox-mit-ki",
+   "area": "tipps",
+   "title": "Roblox-Spiel mit KI bauen",
+   "summary": "Ablauf von der Idee bis zum Test, Studio verbinden und fertige Aufträge zum Kopieren.",
+   "tags": [
+    "roblox",
+    "spiel",
+    "spielebau",
+    "game",
+    "studio",
+    "mcp",
+    "blender",
+    "figma",
+    "github",
+    "context7"
+   ],
+   "date": "2026-12-24",
+   "source": "Videoauswertung, Dateien 214 und 215",
+   "warn": "Werkzeuge nicht ausprobiert.",
+   "files": [
+    "wissen/roblox-mit-ki.md"
+   ]
+  },
+  {
+   "id": "gespraeche-festhalten",
+   "area": "tipps",
+   "title": "Gespräche und Calls festhalten",
+   "summary": "Abschrift zusammenfassen, in den Vault legen und später danach fragen.",
+   "tags": [
+    "call",
+    "transkript",
+    "meeting",
+    "protokoll",
+    "gespräch"
+   ],
+   "date": "2026-12-24",
+   "source": "Videoauswertung, Dateien 214 und 215",
+   "files": [
+    "wissen/gespraeche-festhalten.md"
+   ]
+  },
+  {
+   "id": "ki-zentrale",
+   "area": "tipps",
+   "title": "KI-Zentrale: Bereiche und Helfer",
+   "summary": "Je Bereich ein Auftrag für deine KI, ein gemeinsames Gedächtnis.",
+   "tags": [
+    "zentrale",
+    "agenten",
+    "abteilung",
+    "firma",
+    "verein"
+   ],
+   "date": "2026-12-24",
+   "source": "Videoauswertung, Dateien 214 und 215",
+   "files": [
+    "wissen/ki-zentrale.md"
    ]
   }
  ]
