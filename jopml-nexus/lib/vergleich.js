@@ -1,0 +1,1 @@
+export function andereModelle(t,r=""){const e=String(r).toLowerCase();return t.filter(([o])=>!e.includes(String(o).split(":").pop().toLowerCase()))}export const darfVergleichen=(t,{guest:r=!1,source:e="auto"}={})=>!r&&t.role==="assistant"&&!t.error&&!!t.model&&!!t.cloud&&e!=="own"&&!e.startsWith("kinetz:")&&!e.startsWith("suite:");
