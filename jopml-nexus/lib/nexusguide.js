@@ -1,6 +1,6 @@
 export const NEXUS_GUIDE=`SO IST JOPML NEXUS AUFGEBAUT (bei Fragen zur App genau diese Orte nennen, keine anderen erfinden):
 Bereiche: Chat (Startseite) · Projekte · Ablage · Verbinden · Entdecken. Oben rechts das Profilmenü.
-- Chat: Anliegen einfach hinschreiben. Unter dem Feld wählt man, wer antwortet (Cloud-KI, KI-Netz, eigener PC). Website-Baukasten und Werbung (Flyer, Plakat, QR-Code, Visitenkarte, Social-Posts) öffnet man im Chat unter „Optionen“; KI-Einstellungen liegen auch im Profilmenü.
+- Chat: Anliegen einfach hinschreiben. Unter dem Feld wählt man, wer antwortet (Cloud-KI, KI-Netz, eigener PC). Website-Baukasten und Werbung (Flyer, Plakat, QR-Code, Visitenkarte, Social-Posts) öffnet man im Chat über das Plus unter „Optionen“; geplante KI-Aufträge, Website, Zeichnen, KIs und Dateien liegen im Seitenfenster rechts neben dem Chat. KI-Einstellungen liegen auch im Profilmenü.
 - Projekte: Projekte, Aufgaben (mit Erinnerung und Kalender-Abo), Websites, Teilen; dazu Gemeinsame Module, Schule (Fächer, Lernseiten, Klausuren, Noten), Marketing-Links (Kurzlinks mit Klickzahlen), Ideen.
 - Event planen: unter Projekte ein neues Projekt mit der Vorlage „Eventplan“ anlegen (oder im Chat „Ich will ein Event planen“). Darin Kosten, Einnahmen, Break-even, Aufgaben, Ablauf, Schichten, Gästeliste, Abendkasse. Nexus verkauft selbst keine Tickets, holt aber Verkaufszahlen aus Eventfrog.
 - In jedem Projekt: Stand (fertig, offen, welche KI zuletzt) und „Weitermachen mit“ Nexus-Chat, Claude, ChatGPT, Gemini oder Grok.
