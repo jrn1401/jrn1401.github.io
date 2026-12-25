@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-235 Einträge, Stand 2026-12-24. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+236 Einträge, Stand 2026-12-24. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -235,6 +235,7 @@ Sammel-Skill: `master-wissen`
 
 - Anthropic Skills (Plugin, schon da, gratis): Word, Excel, PowerPoint, PDF. In claude.ai eingebaut. Lizenz je Ordner. https://github.com/anthropics/skills Lizenz: keine Lizenz erkannt.
 - Knowledge Work Plugins (Plugin, bei bedarf, gratis): Anthropic-Plugins für Büro, Recht, Finanzen, Vertrieb. Nur die Bereiche, die gebraucht werden. https://github.com/anthropics/knowledge-work-plugins Lizenz: Apache-2.0.
+- Composio (Connector, bei bedarf, teils gratis): Viele Konten einmal verbinden und jeder KI über eine MCP-Adresse geben. Speichert die Zugänge zu deinen Konten in der eigenen Cloud (Stand 25.12.). https://composio.dev Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Zapier (Connector, bei bedarf, teils gratis): Viele Apps verbinden. Nur wenn ein direkter Connector fehlt. https://github.com/zapier/mcp Lizenz: MIT.
 - n8n (App, lohnt sich, gratis): Automatisierungen selbst hosten. Eigene Lizenz. https://github.com/n8n-io/n8n Lizenz: eigene Lizenz.
 - Make (App, bei bedarf, teils gratis): Automatisierungen zum Klicken. https://www.make.com Lizenz: Anbieter (proprietär oder nicht geprüft).

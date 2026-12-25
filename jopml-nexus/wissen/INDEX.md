@@ -69,6 +69,7 @@ Beispiel: „Nimm die UI aus Nexus“ → unter „UI-Bausteine“ nachsehen und
 - Videos und Bilder mit KI erzeugen (`video-ki`): Welche Wege es gibt und worauf du bei fremden Anbietern achten musst. https://jrn1401.github.io/jopml-nexus/wissen/video-ki.md
 - Großes Modell nur als Berater (`modelle-mischen`): Claude Code kann mit einem günstigeren Modell arbeiten und ein starkes nur an schweren Stellen fragen. https://jrn1401.github.io/jopml-nexus/wissen/modelle-mischen.md
 - Alte Anweisungen entrümpeln (`anweisungen-entruempeln`): Für ältere Modelle geschriebene Regeln bremsen neuere und kosten bei jeder Anfrage. https://jrn1401.github.io/jopml-nexus/wissen/anweisungen-entruempeln.md
+- KI ohne feste Bindung an einen Anbieter (`ki-ohne-anbieterbindung`): Ein Ordner für Wissen, Abläufe und Skills, Konnektoren an einer Stelle, eine Oberfläche für mehrere KIs. https://jrn1401.github.io/jopml-nexus/wissen/ki-ohne-anbieterbindung.md
 - Ein gemeinsames Gedächtnis für alle KIs (`zweites-gedaechtnis`): Entscheidungen und Projektstand in eigenen Notizen festhalten, die jede KI lesen kann. https://jrn1401.github.io/jopml-nexus/wissen/zweites-gedaechtnis.md
 - Zehn Dinge, die Nutzer mit deiner App tun (`app-haertetest`): Kurzer Test vor dem Teilen, der die häufigsten Ärgernisse findet. https://jrn1401.github.io/jopml-nexus/wissen/app-haertetest.md
 - Kostenlose Kurse zu KI (`kurse-ki`): Einstiege mit Zertifikat oder gute Videos, laut Video ohne Kosten. https://jrn1401.github.io/jopml-nexus/wissen/kurse-ki.md
@@ -78,7 +79,7 @@ Beispiel: „Nimm die UI aus Nexus“ → unter „UI-Bausteine“ nachsehen und
 - Claude besser einsetzen: Aufgaben, Subagenten, Skripte (`ki-arbeitsweise`): Geplante Aufgaben, Subagenten, Skripte statt Klickerei, PowerPoint, proaktive Agenten. https://jrn1401.github.io/jopml-nexus/wissen/ki-arbeitsweise.md
 - Was KI aus Videos lesen kann und wie du dich schützt (`ki-risiken`): PIN, Handschrift, Schredder, Lippen: die gezeigten Fähigkeiten und Gegenmittel. https://jrn1401.github.io/jopml-nexus/wissen/ki-risiken.md
 - Videos und Zertifikate zum KI-Lernen (`lernen-ki-videos`): Drei gute Lernvideos und sieben kostenlose Kurse mit Nachweis. https://jrn1401.github.io/jopml-nexus/wissen/lernen-ki-videos.md
-- Alle Videofunde: 213 Dateien einzeln (`video-funde-alle`): Vollständiges Verzeichnis, was in jedem Video und Bild steckt. https://jrn1401.github.io/jopml-nexus/wissen/video-funde-alle.md
+- Alle Videofunde: jede Datei einzeln (`video-funde-alle`): Vollständiges Verzeichnis, was in jedem Video und Bild steckt. https://jrn1401.github.io/jopml-nexus/wissen/video-funde-alle.md
 - Roblox-Spiel mit KI bauen (`roblox-mit-ki`): Ablauf von der Idee bis zum Test, Studio verbinden und fertige Aufträge zum Kopieren. https://jrn1401.github.io/jopml-nexus/wissen/roblox-mit-ki.md
 - Gespräche und Calls festhalten (`gespraeche-festhalten`): Abschrift zusammenfassen, in den Vault legen und später danach fragen. https://jrn1401.github.io/jopml-nexus/wissen/gespraeche-festhalten.md
 - KI-Zentrale: Bereiche und Helfer (`ki-zentrale`): Je Bereich ein Auftrag für deine KI, ein gemeinsames Gedächtnis. https://jrn1401.github.io/jopml-nexus/wissen/ki-zentrale.md
@@ -99,6 +100,7 @@ Beispiel: „Nimm die UI aus Nexus“ → unter „UI-Bausteine“ nachsehen und
 - Liste mit Karten, die am Handy passt (`ui-liste`): Einträge mit Titel, Erklärung und Knöpfen, die auf schmalen Bildschirmen umbrechen. https://jrn1401.github.io/jopml-nexus/wissen/ui-liste.md
 - Kopieren-Knopf mit Rückmeldung (`ui-kopieren`): Text in die Zwischenablage legen, auch auf dem iPhone, mit kurzer Meldung. https://jrn1401.github.io/jopml-nexus/wissen/ui-kopieren.md
 - Laden, leer und Fehler richtig zeigen (`ui-zustaende`): Die drei Zustände, die jede Ansicht braucht, damit niemand vor einer leeren Seite sitzt. https://jrn1401.github.io/jopml-nexus/wissen/ui-zustaende.md
+- Zehn Website-Effekte mit Namen (`ui-website-effekte`): Was sie tun, wofür sie passen, wie man sie beauftragt und ob sie am Handy taugen. https://jrn1401.github.io/jopml-nexus/wissen/ui-website-effekte.md
 - Oberflächen ohne KI-Einheitslook (`ui-ohne-ki-look`): Acht typische Zeichen für schnell generiertes Design und was du stattdessen machst. https://jrn1401.github.io/jopml-nexus/wissen/ui-ohne-ki-look.md
 - Zehn Animationen mit Namen (`ui-animationen`): Wenn du den Namen kennst, baut die KI die richtige Bewegung. https://jrn1401.github.io/jopml-nexus/wissen/ui-animationen.md
 - Stile, Paletten und Seitenaufbau (`ui-stile-layouts`): Begriffe und Farbpaare, mit denen du der KI genau sagst, wie es aussehen soll. https://jrn1401.github.io/jopml-nexus/wissen/ui-stile-layouts.md

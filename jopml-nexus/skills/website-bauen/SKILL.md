@@ -34,6 +34,8 @@ Eine Vorlage wählen: ruhiger Hero (Zeile, Nutzen, ein Satz, Haupt- und Nebenkno
 ## 5. Navigation und Bewegung
 Feste, ruhige Leiste oben; am Handy unten mit Text unter den Symbolen. Bewegung sparsam: Scroll Reveal einmal, Hover-Feedback, höchstens ein Effekt wie Magnetic Button. `prefers-reduced-motion` beachten.
 
+Effekte beim Namen nennen (Exploded View, Before/After, Image Accordion, 3D Parallax, Dither Explosion), höchstens zwei je Seite und nur, wenn sie etwas erklären. Am Handy prüfen, bei „weniger Bewegung“ und ohne Skript bleibt alles lesbar.
+
 ## 6. Baukasten oder selbst bauen
 | Weg | Wann |
 |---|---|

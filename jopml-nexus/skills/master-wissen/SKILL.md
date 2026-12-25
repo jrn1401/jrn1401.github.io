@@ -79,6 +79,7 @@ Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 ### Connectoren und Server
 
+- Composio (Connector, bei bedarf, teils gratis): Viele Konten einmal verbinden und jeder KI über eine MCP-Adresse geben. Speichert die Zugänge zu deinen Konten in der eigenen Cloud (Stand 25.12.). https://composio.dev Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Google Workspace (Connector, schon da, teils gratis): Gmail, Kalender, Docs und Drive. Connectoren in claude.ai. https://workspace.google.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Zapier (Connector, bei bedarf, teils gratis): Viele Apps verbinden. Nur wenn ein direkter Connector fehlt. https://github.com/zapier/mcp Lizenz: MIT.
 

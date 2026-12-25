@@ -526,6 +526,24 @@
    "source": "Videoauswertung, Datei 126, 127, 165 und 176"
   },
   {
+   "id": "ki-ohne-anbieterbindung",
+   "area": "tipps",
+   "title": "KI ohne feste Bindung an einen Anbieter",
+   "summary": "Ein Ordner für Wissen, Abläufe und Skills, Konnektoren an einer Stelle, eine Oberfläche für mehrere KIs.",
+   "tags": [
+    "second brain",
+    "anbieter",
+    "vault",
+    "composio",
+    "t3 code",
+    "konnektoren",
+    "mcp"
+   ],
+   "date": "2026-12-25",
+   "source": "Videoauswertung, Datei 216",
+   "warn": "Werkzeuge nicht installiert oder ausprobiert."
+  },
+  {
    "id": "zweites-gedaechtnis",
    "area": "tipps",
    "title": "Ein gemeinsames Gedächtnis für alle KIs",
@@ -579,6 +597,23 @@
    "date": "2026-12-22",
    "source": "Videoauswertung, Datei 21, 135, 155, 163, 168, 182 und 183",
    "warn": "Fremde Skills vorher prüfen."
+  },
+  {
+   "id": "ui-website-effekte",
+   "area": "ui",
+   "title": "Zehn Website-Effekte mit Namen",
+   "summary": "Was sie tun, wofür sie passen, wie man sie beauftragt und ob sie am Handy taugen.",
+   "tags": [
+    "effekte",
+    "scrollen",
+    "exploded view",
+    "before after",
+    "parallax",
+    "website",
+    "animation"
+   ],
+   "date": "2026-12-25",
+   "source": "Videoauswertung, Datei 217"
   },
   {
    "id": "ui-ohne-ki-look",
@@ -938,7 +973,7 @@
   {
    "id": "video-funde-alle",
    "area": "tipps",
-   "title": "Alle Videofunde: 213 Dateien einzeln",
+   "title": "Alle Videofunde: jede Datei einzeln",
    "summary": "Vollständiges Verzeichnis, was in jedem Video und Bild steckt.",
    "tags": [
     "videos",
@@ -946,7 +981,7 @@
     "alle funde"
    ],
    "date": "2026-12-23",
-   "source": "Videoauswertung, Datei 1 bis 213",
+   "source": "Videoauswertung, Datei 1 bis 217",
    "warn": "Angaben aus Kurzvideos, nicht einzeln geprüft."
   },
   {

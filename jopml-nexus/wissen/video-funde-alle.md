@@ -1,6 +1,6 @@
-# Alle Videofunde: 213 Dateien einzeln
+# Alle Videofunde: jede Datei einzeln
 
-Jede der 213 Dateien aus den Videos, mit Nummer, Inhalt und Einordnung. „NICHT“ heißt: bewusst nicht übernommen, Grund steht dabei.
+Jede Datei aus den Videos (214 und 215 stehen unter „Roblox-Spiel mit KI bauen“, „Gespräche und Calls festhalten“ und „KI-Zentrale“), mit Nummer, Inhalt und Einordnung. „NICHT“ heißt: bewusst nicht übernommen, Grund steht dabei.
 
 | Nr. | Inhalt | Art |
 |---|---|---|
@@ -217,3 +217,5 @@ Jede der 213 Dateien aus den Videos, mit Nummer, Inhalt und Einordnung. „NICHT
 | 211 | Bild: Vertrieb und Geld-Team: Stripe, Shopify, PayPal, Twenty, HubSpot, Hormozi Audit, Wondel Skills, Knowledge Work | KI PLUGINS |
 | 212 | Bild: Berater und Agenten-Team: Ruflo, Council Skill, Agency Agents, 100+ Subagents, wshobson agents, Official Plugins, Understand Anything, Ponytail | KI PLUGINS |
 | 213 | Bild: Schlussfolie „Kommentiere 2027 für alle 80“, Anleitung nur per Nachricht | KEIN |
+| 216 | Video (@patrickblumenschein, 1:49): KI-System ohne Anbieterbindung: Second Brain mit Wissen, Workflows, Skills; Composio; T3 Code; Claude, ChatGPT, Gemini, Codex, Muse; Gmail, Kalender, Notion, Slack, Drive | KI TIPP APP |
+| 217 | Video (@charles.unemployed, 0:52): 10 Effekte: Exploded View, Before/After Hero, Liquid Distortion, Venom Button, Spiral Gallery, Particle Portrait, Image Accordion, ASCII Animation, 3D Parallax, Dither Explosion | UI |
