@@ -1,1 +1,0 @@
-export{X as decodePngMetadata,Y as encodePngMetadata}from"./index-vkRiY-mD.js";
