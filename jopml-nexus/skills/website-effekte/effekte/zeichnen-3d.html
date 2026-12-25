@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zeichnung wird 3D</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-pad{width:100%;max-width:400px;aspect-ratio:4/3;display:block;margin:auto;border-radius:20px;border:1px solid var(--l);background:var(--s);touch-action:none}.fx-b{display:block;margin:12px auto;font:inherit;padding:10px 18px;border-radius:99px;border:0;background:var(--p);color:var(--on)}
+</style></head><body>
+<main class="demo">
+<div data-effekt="zeichnen-3d">
+<canvas class="fx-pad" width="800" height="600" aria-label="Zeichenfläche"></canvas><button class="fx-b" type="button">In 3D</button>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="zeichnen-3d"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = root.querySelector("canvas"), c = cv.getContext("2d"), btn = root.querySelector("button"); c.scale(2,2);
+let strokes = [[[90,250],[90,140],[200,60],[310,140],[310,250],[90,250]]], three = false, ry = .6, rx = -.25, cur = null, last = null, spin = 0;
+const pr = ([x,y], z) => { const X = x-200, Y = y-150, x1 = X*Math.cos(ry)+z*Math.sin(ry), z1 = -X*Math.sin(ry)+z*Math.cos(ry), y2 = Y*Math.cos(rx)-z1*Math.sin(rx), z2 = Y*Math.sin(rx)+z1*Math.cos(rx), f = 620/(620+z2); return [200+x1*f, 150+y2*f, z2]; };
+const path = (p) => { c.beginPath(); p.forEach((q,i) => i ? c.lineTo(q[0],q[1]) : c.moveTo(q[0],q[1])); };
+function paint() { const col = getComputedStyle(document.documentElement).getPropertyValue("--p").trim(); c.clearRect(0,0,400,300); c.lineJoin = c.lineCap = "round"; c.strokeStyle = col; c.lineWidth = 3;
+  if (!three) return strokes.forEach((s) => { path(s); c.stroke(); });
+  const faces = []; strokes.forEach((s) => s.slice(1).forEach((p,i) => { const q = [pr(s[i],-35), pr(p,-35), pr(p,35), pr(s[i],35)]; faces.push({ q, z: q.reduce((a,v) => a+v[2],0)/4 }); }));
+  faces.sort((a,b) => b.z-a.z).forEach((f) => { path(f.q); c.closePath(); c.globalAlpha = .35; c.fillStyle = col; c.fill(); c.globalAlpha = 1; c.stroke(); }); }
+const loop = () => { ry += .008; paint(); spin = requestAnimationFrame(loop); };
+const stop = () => { cancelAnimationFrame(spin); spin = 0; };
+const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)*400/r.width, (e.clientY-r.top)*300/r.height]; };
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); stop(); last = pos(e); if (!three) { cur = [last]; strokes.push(cur); } });
+cv.addEventListener("pointermove", (e) => { if (!last) return; const p = pos(e); if (three) { ry += (p[0]-last[0])*.012; rx = Math.max(-1.2, Math.min(1.2, rx-(p[1]-last[1])*.012)); } else if (Math.hypot(p[0]-last[0], p[1]-last[1]) > 6) cur.push(p); else return; last = p; paint(); });
+const end = () => { cur = last = null; }; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+btn.addEventListener("click", () => { three = !three; btn.textContent = three ? "Zurück" : "In 3D"; stop(); paint(); if (three && !still) spin = requestAnimationFrame(loop); });
+paint();
+})();
+</script>
+</body></html>

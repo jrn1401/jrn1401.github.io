@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Schwebende Glasleiste mit Hauptknopf</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-dock{display:flex;justify-content:space-around;align-items:end;gap:4px;max-width:360px;margin:auto;padding:8px;border-radius:28px;border:1px solid var(--l);background:color-mix(in srgb,var(--s) 70%,transparent);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-inline-width:1px}
+.fx-dock input{position:absolute;opacity:0}.fx-dock label{flex:1;text-align:center;font-size:12px;padding:8px 2px;border-radius:18px;color:var(--m);cursor:pointer;transition:background .3s,color .3s}.fx-dock b{display:block;font-size:20px}
+.fx-dock input:checked+label{color:var(--t);background:radial-gradient(60% 70% at 50% 0,color-mix(in srgb,var(--p) 45%,transparent),transparent)}.fx-dock input:focus-visible+label{outline:2px solid var(--t)}
+.fx-main{width:60px;height:60px;border-radius:50%;border:0;background:var(--p);color:var(--on);font-size:30px;margin-bottom:14px;box-shadow:0 12px 24px -8px var(--p)}
+</style></head><body>
+<main class="demo">
+<div data-effekt="glas-leiste">
+<nav class="fx-dock" aria-label="Hauptmenü"><input type="radio" name="fx-n" id="fx-n1" checked><label for="fx-n1"><b>⌂</b>Start</label><input type="radio" name="fx-n" id="fx-n2"><label for="fx-n2"><b>☰</b>Liste</label><button type="button" class="fx-main" aria-label="Neu">+</button><input type="radio" name="fx-n" id="fx-n3"><label for="fx-n3"><b>★</b>Merken</label><input type="radio" name="fx-n" id="fx-n4"><label for="fx-n4"><b>☺</b>Ich</label></nav>
+</div>
+</main>
+</body></html>

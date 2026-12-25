@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Video, das nur sichtbar läuft</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-vid{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--l);background:var(--s)}.fx-vid video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.fx-vid button{position:absolute;right:12px;bottom:12px;font:inherit;padding:8px 14px;border-radius:99px;border:0;background:var(--t);color:var(--bg)}
+</style></head><body>
+<main class="demo">
+<div data-effekt="sicht-video">
+<div class="fx-vid"><video muted loop playsinline preload="none" poster="" aria-label="Aufnahme"><source src="aufnahme.mp4" type="video/mp4"></video><button type="button">Abspielen</button></div>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="sicht-video"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const v = root.querySelector("video"), b = root.querySelector("button"); let held = still;
+const label = () => (b.textContent = v.paused ? "Abspielen" : "Anhalten");
+v.addEventListener("play", label); v.addEventListener("pause", label);
+const play = () => v.play()?.catch(label);
+b.addEventListener("click", () => { held = !v.paused; if (v.paused) play(); else v.pause(); });
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!held) play(); }, { threshold: 0.4 }).observe(v);
+})();
+</script>
+</body></html>

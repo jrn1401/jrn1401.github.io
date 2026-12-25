@@ -1,6 +1,6 @@
 {
   "schema": "nexus-skills/1",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "Einzige Quelle für alle Nexus-Skills. tools/catalog/build.py erzeugt daraus skills/<id>/SKILL.md (einheitlich, 13 Abschnitte) und skills/<id>.zip. Handgeschriebene Skills (generated=false) werden nur gezippt.",
   "skills": [
     {
@@ -1253,10 +1253,10 @@
         "was schon installiert ist"
       ],
       "steps": [
-        "Aufgabe einordnen und nur den passenden Teil-Skill wählen: website-bauen, ui-ohne-ki-look, design-system, website-compliance.",
+        "Aufgabe einordnen und nur den passenden Teil-Skill wählen: website-wirkung, website-effekte, website-bauen, ui-ohne-ki-look, design-system, website-compliance.",
         "Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.",
         "Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.",
-        "Reihenfolge bei einer neuen Seite: website-bauen, dann design-system, dann ui-ohne-ki-look, zum Schluss website-compliance.",
+        "Reihenfolge bei einer neuen Seite: website-wirkung, dann website-bauen, bei Bedarf website-effekte, dann design-system, dann ui-ohne-ki-look, zum Schluss website-compliance.",
         "Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.",
         "Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten."
       ],
@@ -1631,6 +1631,67 @@
       ],
       "aliases": [],
       "implies": []
+    },
+    {
+      "id": "das-kannst-du-bauen",
+      "title": "Das kannst du alles bauen",
+      "area": "Steuerung",
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "generated": false,
+      "description": "Einstieg nach Vorhaben (Website, Event, App, Video, Automatisierung, Homelab): welcher Skill mit Code dafür da ist. Zuerst lesen.",
+      "triggers": [
+        "was kann ich bauen",
+        "was geht",
+        "neues projekt",
+        "idee",
+        "vorhaben",
+        "einstieg"
+      ],
+      "aliases": [],
+      "implies": []
+    },
+    {
+      "id": "website-effekte",
+      "title": "Website-Effekte mit Code",
+      "area": "Design",
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "generated": false,
+      "description": "Website-Effekte und Bausteine als lauffähiger eigener Code mit Prompt, Einsatz und Grenzen.",
+      "triggers": [
+        "effekt",
+        "animation",
+        "scroll",
+        "parallax",
+        "exploded view",
+        "vorher nachher",
+        "galerie",
+        "lebendiger"
+      ],
+      "aliases": [],
+      "implies": []
+    },
+    {
+      "id": "website-wirkung",
+      "title": "Was eine Seite hochwertig macht",
+      "area": "Design",
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "generated": false,
+      "description": "Aufbau, Schrift, Farbe, Rhythmus, echte Bilder, Bewegung und was man weglässt.",
+      "triggers": [
+        "startseite",
+        "hochwertig",
+        "design",
+        "infoseite",
+        "wirkt billig",
+        "schöner"
+      ],
+      "aliases": [],
+      "implies": [
+        "website-effekte"
+      ]
     }
   ]
 }

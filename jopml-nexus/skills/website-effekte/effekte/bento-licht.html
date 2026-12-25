@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bento-Kacheln mit Zeigerlicht</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fx-tile{position:relative;overflow:hidden;padding:24px;min-height:150px;border-radius:22px;border:1px solid var(--l);background:var(--s)}.fx-wide{grid-column:span 3}
+.fx-tile::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-30%),color-mix(in srgb,var(--p) 22%,transparent),transparent 70%);opacity:0;transition:opacity .3s}.fx-tile:hover::before{opacity:1}
+@media (max-width:640px){.fx-bento{grid-template-columns:1fr}.fx-wide{grid-column:auto}}
+</style></head><body>
+<main class="demo">
+<div data-effekt="bento-licht">
+<div class="fx-bento"><article class="fx-tile fx-wide"><h3>Hauptsache</h3><p>Das Wichtigste groß.</p></article><article class="fx-tile"><h3>Zwei</h3></article><article class="fx-tile"><h3>Drei</h3></article><article class="fx-tile"><h3>Vier</h3></article></div>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="bento-licht"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+root.querySelectorAll(".fx-tile").forEach((t) => t.addEventListener("pointermove", (e) => { const r = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); }, { passive: true }));
+})();
+</script>
+</body></html>

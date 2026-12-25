@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Titelbild mit Tiefe</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-hero{position:relative;overflow:hidden;border-radius:24px;padding:96px 28px 72px;text-align:center}
+.fx-art{position:absolute;inset:-60px 0;background:radial-gradient(90% 70% at 70% 20%,color-mix(in srgb,var(--p) 55%,transparent),transparent 70%),radial-gradient(70% 60% at 15% 90%,color-mix(in srgb,var(--p2) 35%,transparent),transparent 70%),var(--s);background-size:cover;background-position:center;transform:translateY(var(--par,0px))}
+.fx-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--bg))}
+.fx-hero h1{position:relative;font-size:clamp(34px,7vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}.fx-hero h1 span{color:var(--p)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.fx-art:not(.fx-js){animation:fx-par linear both;animation-timeline:view();animation-range:exit}@keyframes fx-par{to{transform:translateY(60px)}}}}
+</style></head><body>
+<main class="demo">
+<div class="demo-gap">nach unten scrollen</div>
+<div data-effekt="hero-parallaxe">
+<header class="fx-hero"><div class="fx-art" data-bild="Titelbild" aria-hidden="true"></div><h1>Ein starker Satz. <span>Und was er dir bringt.</span></h1></header>
+</div>
+<div class="demo-gap">nach unten scrollen</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="hero-parallaxe"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) return;
+const art = root.querySelector(".fx-art"); art.classList.add("fx-js");
+const frame = () => art.style.setProperty("--par", Math.min(60, scrollY*0.18 - 40) + "px");
+let queued = false;
+const run = () => { queued = false; frame(); };
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+addEventListener("resize", run); frame();
+})();
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Antippbare Auswahl mit Antwort</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-pick{border:0;padding:0;margin:0}.fx-pick legend{color:var(--m);margin-bottom:10px}.fx-pick input{position:absolute;opacity:0}
+.fx-pick label{display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:99px;border:1px solid var(--l);background:var(--s);cursor:pointer;animation:fx-pop .5s var(--ease) both}
+.fx-pick input:checked+label{background:var(--p);color:var(--on);border-color:var(--p)}.fx-pick input:focus-visible+label{outline:2px solid var(--t)}
+.fx-out{display:none;margin-top:8px;padding:18px;border-radius:18px;background:var(--s);border:1px solid var(--l);animation:fx-pop .35s var(--ease)}
+.fx-pick input:nth-of-type(1):checked~.fx-o0,.fx-pick input:nth-of-type(2):checked~.fx-o1,.fx-pick input:nth-of-type(3):checked~.fx-o2{display:block}
+.fx-out span{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border-radius:8px;background:var(--s2);font-size:14px}@keyframes fx-pop{from{opacity:0;translate:0 14px}}
+</style></head><body>
+<main class="demo">
+<div data-effekt="antipp-auswahl">
+<fieldset class="fx-pick"><legend>Wie möchtest du es?</legend><input type="radio" name="fx-w" id="fx-w0" checked><label for="fx-w0">Abholen</label><input type="radio" name="fx-w" id="fx-w1"><label for="fx-w1">Liefern</label><input type="radio" name="fx-w" id="fx-w2"><label for="fx-w2">Vor Ort</label><div class="fx-out fx-o0"><p>Wir holen es ab.</p><span>Termin</span><span>Abholen</span></div><div class="fx-out fx-o1"><p>Kommt per Post.</p><span>Adresse</span><span>Zahlen</span><span>Versand</span></div><div class="fx-out fx-o2"><p>Du kommst vorbei.</p><span>Öffnungszeiten</span></div></fieldset>
+</div>
+</main>
+</body></html>

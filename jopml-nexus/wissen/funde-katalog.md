@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-236 Einträge, Stand 2026-12-24. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+246 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -34,6 +34,10 @@ Sammel-Skill: `master-website`
 - Jitter (App, bei bedarf, teils gratis): Motion-Design im Browser. https://jitter.video Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Typeform (App, nicht nötig, teils gratis): Formulare und Umfragen. Im Video ersetzt durch Google Forms. https://www.typeform.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Mixpanel (App, nicht nötig, teils gratis): Nutzung einer App messen. Im Video ersetzt durch PostHog. https://mixpanel.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- GSAP Skills (Skill, bei bedarf, gratis): Offizielle Anleitungen für Animationen mit der Bibliothek GSAP (Scroll, Zeitleisten). Von GreenSock. Die Bibliothek GSAP hat eigene Bedingungen, vorher lesen. https://github.com/greensock/gsap-skills Lizenz: MIT.
+- Skills von Emil Kowalski (Skill, bei bedarf, gratis): Regeln für gute Oberflächen und Bewegung im Detail. https://github.com/emilkowalski/skills Lizenz: MIT.
+- Vercel Agent Skills (Skill, bei bedarf, gratis): Sammlung von Vercel, unter anderem Prüfregeln für Web-Oberflächen und React. Nur verlinkt. https://github.com/vercel-labs/agent-skills Lizenz: keine Lizenzdatei erkannt.
+- Stitch Skills (Skill, bei bedarf, gratis): Entwürfe mit Google Stitch in Code überführen. Braucht den Stitch-MCP-Server. https://github.com/google-labs-code/stitch-skills Lizenz: Apache-2.0.
 
 ## Programmieren
 
@@ -71,6 +75,10 @@ Sammel-Skill: `master-entwicklung`
 - PayPal (Connector, bei bedarf, teils gratis): PayPal-Zahlungen. https://github.com/paypal/agent-toolkit Lizenz: Apache-2.0.
 - Shopify (Plugin, nicht nötig, bezahlt): Online-Shop. Nur mit eigenem Shop. https://github.com/Shopify/Shopify-AI-Toolkit Lizenz: MIT.
 - Termphin (App, bei bedarf, teils gratis): SSH am Handy, Sitzungen bleiben, Meldung wenn der Agent wartet. Nur die Product-Hunt-Seite gefunden. https://www.producthunt.com/products/termphin Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Supabase Agent Skills (Skill, bei bedarf, gratis): Offizielle Regeln für Datenbank und Rechte mit Supabase. https://github.com/supabase/agent-skills Lizenz: MIT.
+- Cloudflare Skills (Skill, bei bedarf, gratis): Bauen und Veröffentlichen auf Cloudflare. https://github.com/cloudflare/skills Lizenz: Apache-2.0.
+- Expo Skills (Skill, bei bedarf, gratis): Handy-Apps mit Expo bauen und veröffentlichen. https://github.com/expo/skills Lizenz: MIT.
+- Playwright MCP (Connector, bei bedarf, gratis): Die KI bedient einen Browser und testet Webseiten. https://github.com/microsoft/playwright-mcp Lizenz: Apache-2.0.
 
 ## Sicherheit und Recht
 
@@ -82,6 +90,7 @@ Sammel-Skill: `master-sicherheit`
 - Bitwarden (App, bei bedarf, teils gratis): Passwort-Manager. https://bitwarden.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - 1Password (App, nicht nötig, bezahlt): Passwort-Manager im Abo. Vaultwarden oder Bitwarden reichen. https://1password.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - LastPass (App, nicht nötig, teils gratis): Passwortmanager. Im Video ersetzt durch Vaultwarden. https://www.lastpass.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Trail of Bits Skills (Skill, bei bedarf, gratis): Sicherheitsprüfung von Code. Bei Übernahme von Text Urheber nennen und gleich lizenzieren. https://github.com/trailofbits/skills Lizenz: CC-BY-SA-4.0.
 
 ## KI und Verbrauch
 
@@ -277,6 +286,7 @@ Sammel-Skill: `master-wissen`
 - Miro (App, nicht nötig, teils gratis): Online-Whiteboard. Im Video ersetzt durch Excalidraw. https://miro.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - YNAB (App, nicht nötig, bezahlt): Haushaltsbudget planen. Im Video ersetzt durch Actual Budget. https://www.ynab.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - iCloud+ (App, bei bedarf, bezahlt): Apple-Speicher für Fotos und Dateien. https://www.apple.com/icloud/ Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Awesome Claude Skills (Skill, bei bedarf, gratis): Liste weiterer Skills zum Stöbern. Nur eine Liste, jeden Eintrag einzeln prüfen. https://github.com/ComposioHQ/awesome-claude-skills Lizenz: keine Lizenzdatei erkannt.
 
 ## Bewusst nicht aufgenommen
 

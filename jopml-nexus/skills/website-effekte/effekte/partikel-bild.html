@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Partikel-Porträt</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-part{display:block;width:100%;aspect-ratio:4/3;border-radius:22px;background:var(--s);touch-action:pan-y}
+</style></head><body>
+<main class="demo">
+<div data-effekt="partikel-bild">
+<canvas class="fx-part" data-text="HALLO" role="img" aria-label="Punktwolke: HALLO"></canvas>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="partikel-bild"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = root.querySelector("canvas"), c = cv.getContext("2d"), W = cv.width = 640, H = cv.height = 480;
+c.font = "800 170px system-ui"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff"; c.fillText(cv.dataset.text, W/2, H/2, W*.9);
+// Für ein Foto: hier c.drawImage(img, 0, 0, W, H) und die Helligkeit statt der Deckkraft lesen
+const px = c.getImageData(0, 0, W, H).data, dots = [];
+for (let y = 0; y < H; y += 6) for (let x = 0; x < W; x += 6) if (px[(y*W+x)*4+3] > 128) dots.push({ x: x-W/2, y: y-H/2, z: (Math.random()-.5)*60, dx: 0, dy: 0 });
+let mx = 1e4, my = 1e4, t = 0, on = true;
+const paint = () => { const col = getComputedStyle(document.documentElement).getPropertyValue("--p"), a = still ? 0 : Math.sin(t += .012)*.5; c.clearRect(0,0,W,H); c.fillStyle = col;
+  for (const d of dots) { const X = d.x*Math.cos(a)+d.z*Math.sin(a), Z = -d.x*Math.sin(a)+d.z*Math.cos(a), f = 600/(600+Z), sx = W/2+X*f, sy = H/2+d.y*f, ex = sx-mx, ey = sy-my, dist = Math.hypot(ex,ey);
+    if (dist < 70) { d.dx += ex/dist*3; d.dy += ey/dist*3; } d.dx *= .9; d.dy *= .9; c.fillRect(sx+d.dx, sy+d.dy, 3.4*f, 3.4*f); }
+  if (!still && on) requestAnimationFrame(paint); };
+cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mx = (e.clientX-r.left)*W/r.width; my = (e.clientY-r.top)*H/r.height; });
+cv.addEventListener("pointerleave", () => (mx = my = 1e4));
+new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) paint(); }).observe(cv); paint();
+})();
+</script>
+</body></html>

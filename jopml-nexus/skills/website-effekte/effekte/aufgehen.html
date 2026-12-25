@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nach und nach aufgehen</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));list-style:none;padding:0}
+.fx-cards li{padding:22px;border-radius:18px;background:var(--s);border:1px solid var(--l)}
+.fx-wait li{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.fx-wait li.in{opacity:1;transform:none}
+</style></head><body>
+<main class="demo">
+<div class="demo-gap">nach unten scrollen</div>
+<div data-effekt="aufgehen">
+<ul class="fx-cards"><li><b>Eins</b><p>Kurzer Satz.</p></li><li><b>Zwei</b><p>Kurzer Satz.</p></li><li><b>Drei</b><p>Kurzer Satz.</p></li></ul>
+</div>
+<div class="demo-gap">nach unten scrollen</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="aufgehen"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) return;
+const list = root.querySelector(".fx-cards"); list.classList.add("fx-wait");
+const seen = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => { e.target.style.transitionDelay = i*90 + "ms"; e.target.classList.add("in"); seen.unobserve(e.target); }), { threshold: 0.08 });
+[...list.children].forEach((el) => seen.observe(el));
+})();
+</script>
+</body></html>

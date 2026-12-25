@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3D-Parallaxe aus Ebenen</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-depth{perspective:800px;touch-action:pan-y}.fx-stage{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.fx-lay{position:absolute;inset:-5%;translate:calc(var(--x,0)*var(--d)) calc(var(--y,0)*var(--d));transition:translate .2s ease-out;background-size:cover;display:grid;place-items:center}
+.fx-l1{--d:-8px;background:radial-gradient(60% 55% at 30% 30%,var(--p2),transparent 70%),radial-gradient(70% 70% at 80% 80%,var(--p),transparent 70%),var(--s2)}.fx-l2{--d:14px}.fx-l2::before{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:var(--p);box-shadow:0 30px 60px #0007}.fx-l3{--d:30px;place-items:end center;padding-bottom:14%;font-size:40px;font-weight:800}
+</style></head><body>
+<main class="demo">
+<div data-effekt="tiefen-parallaxe">
+<div class="fx-depth"><div class="fx-stage"><div class="fx-lay fx-l1" data-bild="Hintergrund"></div><div class="fx-lay fx-l2" data-bild="Motiv"></div><div class="fx-lay fx-l3">TIEFE</div></div></div>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="tiefen-parallaxe"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) return;
+const box = root.querySelector(".fx-depth"), st = box.querySelector(".fx-stage");
+const set = (x, y) => { st.style.setProperty("--x", x); st.style.setProperty("--y", y); st.style.setProperty("--rx", -y*5 + "deg"); st.style.setProperty("--ry", x*7 + "deg"); };
+box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); set((e.clientX-r.left)/r.width*2-1, (e.clientY-r.top)/r.height*2-1); });
+box.addEventListener("pointerleave", () => set(0, 0));
+addEventListener("scroll", () => { const r = box.getBoundingClientRect(); set(0, Math.max(-1, Math.min(1, (r.top + r.height/2)/innerHeight*2-1))); }, { passive: true });
+})();
+</script>
+</body></html>

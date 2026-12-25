@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kippende Karte</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-tilt{perspective:800px;display:grid;place-items:center}.fx-card{width:260px;padding:32px 24px;border-radius:22px;background:var(--s);border:1px solid var(--l);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out;box-shadow:0 30px 60px -30px #0008}
+</style></head><body>
+<main class="demo">
+<div data-effekt="kipp-karte">
+<div class="fx-tilt"><article class="fx-card"><h3>Produkt</h3><p>Ein Satz dazu.</p></article></div>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="kipp-karte"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) return;
+const card = root.querySelector(".fx-card");
+card.addEventListener("pointermove", (e) => { const r = card.getBoundingClientRect(); card.style.setProperty("--ry", ((e.clientX-r.left)/r.width-.5)*14 + "deg"); card.style.setProperty("--rx", (.5-(e.clientY-r.top)/r.height)*14 + "deg"); });
+card.addEventListener("pointerleave", () => { card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); });
+})();
+</script>
+</body></html>

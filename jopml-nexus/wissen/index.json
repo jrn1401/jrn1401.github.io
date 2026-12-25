@@ -110,6 +110,27 @@
  ],
  "entries": [
   {
+   "id": "skill-das-kannst-du-bauen",
+   "area": "skills",
+   "title": "Das kannst du alles bauen",
+   "summary": "Einstieg nach Vorhaben (Website, Event, App, Video, Automatisierung, Homelab): welcher Skill mit Code dafür da ist. Zuerst lesen.",
+   "tags": [
+    "was kann ich bauen",
+    "was geht",
+    "neues projekt",
+    "idee",
+    "vorhaben",
+    "einstieg",
+    "das-kannst-du-bauen"
+   ],
+   "date": "2026-12-25",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/das-kannst-du-bauen/SKILL.md"
+   ],
+   "zip": "skills/das-kannst-du-bauen.zip"
+  },
+  {
    "id": "skill-jopml-master",
    "area": "skills",
    "title": "JOPML Master",
@@ -515,7 +536,9 @@
    "date": "2026-12-17",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/event-management/SKILL.md"
+    "skills/event-management/SKILL.md",
+    "skills/event-management/kalkulator.html",
+    "skills/event-management/vorlagen.md"
    ],
    "zip": "skills/event-management.zip"
   },
@@ -813,7 +836,8 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/app-status/SKILL.md"
+    "skills/app-status/SKILL.md",
+    "skills/app-status/vorlage-status.html"
    ],
    "zip": "skills/app-status.zip"
   },
@@ -973,6 +997,86 @@
     "skills/nexus/SKILL.md"
    ],
    "zip": "skills/nexus.zip"
+  },
+  {
+   "id": "skill-website-effekte",
+   "area": "skills",
+   "title": "Website-Effekte mit Code",
+   "summary": "Website-Effekte und Bausteine als lauffähiger eigener Code mit Prompt, Einsatz und Grenzen.",
+   "tags": [
+    "effekt",
+    "animation",
+    "scroll",
+    "parallax",
+    "exploded view",
+    "vorher nachher",
+    "galerie",
+    "lebendiger",
+    "website-effekte"
+   ],
+   "date": "2026-12-25",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/website-effekte/SKILL.md",
+    "skills/website-effekte/effekte.json",
+    "skills/website-effekte/effekte/antipp-auswahl.html",
+    "skills/website-effekte/effekte/ascii-video.html",
+    "skills/website-effekte/effekte/aufgehen.html",
+    "skills/website-effekte/effekte/beat-pult.html",
+    "skills/website-effekte/effekte/bento-licht.html",
+    "skills/website-effekte/effekte/bild-akkordeon.html",
+    "skills/website-effekte/effekte/code-eingabe.html",
+    "skills/website-effekte/effekte/dither-explosion.html",
+    "skills/website-effekte/effekte/faeden-knopf.html",
+    "skills/website-effekte/effekte/fluss-linie.html",
+    "skills/website-effekte/effekte/geraete-wechsler.html",
+    "skills/website-effekte/effekte/glas-leiste.html",
+    "skills/website-effekte/effekte/hero-parallaxe.html",
+    "skills/website-effekte/effekte/heute-neu.html",
+    "skills/website-effekte/effekte/kette-protokoll.html",
+    "skills/website-effekte/effekte/kipp-fenster.html",
+    "skills/website-effekte/effekte/kipp-karte.html",
+    "skills/website-effekte/effekte/laufbaender.html",
+    "skills/website-effekte/effekte/leitungs-karte.html",
+    "skills/website-effekte/effekte/lese-navigation.html",
+    "skills/website-effekte/effekte/magnet-knopf.html",
+    "skills/website-effekte/effekte/partikel-bild.html",
+    "skills/website-effekte/effekte/satz-umbau.html",
+    "skills/website-effekte/effekte/schalter-regeln.html",
+    "skills/website-effekte/effekte/scroll-geschichte.html",
+    "skills/website-effekte/effekte/seitenaufbauten.html",
+    "skills/website-effekte/effekte/seitliche-rolle.html",
+    "skills/website-effekte/effekte/sicht-video.html",
+    "skills/website-effekte/effekte/spiral-galerie.html",
+    "skills/website-effekte/effekte/such-kacheln.html",
+    "skills/website-effekte/effekte/tiefen-parallaxe.html",
+    "skills/website-effekte/effekte/vorher-nachher.html",
+    "skills/website-effekte/effekte/wellen-verzerrung.html",
+    "skills/website-effekte/effekte/zeichnen-3d.html",
+    "skills/website-effekte/effekte/zerlegter-stapel.html"
+   ],
+   "zip": "skills/website-effekte.zip"
+  },
+  {
+   "id": "skill-website-wirkung",
+   "area": "skills",
+   "title": "Was eine Seite hochwertig macht",
+   "summary": "Aufbau, Schrift, Farbe, Rhythmus, echte Bilder, Bewegung und was man weglässt.",
+   "tags": [
+    "startseite",
+    "hochwertig",
+    "design",
+    "infoseite",
+    "wirkt billig",
+    "schöner",
+    "website-wirkung"
+   ],
+   "date": "2026-12-25",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/website-wirkung/SKILL.md"
+   ],
+   "zip": "skills/website-wirkung.zip"
   },
   {
    "id": "plugin-pflichten-fristen",

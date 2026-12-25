@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spiral-Galerie</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-spi{position:relative;height:420px;overflow:hidden;display:grid;place-items:center}.fx-spi h2{position:relative;z-index:1;margin:0;font-size:34px}
+.fx-ring{position:absolute;inset:0;animation:fx-turn 40s linear infinite}.fx-spi:hover .fx-ring{animation-play-state:paused}@keyframes fx-turn{to{rotate:360deg}}
+.fx-ring figure{position:absolute;left:50%;top:50%;margin:0;width:74px;height:74px;translate:-50% -50%;border-radius:16px;background:radial-gradient(60% 55% at 30% 30%,var(--p2),transparent 70%),radial-gradient(70% 70% at 80% 80%,var(--p),transparent 70%),var(--s2);background-size:cover;display:grid;place-items:center;font-weight:700;
+ transform:rotate(calc(var(--i)*47deg)) translateX(calc(96px + var(--i)*11px)) rotate(calc(var(--i)*-47deg)) scale(calc(.65 + var(--i)*.05))}
+@media (prefers-reduced-motion:reduce){.fx-ring{animation:none}}
+</style></head><body>
+<main class="demo">
+<div data-effekt="spiral-galerie">
+<div class="fx-spi"><div class="fx-ring"><figure style="--i:0" data-bild="Projekt 1"><span>1</span></figure><figure style="--i:1" data-bild="Projekt 2"><span>2</span></figure><figure style="--i:2" data-bild="Projekt 3"><span>3</span></figure><figure style="--i:3" data-bild="Projekt 4"><span>4</span></figure><figure style="--i:4" data-bild="Projekt 5"><span>5</span></figure><figure style="--i:5" data-bild="Projekt 6"><span>6</span></figure><figure style="--i:6" data-bild="Projekt 7"><span>7</span></figure><figure style="--i:7" data-bild="Projekt 8"><span>8</span></figure><figure style="--i:8" data-bild="Projekt 9"><span>9</span></figure><figure style="--i:9" data-bild="Projekt 10"><span>10</span></figure></div><h2>Arbeiten</h2></div>
+</div>
+</main>
+</body></html>

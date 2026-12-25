@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Navigation mit Lesefortschritt</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-nav{position:fixed;inset:0 0 auto;z-index:5;transition:background .3s}
+.fx-nav.stuck{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 1px 0 var(--l)}
+.fx-nav ul{display:flex;gap:4px;overflow-x:auto;list-style:none;margin:0 auto;padding:10px 16px;max-width:760px}
+.fx-nav a{display:block;white-space:nowrap;padding:8px 14px;border-radius:99px;color:var(--m);text-decoration:none}.fx-nav a[aria-current]{color:var(--t);background:var(--s2)}
+.fx-read{display:block;height:2px;background:var(--p);transform-origin:0 50%;transform:scaleX(var(--read,0))}
+.fx-sec{min-height:70vh;padding-top:80px;scroll-margin-top:40px}
+</style></head><body>
+<main class="demo">
+<div data-effekt="lese-navigation">
+<nav class="fx-nav" aria-label="Abschnitte"><ul><li><a href="#a">Idee</a></li><li><a href="#b">So geht's</a></li><li><a href="#c">Preise</a></li></ul><i class="fx-read" aria-hidden="true"></i></nav>
+<section class="fx-sec" id="a"><h2>Idee</h2></section><section class="fx-sec" id="b"><h2>So geht's</h2></section><section class="fx-sec" id="c"><h2>Preise</h2></section>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="lese-navigation"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nav = root.querySelector(".fx-nav"), links = [...nav.querySelectorAll("a")], targets = links.map((a) => document.querySelector(a.hash));
+const frame = () => { nav.classList.toggle("stuck", scrollY > 8);
+  nav.style.setProperty("--read", Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+  let on = 0; targets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight*0.45) on = i; });
+  links.forEach((a, i) => (i === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))); };
+let queued = false;
+const run = () => { queued = false; frame(); };
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+addEventListener("resize", run); frame();
+})();
+</script>
+</body></html>

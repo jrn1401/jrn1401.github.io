@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gegenläufige Laufbänder</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-rib{overflow:hidden;border-block:1px solid var(--l);padding:14px 0}.fx-rib p{margin:6px 0;white-space:nowrap;font-size:clamp(28px,6vw,52px);font-weight:750;letter-spacing:-.02em;transform:translateX(var(--x,-120px))}.fx-rib p+p{color:var(--m)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.fx-rib p:not(.fx-js){animation:fx-drift linear both;animation-timeline:view()}.fx-rib p+p:not(.fx-js){animation-direction:reverse}@keyframes fx-drift{from{transform:translateX(0)}to{transform:translateX(-320px)}}}}
+</style></head><body>
+<main class="demo">
+<div class="demo-gap">nach unten scrollen</div>
+<div data-effekt="laufbaender">
+<div class="fx-rib"><p data-drift="-1">Planen · Bauen · Testen · Teilen · Planen · Bauen · Testen · Teilen</p><p data-drift="1">Handy · Tablet · PC · Anzeige · Handy · Tablet · PC · Anzeige</p></div>
+</div>
+<div class="demo-gap">nach unten scrollen</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="laufbaender"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) return;
+const lines = [...root.querySelectorAll("[data-drift]")];
+lines.forEach((p) => p.classList.add("fx-js"));
+const frame = () => lines.forEach((p) => p.style.setProperty("--x", (-260 + Number(p.dataset.drift) * (innerHeight/2 - p.getBoundingClientRect().top) * 0.35) + "px"));
+let queued = false;
+const run = () => { queued = false; frame(); };
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+addEventListener("resize", run); frame();
+})();
+</script>
+</body></html>

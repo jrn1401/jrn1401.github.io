@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leitungen von der Mitte</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-hub{position:relative;text-align:center}.fx-hub svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.fx-hub path{fill:none;stroke:var(--l);stroke-width:2}.fx-hub path.on{stroke:var(--p);stroke-dasharray:8 8;animation:fx-flow 1s linear infinite}@keyframes fx-flow{to{stroke-dashoffset:-32}}
+.fx-core{position:relative;display:inline-block;padding:18px 28px;border-radius:20px;background:var(--s);border:1px solid var(--p);font-weight:700}
+.fx-pts{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:72px}.fx-pts button{font:inherit;padding:10px 16px;border-radius:14px;border:1px solid var(--l);background:var(--s);color:var(--t)}.fx-pts button[aria-pressed=true]{border-color:var(--p)}.fx-say{position:relative;min-height:48px;color:var(--m)}
+</style></head><body>
+<main class="demo">
+<div data-effekt="leitungs-karte">
+<div class="fx-hub"><svg aria-hidden="true"></svg><div class="fx-core">Dein Stand</div><div class="fx-pts"><button type="button" data-t="Liest und schreibt mit.">KI eins</button><button type="button" data-t="Kopiert den Stand.">KI zwei</button><button type="button" data-t="Behält eine Kopie.">Dein PC</button><button type="button" data-t="Zeigt alles unterwegs.">Handy</button></div><p class="fx-say" aria-live="polite"></p></div>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="leitungs-karte"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hub = root.querySelector(".fx-hub"), pts = [...hub.querySelectorAll(".fx-pts button")], svg = hub.querySelector("svg"); let chosen = 0;
+function wire() { const box = hub.getBoundingClientRect(), c = hub.querySelector(".fx-core").getBoundingClientRect(), x0 = c.left + c.width/2 - box.left, y0 = c.bottom - box.top;
+  svg.replaceChildren(...pts.map((p, i) => { const r = p.getBoundingClientRect(), x = r.left + r.width/2 - box.left, y = r.top - box.top, l = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    l.setAttribute("d", `M${x0} ${y0} C ${x0} ${(y0+y)/2}, ${x} ${(y0+y)/2}, ${x} ${y}`); if (i === chosen) l.classList.add("on"); return l; }).sort((a) => (a.classList.contains("on") ? 1 : -1))); }
+const pick = (i) => { chosen = i; pts.forEach((p, n) => p.setAttribute("aria-pressed", String(n === i))); hub.querySelector(".fx-say").textContent = pts[i].dataset.t; wire(); };
+pts.forEach((p, i) => p.addEventListener("click", () => pick(i))); pick(0); new ResizeObserver(wire).observe(hub);
+})();
+</script>
+</body></html>

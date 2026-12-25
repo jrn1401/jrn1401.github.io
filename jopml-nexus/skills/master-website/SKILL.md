@@ -21,10 +21,10 @@ Kleine Einzelfragen, für die ein Teil-Skill reicht.
 - was schon installiert ist
 
 ## 5. Vorgehen
-1. Aufgabe einordnen und nur den passenden Teil-Skill wählen: website-bauen, ui-ohne-ki-look, design-system, website-compliance.
+1. Aufgabe einordnen und nur den passenden Teil-Skill wählen: website-wirkung, website-effekte, website-bauen, ui-ohne-ki-look, design-system, website-compliance.
 2. Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.
 3. Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.
-4. Reihenfolge bei einer neuen Seite: website-bauen, dann design-system, dann ui-ohne-ki-look, zum Schluss website-compliance.
+4. Reihenfolge bei einer neuen Seite: website-wirkung, dann website-bauen, bei Bedarf website-effekte, dann design-system, dann ui-ohne-ki-look, zum Schluss website-compliance.
 5. Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.
 6. Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten.
 
@@ -70,16 +70,20 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 
 ## 15. Alle Quellen und Server
 
-Stand 2026-12-24. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 
 - Unslop (Skill, lohnt sich, gratis): Listet KI-Muster auf und repariert sie in Durchgängen, auch bei reinem HTML und CSS. CC BY 4.0: bei Übernahme von Text den Urheber nennen. https://github.com/heydamir/unslop Lizenz: CC-BY-4.0.
 - Diagram Design (Skill, bei bedarf, gratis): Diagramme im Magazin-Look für Erklär-Grafiken. https://github.com/cathrynlavery/diagram-design Lizenz: MIT.
+- GSAP Skills (Skill, bei bedarf, gratis): Offizielle Anleitungen für Animationen mit der Bibliothek GSAP (Scroll, Zeitleisten). Von GreenSock. Die Bibliothek GSAP hat eigene Bedingungen, vorher lesen. https://github.com/greensock/gsap-skills Lizenz: MIT.
 - Hairline (Skill, bei bedarf, gratis): Linien-Animationen, die der Maus folgen, als eine HTML-Datei. https://github.com/lucasmarkes/hairline Lizenz: MIT.
 - pixelfx (Skill, bei bedarf, gratis): 244 Pixel-Effekte für Browser-Spiele. Nur für Spiele. https://github.com/patch-gg/pixelfx Lizenz: MIT.
+- Skills von Emil Kowalski (Skill, bei bedarf, gratis): Regeln für gute Oberflächen und Bewegung im Detail. https://github.com/emilkowalski/skills Lizenz: MIT.
 - stack-diagram (Skill, bei bedarf, gratis): Macht aus einem Satz ein Architekturbild mit Logos. https://github.com/caru-ini/stack-diagram Lizenz: MIT.
+- Stitch Skills (Skill, bei bedarf, gratis): Entwürfe mit Google Stitch in Code überführen. Braucht den Stitch-MCP-Server. https://github.com/google-labs-code/stitch-skills Lizenz: Apache-2.0.
 - Taste (Skill, bei bedarf, gratis): Geschmacksregeln gegen generische KI-Seiten. Gleiches Ziel wie Impeccable und Unslop. https://github.com/Leonxlnx/taste-skill Lizenz: MIT.
+- Vercel Agent Skills (Skill, bei bedarf, gratis): Sammlung von Vercel, unter anderem Prüfregeln für Web-Oberflächen und React. Nur verlinkt. https://github.com/vercel-labs/agent-skills Lizenz: keine Lizenzdatei erkannt.
 
 ### Plugins
 

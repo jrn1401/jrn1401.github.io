@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reiter und Suche über Karten</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-find:not(.fx-js){display:none}.fx-find{width:100%;font:inherit;padding:12px 16px;border-radius:14px;border:1px solid var(--l);background:var(--s);color:var(--t)}
+.fx-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}.fx-tabs button{font:inherit;white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--l);background:none;color:var(--t)}.fx-tabs button[aria-pressed=true]{background:var(--p);color:var(--on)}
+.fx-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.fx-grid article{padding:18px;border-radius:18px;background:var(--s);border:1px solid var(--l);animation:fx-in .45s ease both}.fx-grid h3{margin:0 0 6px}@keyframes fx-in{from{opacity:0;translate:0 14px}}
+</style></head><body>
+<main class="demo">
+<div data-effekt="such-kacheln">
+<input class="fx-find" type="search" placeholder="Suchen" aria-label="Suchen"><div class="fx-tabs"></div>
+<div class="fx-grid" aria-live="polite"><article data-b="Bauen"><h3>Website</h3><p>Seite in Minuten.</p><details><summary>So geht's</summary>Vorlage wählen.</details></article><article data-b="Bauen"><h3>Flyer</h3><p>Druckfertig.</p><details><summary>So geht's</summary>Text eingeben.</details></article><article data-b="Planen"><h3>Kalender</h3><p>Termine im Blick.</p><details><summary>So geht's</summary>Datum tippen.</details></article></div>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="such-kacheln"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cards = [...root.querySelectorAll("article")], find = root.querySelector(".fx-find"), tabs = root.querySelector(".fx-tabs");
+find.classList.add("fx-js");
+const names = ["Alle", ...new Set(cards.map((c) => c.dataset.b))]; let tab = "Alle";
+const show = () => { const q = find.value.trim().toLowerCase(); cards.forEach((c) => (c.hidden = q ? !c.textContent.toLowerCase().includes(q) : tab !== "Alle" && c.dataset.b !== tab)); };
+names.forEach((n) => { const b = Object.assign(document.createElement("button"), { type: "button", textContent: n });
+  b.setAttribute("aria-pressed", String(n === tab));
+  b.onclick = () => { tab = n; find.value = ""; [...tabs.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); show(); }; tabs.append(b); });
+find.addEventListener("input", show);
+})();
+</script>
+</body></html>

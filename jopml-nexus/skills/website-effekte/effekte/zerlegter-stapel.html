@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zerlegter Stapel (Exploded View)</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+[data-effekt=zerlegter-stapel]{perspective:1100px}
+.fx-ex{list-style:none;margin:0;padding:0;display:grid;gap:10px;--ex:1}
+.fx-ex li{height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;border-radius:16px;border:1px solid var(--l);background:var(--s);
+ transform:translateY(calc((1 - var(--ex))*(var(--i)*-74px + 148px))) rotateX(calc((1 - var(--ex))*38deg)) scale(calc(1 - (1 - var(--ex))*var(--i)*.03));box-shadow:0 20px 40px -24px #0009}
+.fx-ex li:nth-child(1){--i:0}.fx-ex li:nth-child(2){--i:1}.fx-ex li:nth-child(3){--i:2}.fx-ex li:nth-child(4){--i:3}.fx-ex li:nth-child(5){--i:4}
+.fx-ex b{color:var(--p)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.fx-ex:not(.fx-js) li{animation:fx-open linear both;animation-timeline:view();animation-range:entry 20% cover 50%}@keyframes fx-open{from{transform:translateY(calc(var(--i)*-74px + 148px)) rotateX(38deg) scale(calc(1 - var(--i)*.03))}to{transform:none}}}}
+</style></head><body>
+<main class="demo">
+<div class="demo-gap">nach unten scrollen</div>
+<div data-effekt="zerlegter-stapel">
+<ol class="fx-ex"><li><b>Idee</b><span>in einem Satz</span></li><li><b>Plan</b><span>fünf Schritte</span></li><li><b>Code</b><span>eine Datei</span></li><li><b>Test</b><span>am Handy</span></li><li><b>Online</b><span>ein Link</span></li></ol>
+</div>
+<div class="demo-gap">nach unten scrollen</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="zerlegter-stapel"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) return;
+const list = root.querySelector(".fx-ex");
+list.classList.add("fx-js"); let queued = false;
+const frame = () => { queued = false; const r = list.getBoundingClientRect(), vh = innerHeight;
+  list.style.setProperty("--ex", Math.min(1, Math.max(0, (vh*0.78 - r.top - r.height/2) / (vh*0.3))).toFixed(3)); };
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+frame();
+})();
+</script>
+</body></html>

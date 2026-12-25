@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heute gegen mit uns</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-v{list-style:none;padding:0;display:grid;gap:10px}.fx-v li{display:grid;grid-template-columns:140px 1fr 1fr;gap:14px;padding:16px;border-radius:18px;border:1px solid var(--l);background:var(--s)}
+.fx-v p{margin:0}.fx-old{color:var(--m)}.fx-new{border-left:2px solid var(--p);padding-left:12px}.fx-lab{display:none;font-size:12px;font-weight:700}
+@media (max-width:640px){.fx-v li{grid-template-columns:1fr}.fx-lab{display:block}}
+</style></head><body>
+<main class="demo">
+<div data-effekt="heute-neu">
+<ol class="fx-v"><li><b>Anfang</b><p class="fx-old"><span class="fx-lab">Heute</span>Du erklärst alles von vorn.</p><p class="fx-new"><span class="fx-lab">Neu</span>Der Stand kommt mit.</p></li><li><b>Unterwegs</b><p class="fx-old"><span class="fx-lab">Heute</span>Am Handy fehlt, was am PC war.</p><p class="fx-new"><span class="fx-lab">Neu</span>Derselbe Stand überall.</p></li></ol>
+</div>
+</main>
+</body></html>

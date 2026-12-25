@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scroll-Geschichte mit stehendem Bild</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-steps{list-style:none;padding:0;margin:0}.fx-steps li{margin-bottom:32px}.fx-pin{display:none}
+.fx-inline{display:grid;place-items:center;height:180px;border-radius:18px;border:1px solid var(--l);background:var(--s) center/cover;font-size:48px;color:var(--p)}
+.fx-story.fx-js{display:grid;grid-template-columns:1fr 1fr;gap:32px}.fx-js .fx-steps li{min-height:70vh;margin:0;opacity:.4;transition:opacity .3s}.fx-js .fx-steps li.on{opacity:1}.fx-js .fx-inline{display:none}
+.fx-js .fx-pin{display:block;position:sticky;top:18vh;height:64vh;align-self:start}.fx-shot{position:absolute;inset:0;border-radius:20px;border:1px solid var(--l);background:var(--s) center/cover;display:grid;place-items:center;font-size:64px;color:var(--p);opacity:0;transform:translateY(16px) scale(.98);transition:.45s var(--ease)}.fx-shot.on{opacity:1;transform:none}
+@media (max-width:640px){.fx-story.fx-js{display:block}.fx-js .fx-pin{display:none}.fx-js .fx-steps li{min-height:0;opacity:1;margin-bottom:32px}.fx-js .fx-inline{display:grid}}
+</style></head><body>
+<main class="demo">
+<div class="demo-gap">nach unten scrollen</div>
+<div data-effekt="scroll-geschichte">
+<div class="fx-story"><ol class="fx-steps"><li class="on"><h3>Zeichnen</h3><p>Skizze machen.</p><div class="fx-inline" data-bild="Bild zu Schritt 1">1</div></li><li><h3>Auftrag</h3><p>Sagen, wer was macht.</p><div class="fx-inline" data-bild="Bild zu Schritt 2">2</div></li><li><h3>Fertig</h3><p>Ansehen und teilen.</p><div class="fx-inline" data-bild="Bild zu Schritt 3">3</div></li></ol>
+<div class="fx-pin"><div class="fx-shot on" data-bild="Bild zu Schritt 1">1</div><div class="fx-shot" data-bild="Bild zu Schritt 2">2</div><div class="fx-shot" data-bild="Bild zu Schritt 3">3</div></div></div>
+</div>
+<div class="demo-gap">nach unten scrollen</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="scroll-geschichte"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+root.querySelector(".fx-story").classList.add("fx-js");
+const steps = [...root.querySelectorAll(".fx-steps li")], shots = [...root.querySelectorAll(".fx-shot")];
+const frame = () => { let n = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight*0.55) n = i; });
+  steps.forEach((s, i) => s.classList.toggle("on", i === n)); shots.forEach((s, i) => s.classList.toggle("on", i === n)); };
+let queued = false;
+const run = () => { queued = false; frame(); };
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+addEventListener("resize", run); frame();
+})();
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flüssige Verzerrung</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-liq{position:relative;border-radius:22px;overflow:hidden}.fx-liq svg{position:absolute;width:0;height:0}.fx-liq .fx-pic{aspect-ratio:16/10;background:radial-gradient(60% 55% at 30% 30%,var(--p2),transparent 70%),radial-gradient(70% 70% at 80% 80%,var(--p),transparent 70%),var(--s2);background-size:cover;display:grid;place-items:center;font-size:44px;font-weight:800;filter:url(#fx-wave);transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.fx-liq .fx-pic{filter:none;transform:none}}
+</style></head><body>
+<main class="demo">
+<div data-effekt="wellen-verzerrung">
+<div class="fx-liq"><svg aria-hidden="true"><filter id="fx-wave"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="3"><animate attributeName="baseFrequency" dur="11s" values="0.008 0.02;0.014 0.035;0.008 0.02" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="fx-pic" data-bild="Titelbild">FLUSS</div></div>
+</div>
+</main>
+</body></html>

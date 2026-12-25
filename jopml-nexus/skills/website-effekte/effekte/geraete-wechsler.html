@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gerätewechsler</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-devs{border:0;padding:0;margin:0;text-align:center}.fx-devs input{position:absolute;opacity:0}.fx-devs label{display:inline-block;margin:0 3px 18px;padding:8px 16px;border-radius:99px;border:1px solid var(--l);cursor:pointer}
+.fx-devs input:checked+label{background:var(--p);color:var(--on)}.fx-devs input:focus-visible+label{outline:2px solid var(--t)}
+.fx-dev{margin:auto;border:8px solid var(--s2);border-radius:18px;background:var(--s) center/cover;height:340px;width:100%;display:grid;place-items:center;transition:width .5s var(--ease),height .5s var(--ease),border-radius .5s}
+.fx-devs input:nth-of-type(1):checked~.fx-dev{width:190px;height:390px;border-radius:34px}.fx-devs input:nth-of-type(2):checked~.fx-dev{width:min(100%,320px);height:420px;border-radius:26px}
+</style></head><body>
+<main class="demo">
+<div data-effekt="geraete-wechsler">
+<fieldset class="fx-devs"><input type="radio" name="fx-d" id="fx-d1"><label for="fx-d1">Handy</label><input type="radio" name="fx-d" id="fx-d2"><label for="fx-d2">Tablet</label><input type="radio" name="fx-d" id="fx-d3" checked><label for="fx-d3">PC</label><div class="fx-dev" data-bild="Aufnahme deiner Seite">Deine Aufnahme</div></fieldset>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ablauf, der sich selbst erzählt</title>
+<style id="basis">
+:root{--bg:#0b0b0d;--s:#16161a;--s2:#1f1f24;--l:#2e2e35;--t:#f3f1ec;--m:#a9a59d;--p:#e8ab5c;--p2:#ffd394;--on:#1b1308;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f7f4ee;--s:#fff;--s2:#f1ede5;--l:#ddd6c9;--t:#1b1813;--m:#5e584d;--p:#94570f;--p2:#c07a22;--on:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.demo{max-width:760px;margin:0 auto;padding:40px 20px}.demo-gap{height:75vh;display:grid;place-items:center;color:var(--m)}
+</style>
+<style id="effekt-css">
+.fx-jobs{display:flex;flex-wrap:wrap;gap:8px}.fx-jobs button{font:inherit;padding:8px 14px;border-radius:99px;border:1px solid var(--l);background:var(--s);color:var(--t)}.fx-jobs button[aria-pressed=true]{background:var(--p);color:var(--on)}
+.fx-log{list-style:none;padding:0;display:grid;gap:8px;min-height:220px}.fx-log li{display:flex;gap:12px;padding:10px 14px;border-radius:14px;border:1px solid var(--l);background:var(--s2);animation:fx-pop .4s var(--ease) both}@keyframes fx-pop{from{opacity:0;translate:0 14px}}
+</style></head><body>
+<main class="demo">
+<div data-effekt="kette-protokoll">
+<div class="fx-jobs"><button type="button" data-s="Du:wählst einen Termin|System:prüft, ob er frei ist|System:schickt die Bestätigung|Handy:zeigt die Erinnerung">Termin buchen</button><button type="button" data-s="Du:legst Ware in den Korb|System:rechnet Versand|Du:bezahlst|Post:bringt das Paket">Bestellen</button></div><ol class="fx-log" aria-live="polite"></ol>
+</div>
+</main>
+<script id="effekt-js">
+(() => {
+const root = document.querySelector('[data-effekt="kette-protokoll"]');
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const log = root.querySelector(".fx-log"), bs = [...root.querySelectorAll("button")]; let timers = [];
+const run = (b) => { timers.forEach(clearTimeout); timers = []; log.replaceChildren(); bs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  b.dataset.s.split("|").forEach((s, n) => { const [who, what] = s.split(":"); const add = () => { const li = document.createElement("li"); li.append(Object.assign(document.createElement("b"), { textContent: who }), what); log.append(li); };
+    if (still) add(); else timers.push(setTimeout(add, n*650)); }); };
+bs.forEach((b) => b.addEventListener("click", () => run(b))); run(bs[0]);
+})();
+</script>
+</body></html>

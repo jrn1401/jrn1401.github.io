@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Break-even-Rechner</title>
+<style>:root{color-scheme:dark light}body{font:16px/1.6 system-ui,sans-serif;max-width:420px;margin:0 auto;padding:24px}label{display:flex;justify-content:space-between;gap:12px;margin:8px 0}input{width:120px;font:inherit;padding:6px}output{display:block;margin-top:16px;font-size:20px;font-weight:700}</style></head>
+<body><h1>Break-even</h1>
+<form><label>Fixkosten € <input name="fix" type="number" min="0" value="1000"></label><label>Ticketpreis € <input name="preis" type="number" min="0" step="0.5" value="10"></label><label>Kosten je Gast € <input name="je" type="number" min="0" step="0.5" value="1"></label><label>Erwartete Gäste <input name="gaeste" type="number" min="0" value="150"></label><label>Plätze <input name="max" type="number" min="0" value="200"></label><output></output></form>
+<script>
+const f = document.querySelector("form"), out = f.querySelector("output"), eur = (n) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+function rechne() { const v = (n) => Number(f.elements[n].value) || 0, db = v("preis") - v("je"), erg = (g) => g * db - v("fix");
+  out.textContent = db <= 0 ? "Jeder Gast kostet mehr, als er zahlt." : `Break-even ab ${Math.ceil(v("fix") / db)} Gästen. Voraussichtlich ${eur(erg(v("gaeste")))}, ausverkauft ${eur(erg(v("max")))}.`; }
+f.addEventListener("input", rechne); f.addEventListener("submit", (e) => e.preventDefault()); rechne();
+</script></body></html>
