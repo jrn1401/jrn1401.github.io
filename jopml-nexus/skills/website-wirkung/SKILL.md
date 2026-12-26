@@ -29,6 +29,11 @@ Abgeleitet aus einer Infoseite, die gut ankam. Übernimm die Gründe, nicht das 
 - Darstellungen wechseln: Text und Bild, Zeilen, Raster, stehendes Bild, seitliche Rolle. Nie dreimal dieselben drei Karten.
 - Große Radien, dünne Linien, wenige weiche Schatten, überall gleich.
 
+## Karten (Produkt, Angebot, Event)
+- Alles an einer linken Kante, nichts zentriert.
+- Zusammengehöriges eng gruppieren, zwischen den Gruppen mehr Abstand.
+- Preis direkt neben dem Knopf, damit das Auge beides zusammen findet.
+
 ## Bilder
 - Echte Aufnahmen mit Beispieldaten statt Zeichnungen oder Stockfotos, und dazuschreiben, dass es Beispiele sind.
 - WebP, feste `width`/`height`, `loading="lazy"` außer beim ersten Bild; eigene Fassung für Handy und hell/dunkel.
