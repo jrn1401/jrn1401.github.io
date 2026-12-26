@@ -113,6 +113,60 @@ def angebot(namen: list[str], datei: Path | None = None) -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------------------
+# Speicher-Schutz: Der Rechner bietet nur an, was gerade ohne Hängen passt.
+# ---------------------------------------------------------------------------------------------------------
+GIB = 1024 ** 3
+RESERVE_BYTES = 4 * GIB  # bleibt für Windows und offene Programme frei
+GROSS_BYTES = 8 * GIB  # ab dieser Größe nur, wenn niemand am PC sitzt
+RUHE_SEKUNDEN = 10 * 60
+NETZ_HALTEN = "2m"  # danach ist das Modell wieder aus dem Speicher
+
+
+def frei_bytes() -> int | None:
+    """Freier Arbeitsspeicher; None = nicht ermittelbar."""
+    if os.name == "nt":
+        import ctypes
+
+        class Status(ctypes.Structure):
+            _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + [
+                (n, ctypes.c_ulonglong) for n in ("total", "frei", "a", "b", "c", "d", "e")]
+
+        st = Status()
+        st.dwLength = ctypes.sizeof(st)
+        return int(st.frei) if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st)) else None
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    except OSError:
+        pass
+    return None
+
+
+def ruhe_sekunden() -> float | None:
+    """Sekunden seit der letzten Eingabe am PC (nur Windows); None = kein Bildschirm-PC bzw. unbekannt."""
+    if os.name != "nt":
+        return None
+    import ctypes
+
+    class Letzte(ctypes.Structure):
+        _fields_ = [("cbSize", ctypes.c_uint), ("dwTime", ctypes.c_uint)]
+
+    info = Letzte()
+    info.cbSize = ctypes.sizeof(info)
+    if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(info)):
+        return None
+    return ((ctypes.windll.kernel32.GetTickCount() - info.dwTime) & 0xFFFFFFFF) / 1000
+
+
+def passt(groesse: int, frei: int | None, ruhe: float | None, geladen: bool = False) -> bool:
+    """Darf dieses Modell jetzt laufen? Ein schon geladenes kostet keinen neuen Speicher."""
+    if groesse >= GROSS_BYTES and ruhe is not None and ruhe < RUHE_SEKUNDEN:
+        return False
+    return geladen or frei is None or groesse + RESERVE_BYTES <= frei
+
+
+# ---------------------------------------------------------------------------------------------------------
 # Inhaltsfilter (Umbau-Plan U13): kleines Prüfmodell, läuft auf der CPU, damit das Chat-Modell im Grafikspeicher bleibt.
 # Ist es nicht installiert, wird nicht geprüft. Laden:  ollama pull llama-guard3:1b
 # ---------------------------------------------------------------------------------------------------------
@@ -133,7 +187,7 @@ def guard_check(ollama, text: str) -> str | None:
     if not text.strip():
         return None
     try:
-        r = ollama.post("/api/chat", {"model": GUARD_MODEL, "stream": False, "keep_alive": "30m",
+        r = ollama.post("/api/chat", {"model": GUARD_MODEL, "stream": False, "keep_alive": "5m",
                                       "options": {"num_gpu": 0, "temperature": 0, "num_predict": 20},
                                       "messages": [{"role": "user", "content": text[-6000:]}]})
         return guard_verdict((r.get("message") or {}).get("content", ""))
@@ -156,13 +210,24 @@ class Ollama:
             raise SystemExit("OLLAMA_URL muss auf 127.0.0.1 zeigen")
         self.url, self.timeout = url.rstrip("/"), timeout
 
-    def models(self) -> list[str]:
+    def _tags(self) -> list[dict]:
         try:
             with urllib.request.urlopen(f"{self.url}/api/tags", timeout=5) as r:
-                tags = json.loads(r.read()).get("models", [])
+                return json.loads(r.read()).get("models", [])
         except Exception:
             return []
-        return angebot([m.get("name", "") for m in tags])
+
+    def models(self) -> list[str]:
+        return angebot([m.get("name", "") for m in self._tags() if self.fits(m.get("name", ""), m.get("size", 0))])
+
+    def fits(self, name: str, groesse: int | None = None) -> bool:
+        if groesse is None:
+            groesse = next((m.get("size", 0) for m in self._tags() if m.get("name") in (name, f"{name}:latest")), 0)
+        try:
+            geladen = any(m.get("name") in (name, f"{name}:latest") for m in self.get("/api/ps").get("models") or [])
+        except Exception:
+            geladen = False
+        return passt(int(groesse or 0), frei_bytes(), ruhe_sekunden(), geladen)
 
     def stream(self, path: str, payload: dict):
         req = urllib.request.Request(f"{self.url}{path}", data=json.dumps(payload).encode(), method="POST",
@@ -300,6 +365,8 @@ class Worker:
             raise TaskError("Modellname ungültig")
         if not angebot([model]):
             raise TaskError("Dieses Modell bietet der Rechner nicht an")
+        if not self.ollama.fits(model):
+            raise TaskError("Der Rechner hat gerade zu wenig freien Speicher für dieses Modell oder wird benutzt – bitte ein kleineres wählen")
         opts = clean_options(inp.get("options"))
         if kind in ("chat", "generate"):
             msgs = inp.get("messages") if kind == "chat" else None
@@ -308,7 +375,7 @@ class Worker:
             if category:
                 raise Filtered(category)
         if kind == "chat":
-            payload = {"model": model, "messages": check_messages(inp.get("messages")), "stream": True, "options": opts}
+            payload = {"model": model, "messages": check_messages(inp.get("messages")), "stream": True, "options": opts, "keep_alive": NETZ_HALTEN}
             if isinstance(inp.get("think"), bool):
                 payload["think"] = inp["think"]
             return self._stream(job["id"], "/api/chat", payload, lambda c: (c.get("message") or {}).get("content", ""))
@@ -316,7 +383,7 @@ class Worker:
             prompt = inp.get("prompt")
             if not isinstance(prompt, str) or not prompt.strip():
                 raise TaskError("prompt fehlt")
-            payload = {"model": model, "prompt": prompt, "stream": True, "options": opts}
+            payload = {"model": model, "prompt": prompt, "stream": True, "options": opts, "keep_alive": NETZ_HALTEN}
             if isinstance(inp.get("system"), str):
                 payload["system"] = inp["system"][:20000]
             return self._stream(job["id"], "/api/generate", payload, lambda c: c.get("response", ""))
@@ -324,7 +391,7 @@ class Worker:
             text = inp.get("input")
             if not (isinstance(text, str) or (isinstance(text, list) and all(isinstance(t, str) for t in text) and len(text) <= 64)):
                 raise TaskError("input muss Text oder Liste von Texten sein")
-            r = self.ollama.post("/api/embed", {"model": model, "input": text})
+            r = self.ollama.post("/api/embed", {"model": model, "input": text, "keep_alive": NETZ_HALTEN})
             return {"embeddings": r.get("embeddings", [])}
         raise TaskError(f"Unbekannte Aufgabenart {kind!r}")
 
