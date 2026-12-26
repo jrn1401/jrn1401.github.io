@@ -944,8 +944,8 @@
       "id": "website-compliance",
       "title": "Website-Recht und Pflichtangaben",
       "area": "Recht",
-      "version": "1.0.0",
-      "description": "Impressum, Datenschutz, Cookies, AGB, Barrierefreiheit und Event-Pflichtangaben als Checkliste – ohne Rechtsberatung.",
+      "version": "1.1.0",
+      "description": "Rechts-Check für Websites und Apps in 20 Punkten (Deutschland/EU): Pflichtseiten, Einwilligungen, ehrlich verkaufen, Barrierefreiheit, Bildrechte – ohne Rechtsberatung.",
       "triggers": [
         "impressum",
         "datenschutz",
@@ -955,7 +955,13 @@
         "dsgvo",
         "barrierefreiheit",
         "abmahnung",
-        "pflichtangaben"
+        "pflichtangaben",
+        "verklagt",
+        "klage",
+        "rechtssicher machen",
+        "app veröffentlichen",
+        "widerruf",
+        "dark patterns"
       ],
       "aliases": [
         "recht",
@@ -970,6 +976,7 @@
         "wer ist verantwortlich"
       ],
       "steps": [
+        "Vor dem Veröffentlichen die 20 Punkte aus checkliste.md einzeln durchgehen und je Punkt einen Status melden.",
         "Nexus › Online & Teilen › Recht & Formulare nutzen.",
         "Cookie-Banner nur, wenn nicht notwendige Cookies/Tracker laufen.",
         "Gesetze mit Quelle zitieren (z. B. über einen Gesetzes-Connector)."
@@ -981,7 +988,8 @@
         "Persönliche Daten im Impressum nur, wo Pflicht."
       ],
       "checks": [
-        "Alle Pflichtseiten verlinkt"
+        "Alle Pflichtseiten verlinkt",
+        "Alle 20 Punkte aus checkliste.md haben einen Status"
       ],
       "output": "Checkliste mit Status und Quellen.",
       "limits": "Keine Rechtsberatung; im Zweifel Anwalt oder Behörde."

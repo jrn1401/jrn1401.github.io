@@ -591,7 +591,7 @@
    "id": "skill-website-compliance",
    "area": "skills",
    "title": "Website-Recht und Pflichtangaben",
-   "summary": "Impressum, Datenschutz, Cookies, AGB, Barrierefreiheit und Event-Pflichtangaben als Checkliste – ohne Rechtsberatung.",
+   "summary": "Rechts-Check für Websites und Apps in 20 Punkten (Deutschland/EU): Pflichtseiten, Einwilligungen, ehrlich verkaufen, Barrierefreiheit, Bildrechte – ohne Rechtsberatung.",
    "tags": [
     "impressum",
     "datenschutz",
@@ -602,12 +602,19 @@
     "barrierefreiheit",
     "abmahnung",
     "pflichtangaben",
+    "verklagt",
+    "klage",
+    "rechtssicher machen",
+    "app veröffentlichen",
+    "widerruf",
+    "dark patterns",
     "website-compliance"
    ],
    "date": "2026-12-17",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/website-compliance/SKILL.md"
+    "skills/website-compliance/SKILL.md",
+    "skills/website-compliance/checkliste.md"
    ],
    "zip": "skills/website-compliance.zip"
   },
