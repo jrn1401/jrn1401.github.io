@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src http:; base-uri 'none'; form-action 'none'">
+<title>Display spiegeln · Nexus</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0b0b0c;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px}
+h1{color:#d4a24c;font-size:22px;margin:0 0 4px}
+p{color:#c9c9c9;margin:8px 0}
+canvas{width:100%;aspect-ratio:3/2;background:#000;border:1px solid #d4a24c;border-radius:10px;margin:8px 0}
+button,input{font:inherit;border-radius:8px;border:1px solid #d4a24c;padding:10px 14px}
+button{background:#d4a24c;color:#111;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+input{background:#161618;color:#fff;width:100%;box-sizing:border-box}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#stop{background:none;color:#d4a24c}
+a{color:#d4a24c}
+</style>
+</head>
+<body>
+<main>
+<h1>Display spiegeln</h1>
+<p>Zeigt ein Fenster oder einen Bildschirm auf dem Claude-Display. Es startet nur, wenn du hier klickst, das Fenster auswählst und am Display antippst.</p>
+<canvas id="bild" width="480" height="320"></canvas>
+<label><input type="checkbox" id="fill" style="width:auto"> Bild füllen (Ränder abschneiden)</label>
+<div class="row">
+<button id="usb">Start über USB-C</button>
+<button id="wlan">Start über WLAN</button>
+<button id="stop" disabled>Beenden</button>
+</div>
+<label for="host">Adresse des Displays im WLAN</label>
+<input id="host" placeholder="claude-display.local" autocomplete="off" spellcheck="false">
+<p id="info" role="status"></p>
+<p>Geht in Chrome und Edge am PC und Mac. <a href="./#/mein-display">Zurück zu „Mein Display“</a></p>
+</main>
+<script src="spiegeln.js"></script>
+</body>
+</html>
