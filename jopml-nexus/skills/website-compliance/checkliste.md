@@ -36,4 +36,6 @@ Zu jedem Punkt: nachsehen (Code und laufende Seite), Status melden (erfüllt, fe
 20. **Bilder, Schriften, Töne** nur mit passender Lizenz; Quelle und Lizenz festhalten.
 
 ## Zusätzlich prüfen
+- **Konto löschen heißt alles:** auch Anmelde-Protokolle mit E-Mail und IP, Uploads und Kopien bei Dienstleistern.
+- **Fremde Dienste erst nach Klick laden** (z. B. „Mit Google anmelden“, Karten, Videos, Schriften), sonst gehen Daten schon beim Öffnen weg.
 - Nutzt die App KI: Menschen sagen, dass sie mit einer KI sprechen, und erzeugte Bilder/Töne kennzeichnen (Art. 50 KI-Verordnung, aktuellen Stand prüfen).

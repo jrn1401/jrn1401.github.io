@@ -128,3 +128,17 @@ Nicht nötig oder ersetzt: Dropbox, Grafana, Philips Hue Bridge, Pingdom, Portai
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
 Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-homelab@jopml`.
+
+## 16. Gesammeltes Wissen
+
+Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweisung; Preise und Zahlen vor Gebrauch prüfen.
+
+- `wissen/homelab-start.md`: Homelab: so fängst du an. Welcher Rechner wofür taugt und was du als Erstes einrichtest.
+- `wissen/homelab-dienste.md`: Welche Dienste zuerst. Eine sinnvolle Reihenfolge mit dem, was jeder Dienst kann.
+- `wissen/homelab-sicher.md`: Homelab sicher betreiben. Vier Regeln, mit denen dein Homelab nicht offen im Netz steht.
+- `wissen/homelab-ki.md`: Lokale KI auf dem eigenen Rechner. Was mit normaler Hardware geht und was nicht.
+- `wissen/abos-ersetzen.md`: Abos durch eigene oder freie Dienste ersetzen. Nach Zweck sortierte Alternativen aus den Videos.
+- `wissen/fernzugriff.md`: Von unterwegs ins Homelab. Sechs Wege im Vergleich, ohne Ports am Router zu öffnen.
+- `wissen/lokale-modelle-groessen.md`: Welches lokale Modell passt in welchen Speicher. Faustwerte zu neuen offenen Modellen, komprimiert und mit Teil-Auslagerung.
+- `wissen/homelab-bastel.md`: Bastelideen mit Pi und kleinen Displays. LCD-Monitoring, E-Paper-Musikanzeige, Reiserouter, VPN-Server, NAS und Hardware.
+- `wissen/homelab-fragen.md`: Homelab-Fragerunde: drei Mini-PCs im Regal. Beszel, Forgejo, Obsidian-Abgleich, iSponsorBlockTV und Claude Code in einem Container.

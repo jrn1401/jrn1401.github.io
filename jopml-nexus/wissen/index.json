@@ -862,7 +862,28 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-website/SKILL.md"
+    "skills/master-website/SKILL.md",
+    "skills/master-website/wissen/app-check-20.md",
+    "skills/master-website/wissen/recht-barrierefrei.md",
+    "skills/master-website/wissen/recht-datenschutz.md",
+    "skills/master-website/wissen/recht-impressum.md",
+    "skills/master-website/wissen/recht-verkaufen.md",
+    "skills/master-website/wissen/ui-animationen.md",
+    "skills/master-website/wissen/ui-app-screenshots.md",
+    "skills/master-website/wissen/ui-dashboards.md",
+    "skills/master-website/wissen/ui-farben.md",
+    "skills/master-website/wissen/ui-kopieren.md",
+    "skills/master-website/wissen/ui-layouts.md",
+    "skills/master-website/wissen/ui-liste.md",
+    "skills/master-website/wissen/ui-login-code.md",
+    "skills/master-website/wissen/ui-navigation.md",
+    "skills/master-website/wissen/ui-ohne-ki-look.md",
+    "skills/master-website/wissen/ui-reiter.md",
+    "skills/master-website/wissen/ui-stile-layouts.md",
+    "skills/master-website/wissen/ui-titelbilder.md",
+    "skills/master-website/wissen/ui-unslop-werkzeuge.md",
+    "skills/master-website/wissen/ui-website-effekte.md",
+    "skills/master-website/wissen/ui-zustaende.md"
    ],
    "zip": "skills/master-website.zip"
   },
@@ -880,7 +901,16 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-entwicklung/SKILL.md"
+    "skills/master-entwicklung/SKILL.md",
+    "skills/master-entwicklung/wissen/app-baukasten-stack.md",
+    "skills/master-entwicklung/wissen/app-haertetest.md",
+    "skills/master-entwicklung/wissen/app-store-start.md",
+    "skills/master-entwicklung/wissen/app-tempo.md",
+    "skills/master-entwicklung/wissen/coding-agenten-werkzeuge.md",
+    "skills/master-entwicklung/wissen/graphify.md",
+    "skills/master-entwicklung/wissen/projekt-dokumente.md",
+    "skills/master-entwicklung/wissen/roblox-mit-ki.md",
+    "skills/master-entwicklung/wissen/vibe-coding-sicherheit.md"
    ],
    "zip": "skills/master-entwicklung.zip"
   },
@@ -898,7 +928,18 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-sicherheit/SKILL.md"
+    "skills/master-sicherheit/SKILL.md",
+    "skills/master-sicherheit/wissen/app-check-20.md",
+    "skills/master-sicherheit/wissen/ki-risiken.md",
+    "skills/master-sicherheit/wissen/recht-barrierefrei.md",
+    "skills/master-sicherheit/wissen/recht-datenschutz.md",
+    "skills/master-sicherheit/wissen/recht-event.md",
+    "skills/master-sicherheit/wissen/recht-impressum.md",
+    "skills/master-sicherheit/wissen/recht-ki.md",
+    "skills/master-sicherheit/wissen/recht-verkaufen.md",
+    "skills/master-sicherheit/wissen/rote-liste.md",
+    "skills/master-sicherheit/wissen/skills-pruefen.md",
+    "skills/master-sicherheit/wissen/vibe-coding-sicherheit.md"
    ],
    "zip": "skills/master-sicherheit.zip"
   },
@@ -915,7 +956,23 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-ki/SKILL.md"
+    "skills/master-ki/SKILL.md",
+    "skills/master-ki/wissen/anweisungen-entruempeln.md",
+    "skills/master-ki/wissen/claude-erweiterungen.md",
+    "skills/master-ki/wissen/connectors.md",
+    "skills/master-ki/wissen/guter-auftrag.md",
+    "skills/master-ki/wissen/ki-arbeitsweise.md",
+    "skills/master-ki/wissen/ki-modelle-urteile.md",
+    "skills/master-ki/wissen/ki-ohne-anbieterbindung.md",
+    "skills/master-ki/wissen/ki-repos.md",
+    "skills/master-ki/wissen/ki-zentrale.md",
+    "skills/master-ki/wissen/kurse-ki.md",
+    "skills/master-ki/wissen/lernen-ki-videos.md",
+    "skills/master-ki/wissen/modelle-mischen.md",
+    "skills/master-ki/wissen/skills-pruefen.md",
+    "skills/master-ki/wissen/sparsam-mit-ki.md",
+    "skills/master-ki/wissen/token-werkzeuge.md",
+    "skills/master-ki/wissen/zweites-gedaechtnis.md"
    ],
    "zip": "skills/master-ki.zip"
   },
@@ -932,7 +989,16 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-homelab/SKILL.md"
+    "skills/master-homelab/SKILL.md",
+    "skills/master-homelab/wissen/abos-ersetzen.md",
+    "skills/master-homelab/wissen/fernzugriff.md",
+    "skills/master-homelab/wissen/homelab-bastel.md",
+    "skills/master-homelab/wissen/homelab-dienste.md",
+    "skills/master-homelab/wissen/homelab-fragen.md",
+    "skills/master-homelab/wissen/homelab-ki.md",
+    "skills/master-homelab/wissen/homelab-sicher.md",
+    "skills/master-homelab/wissen/homelab-start.md",
+    "skills/master-homelab/wissen/lokale-modelle-groessen.md"
    ],
    "zip": "skills/master-homelab.zip"
   },
@@ -949,7 +1015,10 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-video/SKILL.md"
+    "skills/master-video/SKILL.md",
+    "skills/master-video/wissen/apps-video-ton.md",
+    "skills/master-video/wissen/lernen-ki-videos.md",
+    "skills/master-video/wissen/video-ki.md"
    ],
    "zip": "skills/master-video.zip"
   },
@@ -966,7 +1035,12 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-marketing/SKILL.md"
+    "skills/master-marketing/SKILL.md",
+    "skills/master-marketing/wissen/app-store-start.md",
+    "skills/master-marketing/wissen/apps-lohnt-bezahlen.md",
+    "skills/master-marketing/wissen/recht-verkaufen.md",
+    "skills/master-marketing/wissen/ui-app-screenshots.md",
+    "skills/master-marketing/wissen/ui-titelbilder.md"
    ],
    "zip": "skills/master-marketing.zip"
   },
@@ -984,7 +1058,14 @@
    "date": "2026-12-23",
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
-    "skills/master-wissen/SKILL.md"
+    "skills/master-wissen/SKILL.md",
+    "skills/master-wissen/wissen/apps-gratis-statt-abo.md",
+    "skills/master-wissen/wissen/apps-lernen-alltag.md",
+    "skills/master-wissen/wissen/apps-lohnt-bezahlen.md",
+    "skills/master-wissen/wissen/gespraeche-festhalten.md",
+    "skills/master-wissen/wissen/kurse-ki.md",
+    "skills/master-wissen/wissen/projekt-dokumente.md",
+    "skills/master-wissen/wissen/zweites-gedaechtnis.md"
    ],
    "zip": "skills/master-wissen.zip"
   },
@@ -1162,6 +1243,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "guter-auftrag",
    "area": "tipps",
    "title": "So schreibst du einer KI einen guten Auftrag",
@@ -1179,6 +1263,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "sparsam-mit-ki",
    "area": "tipps",
    "title": "Weniger Nutzung verbrauchen",
@@ -1197,6 +1284,10 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung",
+    "sicherheit"
+   ],
    "id": "vibe-coding-sicherheit",
    "area": "tipps",
    "title": "Sicherheits-Check für KI-Code",
@@ -1215,6 +1306,9 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung"
+   ],
    "id": "app-tempo",
    "area": "tipps",
    "title": "Apps mit KI schneller machen",
@@ -1232,6 +1326,9 @@
    ]
   },
   {
+   "topics": [
+    "sicherheit"
+   ],
    "id": "rote-liste",
    "area": "tipps",
    "title": "Was du besser nicht baust",
@@ -1249,6 +1346,9 @@
    ]
   },
   {
+   "topics": [
+    "video"
+   ],
    "id": "video-ki",
    "area": "tipps",
    "title": "Videos und Bilder mit KI erzeugen",
@@ -1268,6 +1368,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-farben",
    "area": "ui",
    "title": "Nexus-Look: Farben und Grundlayout",
@@ -1287,6 +1390,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-reiter",
    "area": "ui",
    "title": "Reiter statt langer Menüs",
@@ -1305,6 +1411,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-liste",
    "area": "ui",
    "title": "Liste mit Karten, die am Handy passt",
@@ -1323,6 +1432,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-kopieren",
    "area": "ui",
    "title": "Kopieren-Knopf mit Rückmeldung",
@@ -1341,6 +1453,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-zustaende",
    "area": "ui",
    "title": "Laden, leer und Fehler richtig zeigen",
@@ -1359,6 +1474,10 @@
    ]
   },
   {
+   "topics": [
+    "website",
+    "sicherheit"
+   ],
    "id": "recht-impressum",
    "area": "recht",
    "title": "Impressum",
@@ -1376,6 +1495,10 @@
    ]
   },
   {
+   "topics": [
+    "website",
+    "sicherheit"
+   ],
    "id": "recht-datenschutz",
    "area": "recht",
    "title": "Datenschutz und Cookies",
@@ -1394,6 +1517,11 @@
    ]
   },
   {
+   "topics": [
+    "website",
+    "sicherheit",
+    "marketing"
+   ],
    "id": "recht-verkaufen",
    "area": "recht",
    "title": "Online verkaufen: die Knöpfe",
@@ -1412,6 +1540,10 @@
    ]
   },
   {
+   "topics": [
+    "website",
+    "sicherheit"
+   ],
    "id": "recht-barrierefrei",
    "area": "recht",
    "title": "Barrierefreiheit",
@@ -1429,6 +1561,9 @@
    ]
   },
   {
+   "topics": [
+    "sicherheit"
+   ],
    "id": "recht-ki",
    "area": "recht",
    "title": "KI kennzeichnen",
@@ -1447,6 +1582,9 @@
    ]
   },
   {
+   "topics": [
+    "sicherheit"
+   ],
    "id": "recht-event",
    "area": "recht",
    "title": "Events und Partys",
@@ -1465,6 +1603,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "homelab-start",
    "area": "homelab",
    "title": "Homelab: so fängst du an",
@@ -1483,6 +1624,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "homelab-dienste",
    "area": "homelab",
    "title": "Welche Dienste zuerst",
@@ -1504,6 +1648,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "homelab-sicher",
    "area": "homelab",
    "title": "Homelab sicher betreiben",
@@ -1523,6 +1670,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "homelab-ki",
    "area": "homelab",
    "title": "Lokale KI auf dem eigenen Rechner",
@@ -1541,6 +1691,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "connectors",
    "area": "plugins",
    "title": "Plugins und Connectors für Claude",
@@ -1559,6 +1712,9 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung"
+   ],
    "id": "graphify",
    "area": "plugins",
    "title": "Graphify: Wissensgraph aus einem Ordner",
@@ -1577,6 +1733,10 @@
    ]
   },
   {
+   "topics": [
+    "sicherheit",
+    "ki"
+   ],
    "id": "skills-pruefen",
    "area": "plugins",
    "title": "Fremde Skills vor dem Installieren prüfen",
@@ -1593,6 +1753,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "token-werkzeuge",
    "area": "plugins",
    "title": "Werkzeuge gegen hohen Token-Verbrauch",
@@ -1610,6 +1773,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "modelle-mischen",
    "area": "tipps",
    "title": "Großes Modell nur als Berater",
@@ -1627,6 +1793,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "anweisungen-entruempeln",
    "area": "tipps",
    "title": "Alte Anweisungen entrümpeln",
@@ -1643,6 +1812,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "ki-ohne-anbieterbindung",
    "area": "tipps",
    "title": "KI ohne feste Bindung an einen Anbieter",
@@ -1664,6 +1836,10 @@
    ]
   },
   {
+   "topics": [
+    "ki",
+    "wissen"
+   ],
    "id": "zweites-gedaechtnis",
    "area": "tipps",
    "title": "Ein gemeinsames Gedächtnis für alle KIs",
@@ -1681,6 +1857,9 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung"
+   ],
    "id": "app-haertetest",
    "area": "tipps",
    "title": "Zehn Dinge, die Nutzer mit deiner App tun",
@@ -1697,6 +1876,10 @@
    ]
   },
   {
+   "topics": [
+    "ki",
+    "wissen"
+   ],
    "id": "kurse-ki",
    "area": "tipps",
    "title": "Kostenlose Kurse zu KI",
@@ -1713,6 +1896,9 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung"
+   ],
    "id": "coding-agenten-werkzeuge",
    "area": "plugins",
    "title": "Werkzeuge rund um Coding-Agenten",
@@ -1731,6 +1917,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-website-effekte",
    "area": "ui",
    "title": "Zehn Website-Effekte mit Namen",
@@ -1751,6 +1940,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-ohne-ki-look",
    "area": "ui",
    "title": "Oberflächen ohne KI-Einheitslook",
@@ -1767,6 +1959,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-animationen",
    "area": "ui",
    "title": "Zehn Animationen mit Namen",
@@ -1783,6 +1978,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-stile-layouts",
    "area": "ui",
    "title": "Stile, Paletten und Seitenaufbau",
@@ -1800,6 +1998,10 @@
    ]
   },
   {
+   "topics": [
+    "website",
+    "sicherheit"
+   ],
    "id": "app-check-20",
    "area": "recht",
    "title": "20 Prüfpunkte vor dem Veröffentlichen",
@@ -1816,6 +2018,10 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung",
+    "marketing"
+   ],
    "id": "app-store-start",
    "area": "tipps",
    "title": "Was der App Store wirklich verlangt",
@@ -1833,6 +2039,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "abos-ersetzen",
    "area": "homelab",
    "title": "Abos durch eigene oder freie Dienste ersetzen",
@@ -1849,6 +2058,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "fernzugriff",
    "area": "homelab",
    "title": "Von unterwegs ins Homelab",
@@ -1865,6 +2077,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "lokale-modelle-groessen",
    "area": "homelab",
    "title": "Welches lokale Modell passt in welchen Speicher",
@@ -1883,6 +2098,9 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung"
+   ],
    "id": "app-baukasten-stack",
    "area": "apps",
    "title": "Welche Dienste eine App mit Abos braucht",
@@ -1903,6 +2121,10 @@
    ]
   },
   {
+   "topics": [
+    "marketing",
+    "wissen"
+   ],
    "id": "apps-lohnt-bezahlen",
    "area": "apps",
    "title": "Apps und Tools, für die sich Bezahlen lohnt",
@@ -1923,6 +2145,9 @@
    ]
   },
   {
+   "topics": [
+    "wissen"
+   ],
    "id": "apps-gratis-statt-abo",
    "area": "apps",
    "title": "Gratis statt Abo: Vergleich mit Preisen",
@@ -1941,6 +2166,9 @@
    ]
   },
   {
+   "topics": [
+    "video"
+   ],
    "id": "apps-video-ton",
    "area": "apps",
    "title": "Werkzeuge für Video, Stimme und Bild",
@@ -1960,6 +2188,9 @@
    ]
   },
   {
+   "topics": [
+    "wissen"
+   ],
    "id": "apps-lernen-alltag",
    "area": "apps",
    "title": "Helfer für Schule, Studium und PC",
@@ -1978,6 +2209,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "ki-repos",
    "area": "apps",
    "title": "GitHub-Projekte rund um KI, die oft empfohlen werden",
@@ -1996,6 +2230,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "ki-modelle-urteile",
    "area": "tipps",
    "title": "Welches KI-Modell wofür: Urteile aus den Videos",
@@ -2014,6 +2251,10 @@
    ]
   },
   {
+   "topics": [
+    "website",
+    "marketing"
+   ],
    "id": "ui-titelbilder",
    "area": "ui",
    "title": "Titelbilder und Startbereiche für Websites und Infoseiten",
@@ -2032,6 +2273,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-navigation",
    "area": "ui",
    "title": "Navigationsleisten: sechs Stile und feste Leiste",
@@ -2049,6 +2293,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-dashboards",
    "area": "ui",
    "title": "Dashboards und Formulare: Vorbilder",
@@ -2066,6 +2313,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-layouts",
    "area": "ui",
    "title": "Zwölf Seitenaufbauten und wann man sie nimmt",
@@ -2082,6 +2332,10 @@
    ]
   },
   {
+   "topics": [
+    "website",
+    "marketing"
+   ],
    "id": "ui-app-screenshots",
    "area": "ui",
    "title": "App-Store-Screenshots in neun Regeln",
@@ -2098,6 +2352,10 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung",
+    "wissen"
+   ],
    "id": "projekt-dokumente",
    "area": "tipps",
    "title": "Fünf Dokumente, bevor die KI losbaut",
@@ -2114,6 +2372,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "ki-arbeitsweise",
    "area": "tipps",
    "title": "Claude besser einsetzen: Aufgaben, Subagenten, Skripte",
@@ -2131,6 +2392,9 @@
    ]
   },
   {
+   "topics": [
+    "sicherheit"
+   ],
    "id": "ki-risiken",
    "area": "tipps",
    "title": "Was KI aus Videos lesen kann und wie du dich schützt",
@@ -2148,6 +2412,10 @@
    ]
   },
   {
+   "topics": [
+    "ki",
+    "video"
+   ],
    "id": "lernen-ki-videos",
    "area": "tipps",
    "title": "Videos und Zertifikate zum KI-Lernen",
@@ -2164,6 +2432,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "homelab-bastel",
    "area": "homelab",
    "title": "Bastelideen mit Pi und kleinen Displays",
@@ -2198,6 +2469,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-unslop-werkzeuge",
    "area": "ui",
    "title": "Werkzeuge gegen den KI-Look (Anti-Slop)",
@@ -2217,6 +2491,9 @@
    ]
   },
   {
+   "topics": [
+    "website"
+   ],
    "id": "ui-login-code",
    "area": "ui",
    "title": "Login und Code-Eingabe, die nicht nach KI aussehen",
@@ -2235,6 +2512,9 @@
    ]
   },
   {
+   "topics": [
+    "homelab"
+   ],
    "id": "homelab-fragen",
    "area": "homelab",
    "title": "Homelab-Fragerunde: drei Mini-PCs im Regal",
@@ -2254,6 +2534,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "claude-erweiterungen",
    "area": "plugins",
    "title": "80 Claude-Erweiterungen, einzeln geprüft",
@@ -2279,6 +2562,9 @@
    ]
   },
   {
+   "topics": [
+    "entwicklung"
+   ],
    "id": "roblox-mit-ki",
    "area": "tipps",
    "title": "Roblox-Spiel mit KI bauen",
@@ -2303,6 +2589,9 @@
    ]
   },
   {
+   "topics": [
+    "wissen"
+   ],
    "id": "gespraeche-festhalten",
    "area": "tipps",
    "title": "Gespräche und Calls festhalten",
@@ -2321,6 +2610,9 @@
    ]
   },
   {
+   "topics": [
+    "ki"
+   ],
    "id": "ki-zentrale",
    "area": "tipps",
    "title": "KI-Zentrale: Bereiche und Helfer",

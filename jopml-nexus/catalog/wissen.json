@@ -126,7 +126,7 @@
    "open": "#/erweitern"
   },
   {
-   "id": "guter-auftrag",
+   "topics": ["ki"], "id": "guter-auftrag",
    "area": "tipps",
    "title": "So schreibst du einer KI einen guten Auftrag",
    "summary": "Sechs Angaben, mit denen eine KI beim ersten Versuch das Richtige baut.",
@@ -140,7 +140,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "sparsam-mit-ki",
+   "topics": ["ki"], "id": "sparsam-mit-ki",
    "area": "tipps",
    "title": "Weniger Nutzung verbrauchen",
    "summary": "Womit eine KI unnötig viel liest und wie du das abstellst.",
@@ -155,7 +155,7 @@
    "source": "Eigene Zusammenfassung, Anregungen aus den Videos von @sebastiankauffmann und @crealvo"
   },
   {
-   "id": "vibe-coding-sicherheit",
+   "topics": ["entwicklung", "sicherheit"], "id": "vibe-coding-sicherheit",
    "area": "tipps",
    "title": "Sicherheits-Check für KI-Code",
    "summary": "Was KI-geschriebener Code oft vergisst. Vor jedem Veröffentlichen durchgehen.",
@@ -170,7 +170,7 @@
    "source": "Eigene Zusammenfassung der Checklisten aus Videos von @maximilian_kauffmann, @logitech.deutschland und @timbuildingapps (nur Texteinblendungen ausgewertet) sowie OWASP Top 10"
   },
   {
-   "id": "app-tempo",
+   "topics": ["entwicklung"], "id": "app-tempo",
    "area": "tipps",
    "title": "Apps mit KI schneller machen",
    "summary": "Die wichtigsten Handgriffe, damit sich eine App mit KI schnell anfühlt.",
@@ -184,7 +184,7 @@
    "source": "Eigene Zusammenfassung zum Video „31 Tempo-Fixes“ von @maximilian_kauffmann (nur Texteinblendungen ausgewertet)"
   },
   {
-   "id": "rote-liste",
+   "topics": ["sicherheit"], "id": "rote-liste",
    "area": "tipps",
    "title": "Was du besser nicht baust",
    "summary": "Tricks aus Kurzvideos, die gegen Regeln oder Rechte verstoßen.",
@@ -198,7 +198,7 @@
    "source": "Eigene Bewertung der Video-Funde vom 12. und 16.12."
   },
   {
-   "id": "video-ki",
+   "topics": ["video"], "id": "video-ki",
    "area": "tipps",
    "title": "Videos und Bilder mit KI erzeugen",
    "summary": "Welche Wege es gibt und worauf du bei fremden Anbietern achten musst.",
@@ -214,7 +214,7 @@
    "warn": "Kostenpflichtiger Anbieter, AGB lesen"
   },
   {
-   "id": "ui-farben",
+   "topics": ["website"], "id": "ui-farben",
    "area": "ui",
    "title": "Nexus-Look: Farben und Grundlayout",
    "summary": "Die dunkle Nexus-Oberfläche mit Bernstein-Akzent als Grundgerüst zum Kopieren.",
@@ -230,7 +230,7 @@
    "source": "Aus dem Nexus-Code (styles.css)"
   },
   {
-   "id": "ui-reiter",
+   "topics": ["website"], "id": "ui-reiter",
    "area": "ui",
    "title": "Reiter statt langer Menüs",
    "summary": "Wenige Module in der Navigation, Unterseiten als Reiter. So bleibt Nexus übersichtlich.",
@@ -245,7 +245,7 @@
    "source": "Aus dem Nexus-Code (lib/hubs.js)"
   },
   {
-   "id": "ui-liste",
+   "topics": ["website"], "id": "ui-liste",
    "area": "ui",
    "title": "Liste mit Karten, die am Handy passt",
    "summary": "Einträge mit Titel, Erklärung und Knöpfen, die auf schmalen Bildschirmen umbrechen.",
@@ -260,7 +260,7 @@
    "source": "Aus dem Nexus-Code (styles.css)"
   },
   {
-   "id": "ui-kopieren",
+   "topics": ["website"], "id": "ui-kopieren",
    "area": "ui",
    "title": "Kopieren-Knopf mit Rückmeldung",
    "summary": "Text in die Zwischenablage legen, auch auf dem iPhone, mit kurzer Meldung.",
@@ -275,7 +275,7 @@
    "source": "Aus dem Nexus-Code (lib/ui.js)"
   },
   {
-   "id": "ui-zustaende",
+   "topics": ["website"], "id": "ui-zustaende",
    "area": "ui",
    "title": "Laden, leer und Fehler richtig zeigen",
    "summary": "Die drei Zustände, die jede Ansicht braucht, damit niemand vor einer leeren Seite sitzt.",
@@ -290,7 +290,7 @@
    "source": "Eigener Baustein nach dem Nexus-Muster"
   },
   {
-   "id": "recht-impressum",
+   "topics": ["website", "sicherheit"], "id": "recht-impressum",
    "area": "recht",
    "title": "Impressum",
    "summary": "Wann du eins brauchst und was hineingehört.",
@@ -304,7 +304,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "recht-datenschutz",
+   "topics": ["website", "sicherheit"], "id": "recht-datenschutz",
    "area": "recht",
    "title": "Datenschutz und Cookies",
    "summary": "Was vor dem Einbau von Analytics, Karten, Videos oder fremden Schriften gilt.",
@@ -319,7 +319,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "recht-verkaufen",
+   "topics": ["website", "sicherheit", "marketing"], "id": "recht-verkaufen",
    "area": "recht",
    "title": "Online verkaufen: die Knöpfe",
    "summary": "Bestellen, widerrufen und kündigen müssen bestimmte Knöpfe haben.",
@@ -334,7 +334,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "recht-barrierefrei",
+   "topics": ["website", "sicherheit"], "id": "recht-barrierefrei",
    "area": "recht",
    "title": "Barrierefreiheit",
    "summary": "Mindestpunkte, die jede Seite erfüllen sollte. Für viele Angebote an Verbraucher Pflicht.",
@@ -348,7 +348,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "recht-ki",
+   "topics": ["sicherheit"], "id": "recht-ki",
    "area": "recht",
    "title": "KI kennzeichnen",
    "summary": "Seit 2. August 2026 gelten Transparenzpflichten für bestimmte KI-Anwendungen.",
@@ -363,7 +363,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "recht-event",
+   "topics": ["sicherheit"], "id": "recht-event",
    "area": "recht",
    "title": "Events und Partys",
    "summary": "Woran du vor einer Veranstaltung denken musst.",
@@ -378,7 +378,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "homelab-start",
+   "topics": ["homelab"], "id": "homelab-start",
    "area": "homelab",
    "title": "Homelab: so fängst du an",
    "summary": "Welcher Rechner wofür taugt und was du als Erstes einrichtest.",
@@ -393,7 +393,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "homelab-dienste",
+   "topics": ["homelab"], "id": "homelab-dienste",
    "area": "homelab",
    "title": "Welche Dienste zuerst",
    "summary": "Eine sinnvolle Reihenfolge mit dem, was jeder Dienst kann.",
@@ -411,7 +411,7 @@
    "source": "Eigene Auswertung der Videos und Bilder von @homelab212 und @zyziek.dev, geprüft am 16.12."
   },
   {
-   "id": "homelab-sicher",
+   "topics": ["homelab"], "id": "homelab-sicher",
    "area": "homelab",
    "title": "Homelab sicher betreiben",
    "summary": "Vier Regeln, mit denen dein Homelab nicht offen im Netz steht.",
@@ -427,7 +427,7 @@
    "warn": "Vorsicht mit `docker compose down -v`: das löscht die Daten"
   },
   {
-   "id": "homelab-ki",
+   "topics": ["homelab"], "id": "homelab-ki",
    "area": "homelab",
    "title": "Lokale KI auf dem eigenen Rechner",
    "summary": "Was mit normaler Hardware geht und was nicht.",
@@ -442,7 +442,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "connectors",
+   "topics": ["ki"], "id": "connectors",
    "area": "plugins",
    "title": "Plugins und Connectors für Claude",
    "summary": "Womit Claude auf andere Dienste zugreifen kann, und wann du sie wieder entfernst.",
@@ -457,7 +457,7 @@
    "source": "Eigene Zusammenfassung"
   },
   {
-   "id": "graphify",
+   "topics": ["entwicklung"], "id": "graphify",
    "area": "plugins",
    "title": "Graphify: Wissensgraph aus einem Ordner",
    "summary": "Macht aus Code, Notizen und PDFs eine durchsuchbare Karte für Claude Code.",
@@ -472,7 +472,7 @@
    "warn": "Fremdes Werkzeug: vor der Installation selbst prüfen"
   },
   {
-   "id": "skills-pruefen",
+   "topics": ["sicherheit", "ki"], "id": "skills-pruefen",
    "area": "plugins",
    "title": "Fremde Skills vor dem Installieren prüfen",
    "summary": "Ein fremder Skill kann deine KI gegen dich einsetzen, deshalb erst prüfen.",
@@ -485,7 +485,7 @@
    "source": "Videoauswertung, Datei 2"
   },
   {
-   "id": "token-werkzeuge",
+   "topics": ["ki"], "id": "token-werkzeuge",
    "area": "plugins",
    "title": "Werkzeuge gegen hohen Token-Verbrauch",
    "summary": "Drei freie Helfer, die zeigen oder senken, was die KI beim Programmieren verbraucht.",
@@ -499,7 +499,7 @@
    "warn": "Nicht selbst getestet. Vor dem Installieren prüfen."
   },
   {
-   "id": "modelle-mischen",
+   "topics": ["ki"], "id": "modelle-mischen",
    "area": "tipps",
    "title": "Großes Modell nur als Berater",
    "summary": "Claude Code kann mit einem günstigeren Modell arbeiten und ein starkes nur an schweren Stellen fragen.",
@@ -513,7 +513,7 @@
    "warn": "Der Advisor wird laut Doku am 5. Januar 2027 abgeschaltet."
   },
   {
-   "id": "anweisungen-entruempeln",
+   "topics": ["ki"], "id": "anweisungen-entruempeln",
    "area": "tipps",
    "title": "Alte Anweisungen entrümpeln",
    "summary": "Für ältere Modelle geschriebene Regeln bremsen neuere und kosten bei jeder Anfrage.",
@@ -526,7 +526,7 @@
    "source": "Videoauswertung, Datei 126, 127, 165 und 176"
   },
   {
-   "id": "ki-ohne-anbieterbindung",
+   "topics": ["ki"], "id": "ki-ohne-anbieterbindung",
    "area": "tipps",
    "title": "KI ohne feste Bindung an einen Anbieter",
    "summary": "Ein Ordner für Wissen, Abläufe und Skills, Konnektoren an einer Stelle, eine Oberfläche für mehrere KIs.",
@@ -544,7 +544,7 @@
    "warn": "Werkzeuge nicht installiert oder ausprobiert."
   },
   {
-   "id": "zweites-gedaechtnis",
+   "topics": ["ki", "wissen"], "id": "zweites-gedaechtnis",
    "area": "tipps",
    "title": "Ein gemeinsames Gedächtnis für alle KIs",
    "summary": "Entscheidungen und Projektstand in eigenen Notizen festhalten, die jede KI lesen kann.",
@@ -558,7 +558,7 @@
    "source": "Videoauswertung, Datei 51, 82, 102 und 175"
   },
   {
-   "id": "app-haertetest",
+   "topics": ["entwicklung"], "id": "app-haertetest",
    "area": "tipps",
    "title": "Zehn Dinge, die Nutzer mit deiner App tun",
    "summary": "Kurzer Test vor dem Teilen, der die häufigsten Ärgernisse findet.",
@@ -571,7 +571,7 @@
    "source": "Videoauswertung, Datei 161"
   },
   {
-   "id": "kurse-ki",
+   "topics": ["ki", "wissen"], "id": "kurse-ki",
    "area": "tipps",
    "title": "Kostenlose Kurse zu KI",
    "summary": "Einstiege mit Zertifikat oder gute Videos, laut Video ohne Kosten.",
@@ -584,7 +584,7 @@
    "warn": "Umfang und Preise können sich ändern."
   },
   {
-   "id": "coding-agenten-werkzeuge",
+   "topics": ["entwicklung"], "id": "coding-agenten-werkzeuge",
    "area": "plugins",
    "title": "Werkzeuge rund um Coding-Agenten",
    "summary": "Oberflächen, Skill-Sammlungen und Helfer, die in den Videos mehrfach vorkamen.",
@@ -599,7 +599,7 @@
    "warn": "Fremde Skills vorher prüfen."
   },
   {
-   "id": "ui-website-effekte",
+   "topics": ["website"], "id": "ui-website-effekte",
    "area": "ui",
    "title": "Zehn Website-Effekte mit Namen",
    "summary": "Was sie tun, wofür sie passen, wie man sie beauftragt und ob sie am Handy taugen.",
@@ -616,7 +616,7 @@
    "source": "Videoauswertung, Datei 217"
   },
   {
-   "id": "ui-ohne-ki-look",
+   "topics": ["website"], "id": "ui-ohne-ki-look",
    "area": "ui",
    "title": "Oberflächen ohne KI-Einheitslook",
    "summary": "Acht typische Zeichen für schnell generiertes Design und was du stattdessen machst.",
@@ -629,7 +629,7 @@
    "source": "Videoauswertung, Datei 58, 71, 77, 89, 96, 97, 106, 108 und 109"
   },
   {
-   "id": "ui-animationen",
+   "topics": ["website"], "id": "ui-animationen",
    "area": "ui",
    "title": "Zehn Animationen mit Namen",
    "summary": "Wenn du den Namen kennst, baut die KI die richtige Bewegung.",
@@ -642,7 +642,7 @@
    "source": "Videoauswertung, Datei 173"
   },
   {
-   "id": "ui-stile-layouts",
+   "topics": ["website"], "id": "ui-stile-layouts",
    "area": "ui",
    "title": "Stile, Paletten und Seitenaufbau",
    "summary": "Begriffe und Farbpaare, mit denen du der KI genau sagst, wie es aussehen soll.",
@@ -656,7 +656,7 @@
    "source": "Videoauswertung, Datei 13, 29, 41, 44, 49, 52, 53, 64, 92, 115, 132 und 144"
   },
   {
-   "id": "app-check-20",
+   "topics": ["website", "sicherheit"], "id": "app-check-20",
    "area": "recht",
    "title": "20 Prüfpunkte vor dem Veröffentlichen",
    "summary": "Liste aus Recht, Datenschutz und Bedienung, die du vor dem Start durchgehst.",
@@ -669,7 +669,7 @@
    "source": "Videoauswertung, Datei 152 und 177"
   },
   {
-   "id": "app-store-start",
+   "topics": ["entwicklung", "marketing"], "id": "app-store-start",
    "area": "tipps",
    "title": "Was der App Store wirklich verlangt",
    "summary": "Kosten, Wartezeiten und Screenshot-Aufbau, bevor du eine iPhone-App planst.",
@@ -683,7 +683,7 @@
    "warn": "Angaben aus einem Kurzvideo. Aktuelle Regeln bei Apple nachlesen."
   },
   {
-   "id": "abos-ersetzen",
+   "topics": ["homelab"], "id": "abos-ersetzen",
    "area": "homelab",
    "title": "Abos durch eigene oder freie Dienste ersetzen",
    "summary": "Nach Zweck sortierte Alternativen aus den Videos.",
@@ -696,7 +696,7 @@
    "source": "Videoauswertung, Datei 11 bis 120"
   },
   {
-   "id": "fernzugriff",
+   "topics": ["homelab"], "id": "fernzugriff",
    "area": "homelab",
    "title": "Von unterwegs ins Homelab",
    "summary": "Sechs Wege im Vergleich, ohne Ports am Router zu öffnen.",
@@ -709,7 +709,7 @@
    "source": "Videoauswertung, Datei 14, 48, 60, 61, 74, 104 und 110"
   },
   {
-   "id": "lokale-modelle-groessen",
+   "topics": ["homelab"], "id": "lokale-modelle-groessen",
    "area": "homelab",
    "title": "Welches lokale Modell passt in welchen Speicher",
    "summary": "Faustwerte zu neuen offenen Modellen, komprimiert und mit Teil-Auslagerung.",
@@ -724,7 +724,7 @@
    "warn": "Werte aus Kurzvideos, hier nicht nachgemessen."
   },
   {
-   "id": "app-baukasten-stack",
+   "topics": ["entwicklung"], "id": "app-baukasten-stack",
    "area": "apps",
    "title": "Welche Dienste eine App mit Abos braucht",
    "summary": "Zahlung, Login, Datenbank, Mails, Analyse, Fehler: der Stapel für ein eigenes Produkt.",
@@ -741,7 +741,7 @@
    "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
   },
   {
-   "id": "apps-lohnt-bezahlen",
+   "topics": ["marketing", "wissen"], "id": "apps-lohnt-bezahlen",
    "area": "apps",
    "title": "Apps und Tools, für die sich Bezahlen lohnt",
    "summary": "Die komplette Pyramide: KI, Baukästen, Bild und Video, Automatisierung, Büro, Design.",
@@ -758,7 +758,7 @@
    "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
   },
   {
-   "id": "apps-gratis-statt-abo",
+   "topics": ["wissen"], "id": "apps-gratis-statt-abo",
    "area": "apps",
    "title": "Gratis statt Abo: Vergleich mit Preisen",
    "summary": "Alle Vergleiche aus den Videos mit Preis, Note und was das freie Werkzeug kann.",
@@ -773,7 +773,7 @@
    "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
   },
   {
-   "id": "apps-video-ton",
+   "topics": ["video"], "id": "apps-video-ton",
    "area": "apps",
    "title": "Werkzeuge für Video, Stimme und Bild",
    "summary": "Was die Creator-Videos für Skript, Stimme, Avatar und B-Roll nennen, mit Preisen.",
@@ -789,7 +789,7 @@
    "warn": "Preise und Angaben stammen aus Kurzvideos und sind nicht geprüft. Vor dem Buchen beim Anbieter nachsehen."
   },
   {
-   "id": "apps-lernen-alltag",
+   "topics": ["wissen"], "id": "apps-lernen-alltag",
    "area": "apps",
    "title": "Helfer für Schule, Studium und PC",
    "summary": "NotebookLM, Meeting-Notizen, PDF-Werkzeug und ein schneller Dateimanager.",
@@ -804,7 +804,7 @@
    "warn": "Werkzeuge nicht selbst getestet."
   },
   {
-   "id": "ki-repos",
+   "topics": ["ki"], "id": "ki-repos",
    "area": "apps",
    "title": "GitHub-Projekte rund um KI, die oft empfohlen werden",
    "summary": "Zwei Ranglisten aus den Videos plus die genannten Plugin-Sammlungen.",
@@ -819,7 +819,7 @@
    "warn": "Sternzahlen und Angaben aus den Videos nicht geprüft."
   },
   {
-   "id": "ki-modelle-urteile",
+   "topics": ["ki"], "id": "ki-modelle-urteile",
    "area": "tipps",
    "title": "Welches KI-Modell wofür: Urteile aus den Videos",
    "summary": "Persönliche Bewertungen einer Video-Reihe, mit Note und Empfehlung.",
@@ -834,7 +834,7 @@
    "warn": "Meinungen einzelner Personen, kein Messwert. Modelle ändern sich schnell."
   },
   {
-   "id": "ui-titelbilder",
+   "topics": ["website", "marketing"], "id": "ui-titelbilder",
    "area": "ui",
    "title": "Titelbilder und Startbereiche für Websites und Infoseiten",
    "summary": "Wie die Titelfolien und Heros in den Videos aufgebaut sind, als Vorlagen.",
@@ -849,7 +849,7 @@
    "source": "Videoauswertung, Datei 15, 22, 26, 44, 45, 48, 64, 77, 97, 105, 109, 139"
   },
   {
-   "id": "ui-navigation",
+   "topics": ["website"], "id": "ui-navigation",
    "area": "ui",
    "title": "Navigationsleisten: sechs Stile und feste Leiste",
    "summary": "Stile für die untere Leiste am Handy und die obere Leiste im Web.",
@@ -863,7 +863,7 @@
    "source": "Videoauswertung, Datei 132, 173"
   },
   {
-   "id": "ui-dashboards",
+   "topics": ["website"], "id": "ui-dashboards",
    "area": "ui",
    "title": "Dashboards und Formulare: Vorbilder",
    "summary": "Glas-Dashboards, Admin-Ansichten und eine Code-Eingabe im weichen 3D-Stil.",
@@ -877,7 +877,7 @@
    "source": "Videoauswertung, Datei 130, 136, 137, 138"
   },
   {
-   "id": "ui-layouts",
+   "topics": ["website"], "id": "ui-layouts",
    "area": "ui",
    "title": "Zwölf Seitenaufbauten und wann man sie nimmt",
    "summary": "Das Vokabular, um einer KI ein Layout genau zu beschreiben.",
@@ -890,7 +890,7 @@
    "source": "Videoauswertung, Datei 144"
   },
   {
-   "id": "ui-app-screenshots",
+   "topics": ["website", "marketing"], "id": "ui-app-screenshots",
    "area": "ui",
    "title": "App-Store-Screenshots in neun Regeln",
    "summary": "So werden die Bilder im Store verständlich und auffällig.",
@@ -903,7 +903,7 @@
    "source": "Videoauswertung, Datei 174"
   },
   {
-   "id": "projekt-dokumente",
+   "topics": ["entwicklung", "wissen"], "id": "projekt-dokumente",
    "area": "tipps",
    "title": "Fünf Dokumente, bevor die KI losbaut",
    "summary": "Anforderungen, Technik, Plan, Tests, Veröffentlichung.",
@@ -916,7 +916,7 @@
    "source": "Videoauswertung, Datei 131"
   },
   {
-   "id": "ki-arbeitsweise",
+   "topics": ["ki"], "id": "ki-arbeitsweise",
    "area": "tipps",
    "title": "Claude besser einsetzen: Aufgaben, Subagenten, Skripte",
    "summary": "Geplante Aufgaben, Subagenten, Skripte statt Klickerei, PowerPoint, proaktive Agenten.",
@@ -930,7 +930,7 @@
    "source": "Videoauswertung, Datei 17, 37, 57, 65, 139, 141, 163, 179"
   },
   {
-   "id": "ki-risiken",
+   "topics": ["sicherheit"], "id": "ki-risiken",
    "area": "tipps",
    "title": "Was KI aus Videos lesen kann und wie du dich schützt",
    "summary": "PIN, Handschrift, Schredder, Lippen: die gezeigten Fähigkeiten und Gegenmittel.",
@@ -944,7 +944,7 @@
    "warn": "Behauptungen aus Videos, nicht geprüft."
   },
   {
-   "id": "lernen-ki-videos",
+   "topics": ["ki", "video"], "id": "lernen-ki-videos",
    "area": "tipps",
    "title": "Videos und Zertifikate zum KI-Lernen",
    "summary": "Drei gute Lernvideos und sieben kostenlose Kurse mit Nachweis.",
@@ -957,7 +957,7 @@
    "source": "Videoauswertung, Datei 140, 159"
   },
   {
-   "id": "homelab-bastel",
+   "topics": ["homelab"], "id": "homelab-bastel",
    "area": "homelab",
    "title": "Bastelideen mit Pi und kleinen Displays",
    "summary": "LCD-Monitoring, E-Paper-Musikanzeige, Reiserouter, VPN-Server, NAS und Hardware.",
@@ -985,7 +985,7 @@
    "warn": "Angaben aus Kurzvideos, nicht einzeln geprüft."
   },
   {
-   "id": "ui-unslop-werkzeuge",
+   "topics": ["website"], "id": "ui-unslop-werkzeuge",
    "area": "ui",
    "title": "Werkzeuge gegen den KI-Look (Anti-Slop)",
    "summary": "Unslop und weitere Skills und Vorlagen-Seiten, mit Lizenz und wofür sie taugen.",
@@ -1001,7 +1001,7 @@
    "warn": "Werkzeuge nicht installiert oder ausprobiert. Lizenzen am 22. und 23.12. auf GitHub gelesen."
   },
   {
-   "id": "ui-login-code",
+   "topics": ["website"], "id": "ui-login-code",
    "area": "ui",
    "title": "Login und Code-Eingabe, die nicht nach KI aussehen",
    "summary": "Zwei Vorher-Nachher-Beispiele mit konkreten Regeln.",
@@ -1016,7 +1016,7 @@
    "source": "Videoauswertung, Datei 186, 191"
   },
   {
-   "id": "homelab-fragen",
+   "topics": ["homelab"], "id": "homelab-fragen",
    "area": "homelab",
    "title": "Homelab-Fragerunde: drei Mini-PCs im Regal",
    "summary": "Beszel, Forgejo, Obsidian-Abgleich, iSponsorBlockTV und Claude Code in einem Container.",
@@ -1032,7 +1032,7 @@
    "warn": "Überspringen von Sponsor-Teilen kann gegen die Nutzungsbedingungen von YouTube verstoßen."
   },
   {
-   "id": "claude-erweiterungen",
+   "topics": ["ki"], "id": "claude-erweiterungen",
    "area": "plugins",
    "title": "80 Claude-Erweiterungen, einzeln geprüft",
    "summary": "Design, Recherche, Text, Video, Social, Büro, SEO, Werbung, Vertrieb, Agenten: was sich lohnt, was schon da ist, was nicht.",
@@ -1054,7 +1054,7 @@
    "warn": "Nicht installiert oder ausprobiert."
   },
   {
-   "id": "roblox-mit-ki",
+   "topics": ["entwicklung"], "id": "roblox-mit-ki",
    "area": "tipps",
    "title": "Roblox-Spiel mit KI bauen",
    "summary": "Ablauf von der Idee bis zum Test, Studio verbinden und fertige Aufträge zum Kopieren.",
@@ -1075,7 +1075,7 @@
    "warn": "Werkzeuge nicht ausprobiert."
   },
   {
-   "id": "gespraeche-festhalten",
+   "topics": ["wissen"], "id": "gespraeche-festhalten",
    "area": "tipps",
    "title": "Gespräche und Calls festhalten",
    "summary": "Abschrift zusammenfassen, in den Vault legen und später danach fragen.",
@@ -1090,7 +1090,7 @@
    "source": "Videoauswertung, Dateien 214 und 215"
   },
   {
-   "id": "ki-zentrale",
+   "topics": ["ki"], "id": "ki-zentrale",
    "area": "tipps",
    "title": "KI-Zentrale: Bereiche und Helfer",
    "summary": "Je Bereich ein Auftrag für deine KI, ein gemeinsames Gedächtnis.",

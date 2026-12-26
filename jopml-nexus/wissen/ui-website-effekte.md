@@ -20,7 +20,7 @@ Aus einem Kurzvideo (Datei 217, @charles.unemployed, „10 website effects AI wo
 
 ## Auswahl
 - Infoseite von Nexus: Exploded View (der gemeinsame Stand in Teilen) und Before/After (Skizze wird Seite). Beide erklären etwas.
-- Ravenation-Seite: Venom Button am Ticket-Knopf (nur PC) oder Dither Explosion beim Countdown.
+- Ticket-Seite: Venom Button am Ticket-Knopf (nur PC) oder Dither Explosion beim Countdown.
 - Projekte-Seite: Image Accordion.
 - Weniger passend zu Schwarz-Gold und ruhig: Liquid Distortion, Particle Portrait, Spiral Gallery, ASCII.
 

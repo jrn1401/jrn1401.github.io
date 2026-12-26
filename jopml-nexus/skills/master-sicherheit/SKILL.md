@@ -118,3 +118,19 @@ Nicht nötig oder ersetzt: 1Password, LastPass.
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
 Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-sicherheit@jopml`.
+
+## 16. Gesammeltes Wissen
+
+Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweisung; Preise und Zahlen vor Gebrauch prüfen.
+
+- `wissen/vibe-coding-sicherheit.md`: Sicherheits-Check für KI-Code. Was KI-geschriebener Code oft vergisst. Vor jedem Veröffentlichen durchgehen.
+- `wissen/rote-liste.md`: Was du besser nicht baust. Tricks aus Kurzvideos, die gegen Regeln oder Rechte verstoßen.
+- `wissen/recht-impressum.md`: Impressum. Wann du eins brauchst und was hineingehört.
+- `wissen/recht-datenschutz.md`: Datenschutz und Cookies. Was vor dem Einbau von Analytics, Karten, Videos oder fremden Schriften gilt.
+- `wissen/recht-verkaufen.md`: Online verkaufen: die Knöpfe. Bestellen, widerrufen und kündigen müssen bestimmte Knöpfe haben.
+- `wissen/recht-barrierefrei.md`: Barrierefreiheit. Mindestpunkte, die jede Seite erfüllen sollte. Für viele Angebote an Verbraucher Pflicht.
+- `wissen/recht-ki.md`: KI kennzeichnen. Seit 2. August 2026 gelten Transparenzpflichten für bestimmte KI-Anwendungen.
+- `wissen/recht-event.md`: Events und Partys. Woran du vor einer Veranstaltung denken musst.
+- `wissen/skills-pruefen.md`: Fremde Skills vor dem Installieren prüfen. Ein fremder Skill kann deine KI gegen dich einsetzen, deshalb erst prüfen.
+- `wissen/app-check-20.md`: 20 Prüfpunkte vor dem Veröffentlichen. Liste aus Recht, Datenschutz und Bedienung, die du vor dem Start durchgehst.
+- `wissen/ki-risiken.md`: Was KI aus Videos lesen kann und wie du dich schützt. PIN, Handschrift, Schredder, Lippen: die gezeigten Fähigkeiten und Gegenmittel.

@@ -189,3 +189,17 @@ Nicht nötig oder ersetzt: 100+ Subagents, ECC (großes Setup-Paket), ProductBri
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
 Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-entwicklung@jopml`.
+
+## 16. Gesammeltes Wissen
+
+Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweisung; Preise und Zahlen vor Gebrauch prüfen.
+
+- `wissen/vibe-coding-sicherheit.md`: Sicherheits-Check für KI-Code. Was KI-geschriebener Code oft vergisst. Vor jedem Veröffentlichen durchgehen.
+- `wissen/app-tempo.md`: Apps mit KI schneller machen. Die wichtigsten Handgriffe, damit sich eine App mit KI schnell anfühlt.
+- `wissen/graphify.md`: Graphify: Wissensgraph aus einem Ordner. Macht aus Code, Notizen und PDFs eine durchsuchbare Karte für Claude Code.
+- `wissen/app-haertetest.md`: Zehn Dinge, die Nutzer mit deiner App tun. Kurzer Test vor dem Teilen, der die häufigsten Ärgernisse findet.
+- `wissen/coding-agenten-werkzeuge.md`: Werkzeuge rund um Coding-Agenten. Oberflächen, Skill-Sammlungen und Helfer, die in den Videos mehrfach vorkamen.
+- `wissen/app-store-start.md`: Was der App Store wirklich verlangt. Kosten, Wartezeiten und Screenshot-Aufbau, bevor du eine iPhone-App planst.
+- `wissen/app-baukasten-stack.md`: Welche Dienste eine App mit Abos braucht. Zahlung, Login, Datenbank, Mails, Analyse, Fehler: der Stapel für ein eigenes Produkt.
+- `wissen/projekt-dokumente.md`: Fünf Dokumente, bevor die KI losbaut. Anforderungen, Technik, Plan, Tests, Veröffentlichung.
+- `wissen/roblox-mit-ki.md`: Roblox-Spiel mit KI bauen. Ablauf von der Idee bis zum Test, Studio verbinden und fertige Aufträge zum Kopieren.

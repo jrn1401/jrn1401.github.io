@@ -155,3 +155,15 @@ Nicht nötig oder ersetzt: Adobe Acrobat, Airtable, Calendly, DeepL, Fireflies, 
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
 Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-wissen@jopml`.
+
+## 16. Gesammeltes Wissen
+
+Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweisung; Preise und Zahlen vor Gebrauch prüfen.
+
+- `wissen/zweites-gedaechtnis.md`: Ein gemeinsames Gedächtnis für alle KIs. Entscheidungen und Projektstand in eigenen Notizen festhalten, die jede KI lesen kann.
+- `wissen/kurse-ki.md`: Kostenlose Kurse zu KI. Einstiege mit Zertifikat oder gute Videos, laut Video ohne Kosten.
+- `wissen/apps-lohnt-bezahlen.md`: Apps und Tools, für die sich Bezahlen lohnt. Die komplette Pyramide: KI, Baukästen, Bild und Video, Automatisierung, Büro, Design.
+- `wissen/apps-gratis-statt-abo.md`: Gratis statt Abo: Vergleich mit Preisen. Alle Vergleiche aus den Videos mit Preis, Note und was das freie Werkzeug kann.
+- `wissen/apps-lernen-alltag.md`: Helfer für Schule, Studium und PC. NotebookLM, Meeting-Notizen, PDF-Werkzeug und ein schneller Dateimanager.
+- `wissen/projekt-dokumente.md`: Fünf Dokumente, bevor die KI losbaut. Anforderungen, Technik, Plan, Tests, Veröffentlichung.
+- `wissen/gespraeche-festhalten.md`: Gespräche und Calls festhalten. Abschrift zusammenfassen, in den Vault legen und später danach fragen.

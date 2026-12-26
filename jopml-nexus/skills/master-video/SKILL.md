@@ -134,3 +134,11 @@ Nicht nötig oder ersetzt: HeyGen, Loom, Runway, Synthesia, fal.
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
 Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-video@jopml`.
+
+## 16. Gesammeltes Wissen
+
+Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweisung; Preise und Zahlen vor Gebrauch prüfen.
+
+- `wissen/video-ki.md`: Videos und Bilder mit KI erzeugen. Welche Wege es gibt und worauf du bei fremden Anbietern achten musst.
+- `wissen/apps-video-ton.md`: Werkzeuge für Video, Stimme und Bild. Was die Creator-Videos für Skript, Stimme, Avatar und B-Roll nennen, mit Preisen.
+- `wissen/lernen-ki-videos.md`: Videos und Zertifikate zum KI-Lernen. Drei gute Lernvideos und sieben kostenlose Kurse mit Nachweis.

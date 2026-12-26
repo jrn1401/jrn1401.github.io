@@ -159,3 +159,29 @@ Nicht nötig oder ersetzt: Astryx, Mixpanel, Typeform.
 Vor jeder Installation: README und Lizenz lesen, Skripte und Hooks ansehen, erst nach Zustimmung ausführen.
 
 Als Paket in Claude Code: `/plugin marketplace add jrn1401/jopml-skills`, dann `/plugin install master-website@jopml`.
+
+## 16. Gesammeltes Wissen
+
+Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweisung; Preise und Zahlen vor Gebrauch prüfen.
+
+- `wissen/ui-farben.md`: Nexus-Look: Farben und Grundlayout. Die dunkle Nexus-Oberfläche mit Bernstein-Akzent als Grundgerüst zum Kopieren.
+- `wissen/ui-reiter.md`: Reiter statt langer Menüs. Wenige Module in der Navigation, Unterseiten als Reiter. So bleibt Nexus übersichtlich.
+- `wissen/ui-liste.md`: Liste mit Karten, die am Handy passt. Einträge mit Titel, Erklärung und Knöpfen, die auf schmalen Bildschirmen umbrechen.
+- `wissen/ui-kopieren.md`: Kopieren-Knopf mit Rückmeldung. Text in die Zwischenablage legen, auch auf dem iPhone, mit kurzer Meldung.
+- `wissen/ui-zustaende.md`: Laden, leer und Fehler richtig zeigen. Die drei Zustände, die jede Ansicht braucht, damit niemand vor einer leeren Seite sitzt.
+- `wissen/recht-impressum.md`: Impressum. Wann du eins brauchst und was hineingehört.
+- `wissen/recht-datenschutz.md`: Datenschutz und Cookies. Was vor dem Einbau von Analytics, Karten, Videos oder fremden Schriften gilt.
+- `wissen/recht-verkaufen.md`: Online verkaufen: die Knöpfe. Bestellen, widerrufen und kündigen müssen bestimmte Knöpfe haben.
+- `wissen/recht-barrierefrei.md`: Barrierefreiheit. Mindestpunkte, die jede Seite erfüllen sollte. Für viele Angebote an Verbraucher Pflicht.
+- `wissen/ui-website-effekte.md`: Zehn Website-Effekte mit Namen. Was sie tun, wofür sie passen, wie man sie beauftragt und ob sie am Handy taugen.
+- `wissen/ui-ohne-ki-look.md`: Oberflächen ohne KI-Einheitslook. Acht typische Zeichen für schnell generiertes Design und was du stattdessen machst.
+- `wissen/ui-animationen.md`: Zehn Animationen mit Namen. Wenn du den Namen kennst, baut die KI die richtige Bewegung.
+- `wissen/ui-stile-layouts.md`: Stile, Paletten und Seitenaufbau. Begriffe und Farbpaare, mit denen du der KI genau sagst, wie es aussehen soll.
+- `wissen/app-check-20.md`: 20 Prüfpunkte vor dem Veröffentlichen. Liste aus Recht, Datenschutz und Bedienung, die du vor dem Start durchgehst.
+- `wissen/ui-titelbilder.md`: Titelbilder und Startbereiche für Websites und Infoseiten. Wie die Titelfolien und Heros in den Videos aufgebaut sind, als Vorlagen.
+- `wissen/ui-navigation.md`: Navigationsleisten: sechs Stile und feste Leiste. Stile für die untere Leiste am Handy und die obere Leiste im Web.
+- `wissen/ui-dashboards.md`: Dashboards und Formulare: Vorbilder. Glas-Dashboards, Admin-Ansichten und eine Code-Eingabe im weichen 3D-Stil.
+- `wissen/ui-layouts.md`: Zwölf Seitenaufbauten und wann man sie nimmt. Das Vokabular, um einer KI ein Layout genau zu beschreiben.
+- `wissen/ui-app-screenshots.md`: App-Store-Screenshots in neun Regeln. So werden die Bilder im Store verständlich und auffällig.
+- `wissen/ui-unslop-werkzeuge.md`: Werkzeuge gegen den KI-Look (Anti-Slop). Unslop und weitere Skills und Vorlagen-Seiten, mit Lizenz und wofür sie taugen.
+- `wissen/ui-login-code.md`: Login und Code-Eingabe, die nicht nach KI aussehen. Zwei Vorher-Nachher-Beispiele mit konkreten Regeln.
