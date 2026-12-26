@@ -67,9 +67,36 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 - **Server und Container:** Proxmox VE (bei bedarf, gratis); Docker (bei bedarf, teils gratis); Coolify (bei bedarf, gratis); Komodo (bei bedarf, gratis)
 - **Werbung und DNS:** Pi-hole (bei bedarf, gratis)
 
+### So greifen sie ineinander
+
+Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte nehmen, die er braucht. Je Schritt genügt ein Skill; fehlt er, den Schritt mit eigenen Worten erledigen.
+
+1. **Überblick:** Homelab Health (Homelab Skills)
+2. **Zugriff sicher machen:** Tailscale
+3. **Speicher:** ZFS (Homelab Skills)
+4. **Dienste betreiben:** Paperless Ngx (Homelab Skills), Plex (Homelab Skills), Linkding (Homelab Skills)
+5. **Aufbau als Code festhalten:** Terraform Style Guide (HashiCorp), Terraform Test (HashiCorp)
+
 ## 15. Alle Quellen und Server
 
 Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+
+### Skills
+
+- Bytestash (Homelab Skills) (Skill, bei bedarf, gratis): Code-Schnipsel selbst hosten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/bytestash Lizenz: MIT.
+- Homelab Health (Homelab Skills) (Skill, bei bedarf, gratis): Überblick über alle eigenen Dienste. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/homelab-health Lizenz: MIT.
+- Linkding (Homelab Skills) (Skill, bei bedarf, gratis): Lesezeichen selbst hosten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/linkding Lizenz: MIT.
+- Memos (Homelab Skills) (Skill, bei bedarf, gratis): Notizen auf dem eigenen Server. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/memos Lizenz: MIT.
+- N8n Self Hosting (n8n) (Skill, bei bedarf, gratis): n8n auf eigenem Server betreiben. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-self-hosting Lizenz: MIT.
+- Paperless Ngx (Homelab Skills) (Skill, bei bedarf, gratis): Dokumente in Paperless verwalten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/paperless-ngx Lizenz: MIT.
+- Plex (Homelab Skills) (Skill, bei bedarf, gratis): Medienserver steuern. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/plex Lizenz: MIT.
+- Radicale (Homelab Skills) (Skill, bei bedarf, gratis): Eigene Kalender und Kontakte. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/radicale Lizenz: MIT.
+- Refactor Module (HashiCorp) (Skill, bei bedarf, gratis): Große Konfigurationen in Bausteine teilen. https://github.com/hashicorp/agent-skills/tree/HEAD/plugins/terraform/skills/refactor-module Lizenz: keine freie Lizenz erkannt.
+- Tailscale (Homelab Skills) (Skill, bei bedarf, gratis): Eigenes VPN verwalten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/tailscale Lizenz: MIT.
+- Tautulli (Homelab Skills) (Skill, bei bedarf, gratis): Nutzung des Medienservers auswerten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/tautulli Lizenz: MIT.
+- Terraform Style Guide (HashiCorp) (Skill, bei bedarf, gratis): Server-Aufbau als Code sauber schreiben. https://github.com/hashicorp/agent-skills/tree/HEAD/plugins/terraform/skills/terraform-style-guide Lizenz: keine freie Lizenz erkannt.
+- Terraform Test (HashiCorp) (Skill, bei bedarf, gratis): Aufbau-Code testen. https://github.com/hashicorp/agent-skills/tree/HEAD/plugins/terraform/skills/terraform-test Lizenz: keine freie Lizenz erkannt.
+- ZFS (Homelab Skills) (Skill, bei bedarf, gratis): Speicherpools verwalten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/zfs Lizenz: MIT.
 
 ### Apps und Dienste
 

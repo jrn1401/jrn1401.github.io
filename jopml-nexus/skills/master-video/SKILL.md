@@ -68,13 +68,37 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 - **Stimme und Musik:** ElevenLabs (bei bedarf, teils gratis, nicht mehr gepflegt); Fish Audio (bei bedarf, teils gratis); VoiceStudio (bei bedarf, gratis); Suno (bei bedarf, teils gratis)
 - **3D und Grafik:** Blender (bei bedarf, gratis); Midjourney (bei bedarf, bezahlt); Krea (bei bedarf, teils gratis); Lightroom (bei bedarf, bezahlt)
 
+### So greifen sie ineinander
+
+Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte nehmen, die er braucht. Je Schritt genügt ein Skill; fehlt er, den Schritt mit eigenen Worten erledigen.
+
+1. **Idee und Ablauf:** Video (Marketing Skills)
+2. **Bilder:** Image (Marketing Skills), Canvas Design (Anthropic)
+3. **Video bauen:** HyperFrames, Remotion Create (Remotion)
+4. **Ton und Untertitel:** Media Use (HyperFrames), Remotion Captions (Remotion)
+5. **Ausgeben:** Remotion Render (Remotion)
+
 ## 15. Alle Quellen und Server
 
 Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 
+- Algorithmic Art (Anthropic) (Skill, bei bedarf, gratis): Generative Grafik mit p5.js. https://github.com/anthropics/skills/tree/HEAD/skills/algorithmic-art Lizenz: Apache-2.0.
+- Image (Marketing Skills) (Skill, bei bedarf, gratis): Werbebilder erzeugen und verbessern. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/image Lizenz: MIT.
+- Media Use (HyperFrames) (Skill, bei bedarf, gratis): Musik, Geräusche und Bilder für Videos beschaffen. https://github.com/heygen-com/hyperframes/tree/HEAD/skills/media-use Lizenz: Apache-2.0.
 - Remotion (Skill, bei bedarf, teils gratis): Animierte Videos mit React. Firmen ab einer Größe brauchen eine Lizenz. https://github.com/remotion-dev/skills Lizenz: keine Lizenz erkannt.
+- Remotion (Stitch) (Skill, bei bedarf, gratis): Vorführ-Videos aus Entwürfen. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-build/skills/remotion Lizenz: Apache-2.0.
+- Remotion Captions (Remotion) (Skill, bei bedarf, gratis): Untertitel erzeugen und gestalten. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-captions Lizenz: keine freie Lizenz erkannt.
+- Remotion Create (Remotion) (Skill, bei bedarf, gratis): Neues Video per Code anlegen. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-create Lizenz: keine freie Lizenz erkannt.
+- Remotion License (Remotion) (Skill, bei bedarf, gratis): Wann Remotion eine Lizenz kostet. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-license Lizenz: keine freie Lizenz erkannt.
+- Remotion Maps (Remotion) (Skill, bei bedarf, gratis): Karten-Videos. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-maps Lizenz: keine freie Lizenz erkannt.
+- Remotion Multimedia (Remotion) (Skill, bei bedarf, gratis): Ton und Video im Browser verarbeiten. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-multimedia Lizenz: keine freie Lizenz erkannt.
+- Remotion Render (Remotion) (Skill, bei bedarf, gratis): Video, Ton oder Standbild ausgeben. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-render Lizenz: keine freie Lizenz erkannt.
+- Reverse Any Video (HyperFrames) (Skill, bei bedarf, gratis): Ein Video als bearbeitbares Projekt nachbauen. https://github.com/heygen-com/hyperframes/tree/HEAD/skills/reverse-any-video Lizenz: Apache-2.0.
+- Slack Gif Creator (Anthropic) (Skill, bei bedarf, gratis): Kleine animierte GIFs erstellen. https://github.com/anthropics/skills/tree/HEAD/skills/slack-gif-creator Lizenz: Apache-2.0.
+- Slideshow (HyperFrames) (Skill, bei bedarf, gratis): Folien-Show live präsentieren. https://github.com/heygen-com/hyperframes/tree/HEAD/skills/slideshow Lizenz: Apache-2.0.
+- Video (Marketing Skills) (Skill, bei bedarf, gratis): Videos mit KI oder Code planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/video Lizenz: MIT.
 
 ### Plugins
 

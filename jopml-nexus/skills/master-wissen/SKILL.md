@@ -69,6 +69,16 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 - **Recherche:** Agent Reach (bei bedarf, gratis); Last 30 Days (bei bedarf, gratis); Firecrawl (bei bedarf, teils gratis); YouTube Transcripts (bei bedarf, gratis)
 - **Diktieren und Meetings:** Wispr Flow (bei bedarf, teils gratis); Granola (bei bedarf, teils gratis)
 
+### So greifen sie ineinander
+
+Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte nehmen, die er braucht. Je Schritt genügt ein Skill; fehlt er, den Schritt mit eigenen Worten erledigen.
+
+1. **Material holen:** Defuddle (Obsidian), Research (Matt Pocock), PDF (Anthropic)
+2. **Ordnen:** Obsidian Markdown (Obsidian), Json Canvas (Obsidian)
+3. **Entscheiden:** Pre Mortem (PM Skills), Prioritize Features (PM Skills)
+4. **Dokument schreiben:** Doc Coauthoring (Anthropic), Docx (Anthropic), Pptx (Anthropic), Xlsx (Anthropic)
+5. **Prüfen:** Writing Guidelines (Vercel)
+
 ## 15. Alle Quellen und Server
 
 Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
@@ -77,8 +87,30 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 - Find Skills (Skill, lohnt sich, gratis): Sucht zu einer Aufgabe den passenden Skill, prüft Verbreitung und Herkunft und fragt vor dem Installieren. Verzeichnis dazu: skills.sh. Gezeigt im Short „Finding a Claude Skill Without Knowing Its Name“ von Kayvon Jafarzadeh: https://www.youtube.com/shorts/3LEYflkbqSQ https://github.com/vercel-labs/skills/tree/main/skills/find-skills Lizenz: MIT.
 - Awesome Claude Skills (Skill, bei bedarf, gratis): Liste weiterer Skills zum Stöbern. Nur eine Liste, jeden Eintrag einzeln prüfen. https://github.com/ComposioHQ/awesome-claude-skills Lizenz: keine Lizenzdatei erkannt.
+- Create PRD (PM Skills) (Skill, bei bedarf, gratis): Produktbeschreibung auf den Punkt. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/create-prd Lizenz: MIT.
+- Defuddle (Obsidian) (Skill, bei bedarf, gratis): Webseiten als sauberen Text holen. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/defuddle Lizenz: MIT.
+- Doc Coauthoring (Anthropic) (Skill, bei bedarf, gratis): Dokumente in Schritten gemeinsam schreiben. https://github.com/anthropics/skills/tree/HEAD/skills/doc-coauthoring Lizenz: keine freie Lizenz erkannt.
+- Documentation And Adrs (Addy Osmani) (Skill, bei bedarf, gratis): Entscheidungen und Doku festhalten. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/documentation-and-adrs Lizenz: MIT.
+- Docx (Anthropic) (Skill, bei bedarf, gratis): Word-Dokumente erstellen und bearbeiten. https://github.com/anthropics/skills/tree/HEAD/skills/docx Lizenz: Apache-2.0.
+- Idea Refine (Addy Osmani) (Skill, bei bedarf, gratis): Aus einer rohen Idee ein klares Konzept machen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/idea-refine Lizenz: MIT.
+- Internal Comms (Anthropic) (Skill, bei bedarf, gratis): Status-Meldungen und Mitteilungen ans Team schreiben. https://github.com/anthropics/skills/tree/HEAD/skills/internal-comms Lizenz: Apache-2.0.
+- Json Canvas (Obsidian) (Skill, bei bedarf, gratis): Mindmaps im Canvas-Format. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/json-canvas Lizenz: MIT.
+- Negotiation (Wondelai) (Skill, bei bedarf, gratis): Verhandlungen vorbereiten. https://github.com/wondelai/skills/tree/HEAD/negotiation Lizenz: MIT.
+- Obsidian Bases (Obsidian) (Skill, bei bedarf, gratis): Notizen als Tabellen und Ansichten. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/obsidian-bases Lizenz: MIT.
+- Obsidian Markdown (Obsidian) (Skill, bei bedarf, gratis): Notizen mit Verknüpfungen schreiben. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/obsidian-markdown Lizenz: MIT.
 - Obsidian Skills (Skill, bei bedarf, gratis): Notizen, Basen und Canvas in Obsidian bearbeiten. https://github.com/obsidianmd/obsidian-skills Lizenz: MIT.
+- PDF (Anthropic) (Skill, bei bedarf, gratis): PDFs lesen, zusammenführen, ausfüllen. https://github.com/anthropics/skills/tree/HEAD/skills/pdf Lizenz: Apache-2.0.
+- Pptx (Anthropic) (Skill, bei bedarf, gratis): Präsentationen erstellen und bearbeiten. https://github.com/anthropics/skills/tree/HEAD/skills/pptx Lizenz: Apache-2.0.
+- Pre Mortem (PM Skills) (Skill, bei bedarf, gratis): Vorab durchspielen, woran ein Plan scheitern kann. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/pre-mortem Lizenz: MIT.
+- Prioritize Features (PM Skills) (Skill, bei bedarf, gratis): Entscheiden, was zuerst kommt. https://github.com/phuryn/pm-skills/tree/HEAD/pm-product-discovery/skills/prioritize-features Lizenz: MIT.
+- Release Notes (PM Skills) (Skill, bei bedarf, gratis): Verständliche Neuerungen-Liste. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/release-notes Lizenz: MIT.
+- Research (Matt Pocock) (Skill, bei bedarf, gratis): Frage mit Primärquellen klären und festhalten. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/research Lizenz: MIT.
 - Scientific Agent Skills (Skill, bei bedarf, gratis): Große Sammlung für Recherche und Naturwissenschaften. Nur einzelne Skills nehmen; die Anleitung installiert Zusatzprogramme. https://github.com/K-Dense-AI/scientific-agent-skills Lizenz: MIT.
+- Summarize Meeting (PM Skills) (Skill, bei bedarf, gratis): Besprechung in Ergebnisse und Aufgaben fassen. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/summarize-meeting Lizenz: MIT.
+- Teach (Matt Pocock) (Skill, bei bedarf, gratis): Ein Thema Schritt für Schritt beibringen. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/teach Lizenz: MIT.
+- To Questionnaire (Matt Pocock) (Skill, bei bedarf, gratis): Offene Entscheidung als Fragebogen für jemand anderen. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/to-questionnaire Lizenz: MIT.
+- Writing Guidelines (Vercel) (Skill, bei bedarf, gratis): Texte und Doku gegen Schreibregeln prüfen. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/writing-guidelines Lizenz: keine freie Lizenz erkannt.
+- Xlsx (Anthropic) (Skill, bei bedarf, gratis): Tabellen erstellen, rechnen und auswerten. https://github.com/anthropics/skills/tree/HEAD/skills/xlsx Lizenz: Apache-2.0.
 
 ### Plugins
 

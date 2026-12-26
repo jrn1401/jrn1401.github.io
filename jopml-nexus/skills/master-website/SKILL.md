@@ -69,6 +69,18 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 - **Entwerfen und zeichnen:** Figma (schon da, teils gratis); Penpot (bei bedarf, gratis); Excalidraw (schon da, gratis); Spline (bei bedarf, teils gratis)
 - **Seite ohne Code bauen:** Framer (bei bedarf, teils gratis); Lovable (bei bedarf, teils gratis); v0 (bei bedarf, teils gratis); Bolt (bei bedarf, teils gratis); Replit (bei bedarf, teils gratis)
 
+### So greifen sie ineinander
+
+Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte nehmen, die er braucht. Je Schritt genügt ein Skill; fehlt er, den Schritt mit eigenen Worten erledigen.
+
+1. **Klären, für wen und wozu:** Interview Me (Addy Osmani), Grill Me (Matt Pocock)
+2. **Aufbau und Seiten planen:** Site Architecture (Marketing Skills)
+3. **Gestaltung festlegen:** Frontend Design (Anthropic), Design MD (Stitch), Theme Factory (Anthropic)
+4. **Bauen:** Frontend UI Engineering (Addy Osmani), Shadcn UI (Stitch), Web Artifacts Builder (Anthropic)
+5. **Bewegung dazu:** GSAP Core (GSAP), GSAP Scrolltrigger (GSAP)
+6. **Prüfen: Regeln, Barrierefreiheit, Tempo:** Web Design Guidelines (Vercel), Accessibility Engineering (Addy Osmani), Web Perf (Cloudflare)
+7. **Gefunden werden:** Schema (Marketing Skills)
+
 ## 15. Alle Quellen und Server
 
 Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
@@ -78,17 +90,41 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - Frontend Design (Anthropic) (Skill, lohnt sich, gratis): Oberflächen mit eigener Handschrift statt KI-Einheitslook. Auf vier der fünf Bestenlisten. https://github.com/anthropics/skills/tree/main/skills/frontend-design Lizenz: Apache-2.0.
 - Unslop (Skill, lohnt sich, gratis): Listet KI-Muster auf und repariert sie in Durchgängen, auch bei reinem HTML und CSS. CC BY 4.0: bei Übernahme von Text den Urheber nennen. https://github.com/heydamir/unslop Lizenz: CC-BY-4.0.
 - Web Design Guidelines (Vercel) (Skill, lohnt sich, gratis): Prüft eine Oberfläche gegen über 100 Regeln zu Bedienung und Barrierefreiheit. Nur verlinkt. https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines Lizenz: keine Lizenzdatei erkannt.
+- Accessibility Engineering (Addy Osmani) (Skill, bei bedarf, gratis): Oberflächen auf Barrierefreiheit (WCAG) prüfen und beheben. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/accessibility-engineering Lizenz: MIT.
+- Canvas Design (Anthropic) (Skill, bei bedarf, gratis): Plakate und Grafiken als PNG oder PDF gestalten. https://github.com/anthropics/skills/tree/HEAD/skills/canvas-design Lizenz: Apache-2.0.
+- Design Everyday Things (Wondelai) (Skill, bei bedarf, gratis): Verständliche Bedienung nach Don Norman. https://github.com/wondelai/skills/tree/HEAD/design-everyday-things Lizenz: MIT.
+- Design MD (Stitch) (Skill, bei bedarf, gratis): Gestaltungsregeln als Datei festhalten. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/design-md Lizenz: Apache-2.0.
 - Diagram Design (Skill, bei bedarf, gratis): Diagramme im Magazin-Look für Erklär-Grafiken. https://github.com/cathrynlavery/diagram-design Lizenz: MIT.
+- Enhance Prompt (Stitch) (Skill, bei bedarf, gratis): Vage Design-Ideen in gute Prompts verwandeln. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/enhance-prompt Lizenz: Apache-2.0.
 - Frontend Slides (Skill, bei bedarf, gratis): Präsentationen als HTML-Seiten gestalten. https://github.com/zarazhangrui/frontend-slides Lizenz: MIT.
+- Frontend UI Engineering (Addy Osmani) (Skill, bei bedarf, gratis): Zugängliche, anpassungsfähige Oberflächen bauen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/frontend-ui-engineering Lizenz: MIT.
+- GSAP Core (GSAP) (Skill, bei bedarf, gratis): Grundlagen der Animationen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-core Lizenz: MIT.
+- GSAP Performance (GSAP) (Skill, bei bedarf, gratis): Ruckelfreie Animationen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-performance Lizenz: MIT.
+- GSAP Plugins (GSAP) (Skill, bei bedarf, gratis): Zusatz-Effekte wie Ziehen und Umsortieren. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-plugins Lizenz: MIT.
+- GSAP React (GSAP) (Skill, bei bedarf, gratis): GSAP in React. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-react Lizenz: MIT.
+- GSAP Scrolltrigger (GSAP) (Skill, bei bedarf, gratis): Animationen beim Scrollen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-scrolltrigger Lizenz: MIT.
 - GSAP Skills (Skill, bei bedarf, gratis): Offizielle Anleitungen für Animationen mit der Bibliothek GSAP (Scroll, Zeitleisten). Von GreenSock. Die Bibliothek GSAP hat eigene Bedingungen, vorher lesen. https://github.com/greensock/gsap-skills Lizenz: MIT.
+- GSAP Timeline (GSAP) (Skill, bei bedarf, gratis): Abläufe aus mehreren Animationen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-timeline Lizenz: MIT.
 - Hairline (Skill, bei bedarf, gratis): Linien-Animationen, die der Maus folgen, als eine HTML-Datei. https://github.com/lucasmarkes/hairline Lizenz: MIT.
 - Hallmark (Skill, bei bedarf, gratis): Regeln gegen generische KI-Seiten. Gleiches Ziel wie Unslop und Impeccable. https://github.com/Nutlope/hallmark Lizenz: MIT.
+- Microinteractions (Wondelai) (Skill, bei bedarf, gratis): Kleine Rückmeldungen gestalten. https://github.com/wondelai/skills/tree/HEAD/microinteractions Lizenz: MIT.
 - pixelfx (Skill, bei bedarf, gratis): 244 Pixel-Effekte für Browser-Spiele. Nur für Spiele. https://github.com/patch-gg/pixelfx Lizenz: MIT.
+- React View Transitions (Vercel) (Skill, bei bedarf, gratis): Weiche Seitenübergänge in React. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/react-view-transitions Lizenz: keine freie Lizenz erkannt.
+- Refactoring UI (Wondelai) (Skill, bei bedarf, gratis): Oberflächen nach Refactoring-UI-Regeln verbessern. https://github.com/wondelai/skills/tree/HEAD/refactoring-ui Lizenz: MIT.
+- Schema (Marketing Skills) (Skill, bei bedarf, gratis): Strukturierte Daten (JSON-LD) für Suchmaschinen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/schema Lizenz: MIT.
+- Shadcn UI (Stitch) (Skill, bei bedarf, gratis): Fertige Bauteile mit shadcn/ui nutzen. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-build/skills/shadcn-ui Lizenz: Apache-2.0.
+- Site Architecture (Marketing Skills) (Skill, bei bedarf, gratis): Seiten und Navigation planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/site-architecture Lizenz: MIT.
 - Skills von Emil Kowalski (Skill, bei bedarf, gratis): Regeln für gute Oberflächen und Bewegung im Detail. https://github.com/emilkowalski/skills Lizenz: MIT.
 - stack-diagram (Skill, bei bedarf, gratis): Macht aus einem Satz ein Architekturbild mit Logos. https://github.com/caru-ini/stack-diagram Lizenz: MIT.
 - Stitch Skills (Skill, bei bedarf, gratis): Entwürfe mit Google Stitch in Code überführen. Braucht den Stitch-MCP-Server. https://github.com/google-labs-code/stitch-skills Lizenz: Apache-2.0.
 - Taste (Skill, bei bedarf, gratis): Geschmacksregeln gegen generische KI-Seiten. Gleiches Ziel wie Impeccable und Unslop. https://github.com/Leonxlnx/taste-skill Lizenz: MIT.
+- Taste Design (Stitch) (Skill, bei bedarf, gratis): Anspruchsvolle Gestaltungsvorgaben erzeugen. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/taste-design Lizenz: Apache-2.0.
+- Theme Factory (Anthropic) (Skill, bei bedarf, gratis): Fertige Farb- und Schriftsätze auf Seiten und Folien anwenden. https://github.com/anthropics/skills/tree/HEAD/skills/theme-factory Lizenz: Apache-2.0.
+- UX Heuristics (Wondelai) (Skill, bei bedarf, gratis): Bedienung gegen bekannte Regeln prüfen. https://github.com/wondelai/skills/tree/HEAD/ux-heuristics Lizenz: MIT.
 - Vercel Agent Skills (Skill, bei bedarf, gratis): Sammlung von Vercel, unter anderem Prüfregeln für Web-Oberflächen und React. Nur verlinkt. https://github.com/vercel-labs/agent-skills Lizenz: keine Lizenzdatei erkannt.
+- Web Artifacts Builder (Anthropic) (Skill, bei bedarf, gratis): Größere Web-Oberflächen mit React und Tailwind bauen. https://github.com/anthropics/skills/tree/HEAD/skills/web-artifacts-builder Lizenz: Apache-2.0.
+- Web Perf (Cloudflare) (Skill, bei bedarf, gratis): Ladezeit messen und verbessern. https://github.com/cloudflare/skills/tree/HEAD/skills/web-perf Lizenz: Apache-2.0.
+- Web Typography (Wondelai) (Skill, bei bedarf, gratis): Gut lesbare Schrift im Web. https://github.com/wondelai/skills/tree/HEAD/web-typography Lizenz: MIT.
 
 ### Plugins
 

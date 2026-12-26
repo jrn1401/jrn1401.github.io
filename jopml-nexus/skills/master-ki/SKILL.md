@@ -67,6 +67,16 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 - **Automatisieren:** n8n (lohnt sich, gratis); Zapier (bei bedarf, teils gratis); Make (bei bedarf, teils gratis); Relay.app (bei bedarf, teils gratis)
 - **Gedächtnis:** Claude-Mem (bei bedarf, gratis); Obsidian (bei bedarf, gratis)
 
+### So greifen sie ineinander
+
+Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte nehmen, die er braucht. Je Schritt genügt ein Skill; fehlt er, den Schritt mit eigenen Worten erledigen.
+
+1. **Gibt es schon einen Skill?:** Find Skills
+2. **Sonst selbst bauen:** Skill Creator (Anthropic), Writing Skills (Superpowers)
+3. **Kontext knapp und richtig:** Context Engineering (Addy Osmani), Agents MD (Sentry)
+4. **Stand weitergeben:** Handoff (Matt Pocock)
+5. **Automatisieren:** N8n Workflow Patterns (n8n), N8n Error Handling (n8n)
+
 ## 15. Alle Quellen und Server
 
 Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
@@ -75,11 +85,32 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 - Skill Creator (Anthropic) (Skill, lohnt sich, gratis): Eigene Skills bauen, testen und nachschärfen. https://github.com/anthropics/skills/tree/main/skills/skill-creator Lizenz: Apache-2.0.
 - Agent Reach (Skill, bei bedarf, gratis): Liest X, Reddit, YouTube und GitHub. Nutzungsbedingungen der Plattformen und Zugangsdaten prüfen. https://github.com/Panniantong/Agent-Reach Lizenz: MIT.
+- Agents MD (Sentry) (Skill, bei bedarf, gratis): Kurze AGENTS.md und CLAUDE.md pflegen. https://github.com/getsentry/skills/tree/HEAD/skills/agents-md Lizenz: Apache-2.0.
+- Agents Sdk (Cloudflare) (Skill, bei bedarf, gratis): KI-Agenten auf Cloudflare bauen. https://github.com/cloudflare/skills/tree/HEAD/skills/agents-sdk Lizenz: Apache-2.0.
 - Caveman (Skill, bei bedarf, gratis): Sehr knappe Antworten, spart Verbrauch. Das Paket bringt auch einen lokalen Proxy mit; der Skill allein reicht. https://github.com/JuliusBrussee/caveman Lizenz: Apache-2.0.
+- Claude API (Anthropic) (Skill, bei bedarf, gratis): Nachschlagewerk zur Claude-API. https://github.com/anthropics/skills/tree/HEAD/skills/claude-api Lizenz: Apache-2.0.
+- Context Engineering (Addy Osmani) (Skill, bei bedarf, gratis): Der KI den richtigen Kontext geben. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/context-engineering Lizenz: MIT.
 - Graphify (Skill, bei bedarf, gratis): Macht aus Code und PDFs eine Wissenskarte, spart Lesen. https://github.com/Graphify-Labs/graphify Lizenz: Apache-2.0.
+- Handoff (Matt Pocock) (Skill, bei bedarf, gratis): Stand für den nächsten Chat zusammenfassen. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/handoff Lizenz: MIT.
+- Health (Waza) (Skill, bei bedarf, gratis): KI-Einstellungen aufräumen und prüfen. https://github.com/tw93/Waza/tree/HEAD/skills/health Lizenz: MIT.
+- HF Cli (Hugging Face) (Skill, bei bedarf, gratis): Modelle und Daten herunter- und hochladen. https://github.com/huggingface/skills/tree/HEAD/skills/hf-cli Lizenz: Apache-2.0.
+- HF Mem (Hugging Face) (Skill, bei bedarf, gratis): Schätzen, wie viel Grafikspeicher ein Modell braucht. https://github.com/huggingface/skills/tree/HEAD/skills/hf-mem Lizenz: Apache-2.0.
+- Huggingface Gradio (Hugging Face) (Skill, bei bedarf, gratis): Kleine KI-Oberflächen in Python. https://github.com/huggingface/skills/tree/HEAD/skills/huggingface-gradio Lizenz: Apache-2.0.
+- Huggingface Papers (Hugging Face) (Skill, bei bedarf, gratis): Forschungsartikel nachschlagen. https://github.com/huggingface/skills/tree/HEAD/skills/huggingface-papers Lizenz: Apache-2.0.
 - Last 30 Days (Skill, bei bedarf, gratis): Was in den letzten 30 Tagen zu einem Thema los war. https://github.com/mvanhorn/last30days-skill Lizenz: MIT.
+- N8n Agents (n8n) (Skill, bei bedarf, gratis): KI-Agenten in n8n bauen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-agents Lizenz: MIT.
+- N8n Code Javascript (n8n) (Skill, bei bedarf, gratis): JavaScript in n8n-Bausteinen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-code-javascript Lizenz: MIT.
+- N8n Error Handling (n8n) (Skill, bei bedarf, gratis): Fehler in Abläufen laut und auffindbar machen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-error-handling Lizenz: MIT.
+- N8n Mcp Tools Expert (n8n) (Skill, bei bedarf, gratis): n8n über MCP steuern. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-mcp-tools-expert Lizenz: MIT.
+- N8n Workflow Patterns (n8n) (Skill, bei bedarf, gratis): Bewährte Muster für Automatisierungen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-workflow-patterns Lizenz: MIT.
 - Prompt Master (Skill, bei bedarf, gratis): Schreibt passgenaue Prompts für andere KI-Werkzeuge. https://github.com/nidhinjs/prompt-master Lizenz: MIT.
+- Prompt Optimizer (Sentry) (Skill, bei bedarf, gratis): Prompts schrittweise verbessern. https://github.com/getsentry/skills/tree/HEAD/skills/prompt-optimizer Lizenz: Apache-2.0.
 - Skill Seekers (Skill, bei bedarf, gratis): Macht aus Doku-Seiten, Repos und PDFs einen Skill. https://github.com/yusufkaraaslan/Skill_Seekers Lizenz: MIT.
+- Source Driven Development (Addy Osmani) (Skill, bei bedarf, gratis): Jede Technik-Entscheidung an der offiziellen Doku belegen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/source-driven-development Lizenz: MIT.
+- Transformers Js (Hugging Face) (Skill, bei bedarf, gratis): Modelle direkt im Browser ausführen. https://github.com/huggingface/skills/tree/HEAD/skills/transformers-js Lizenz: Apache-2.0.
+- Trl Training (Hugging Face) (Skill, bei bedarf, gratis): Sprachmodelle nachtrainieren. https://github.com/huggingface/skills/tree/HEAD/skills/trl-training Lizenz: Apache-2.0.
+- Writing For Agents (Matt Pocock) (Skill, bei bedarf, gratis): Anleitungen und Skills für KIs schreiben. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/writing-for-agents Lizenz: MIT.
+- Writing Skills (Superpowers) (Skill, bei bedarf, gratis): Skills schreiben und testen. https://github.com/obra/superpowers/tree/HEAD/skills/writing-skills Lizenz: MIT.
 
 ### Plugins
 

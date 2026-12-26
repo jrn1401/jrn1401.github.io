@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-268 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+474 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -42,6 +42,30 @@ Sammel-Skill: `master-website`
 - Web Design Guidelines (Vercel) (Skill, lohnt sich, gratis): Prüft eine Oberfläche gegen über 100 Regeln zu Bedienung und Barrierefreiheit. Nur verlinkt. https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines Lizenz: keine Lizenzdatei erkannt.
 - Hallmark (Skill, bei bedarf, gratis): Regeln gegen generische KI-Seiten. Gleiches Ziel wie Unslop und Impeccable. https://github.com/Nutlope/hallmark Lizenz: MIT.
 - Frontend Slides (Skill, bei bedarf, gratis): Präsentationen als HTML-Seiten gestalten. https://github.com/zarazhangrui/frontend-slides Lizenz: MIT.
+- Canvas Design (Anthropic) (Skill, bei bedarf, gratis): Plakate und Grafiken als PNG oder PDF gestalten. https://github.com/anthropics/skills/tree/HEAD/skills/canvas-design Lizenz: Apache-2.0.
+- Theme Factory (Anthropic) (Skill, bei bedarf, gratis): Fertige Farb- und Schriftsätze auf Seiten und Folien anwenden. https://github.com/anthropics/skills/tree/HEAD/skills/theme-factory Lizenz: Apache-2.0.
+- Web Artifacts Builder (Anthropic) (Skill, bei bedarf, gratis): Größere Web-Oberflächen mit React und Tailwind bauen. https://github.com/anthropics/skills/tree/HEAD/skills/web-artifacts-builder Lizenz: Apache-2.0.
+- React View Transitions (Vercel) (Skill, bei bedarf, gratis): Weiche Seitenübergänge in React. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/react-view-transitions Lizenz: keine freie Lizenz erkannt.
+- Frontend UI Engineering (Addy Osmani) (Skill, bei bedarf, gratis): Zugängliche, anpassungsfähige Oberflächen bauen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/frontend-ui-engineering Lizenz: MIT.
+- Accessibility Engineering (Addy Osmani) (Skill, bei bedarf, gratis): Oberflächen auf Barrierefreiheit (WCAG) prüfen und beheben. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/accessibility-engineering Lizenz: MIT.
+- Schema (Marketing Skills) (Skill, bei bedarf, gratis): Strukturierte Daten (JSON-LD) für Suchmaschinen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/schema Lizenz: MIT.
+- Site Architecture (Marketing Skills) (Skill, bei bedarf, gratis): Seiten und Navigation planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/site-architecture Lizenz: MIT.
+- Web Perf (Cloudflare) (Skill, bei bedarf, gratis): Ladezeit messen und verbessern. https://github.com/cloudflare/skills/tree/HEAD/skills/web-perf Lizenz: Apache-2.0.
+- Design MD (Stitch) (Skill, bei bedarf, gratis): Gestaltungsregeln als Datei festhalten. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/design-md Lizenz: Apache-2.0.
+- Taste Design (Stitch) (Skill, bei bedarf, gratis): Anspruchsvolle Gestaltungsvorgaben erzeugen. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/taste-design Lizenz: Apache-2.0.
+- Enhance Prompt (Stitch) (Skill, bei bedarf, gratis): Vage Design-Ideen in gute Prompts verwandeln. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/enhance-prompt Lizenz: Apache-2.0.
+- Shadcn UI (Stitch) (Skill, bei bedarf, gratis): Fertige Bauteile mit shadcn/ui nutzen. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-build/skills/shadcn-ui Lizenz: Apache-2.0.
+- GSAP Core (GSAP) (Skill, bei bedarf, gratis): Grundlagen der Animationen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-core Lizenz: MIT.
+- GSAP Timeline (GSAP) (Skill, bei bedarf, gratis): Abläufe aus mehreren Animationen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-timeline Lizenz: MIT.
+- GSAP Scrolltrigger (GSAP) (Skill, bei bedarf, gratis): Animationen beim Scrollen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-scrolltrigger Lizenz: MIT.
+- GSAP Plugins (GSAP) (Skill, bei bedarf, gratis): Zusatz-Effekte wie Ziehen und Umsortieren. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-plugins Lizenz: MIT.
+- GSAP Performance (GSAP) (Skill, bei bedarf, gratis): Ruckelfreie Animationen. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-performance Lizenz: MIT.
+- GSAP React (GSAP) (Skill, bei bedarf, gratis): GSAP in React. https://github.com/greensock/gsap-skills/tree/HEAD/skills/gsap-react Lizenz: MIT.
+- Refactoring UI (Wondelai) (Skill, bei bedarf, gratis): Oberflächen nach Refactoring-UI-Regeln verbessern. https://github.com/wondelai/skills/tree/HEAD/refactoring-ui Lizenz: MIT.
+- Web Typography (Wondelai) (Skill, bei bedarf, gratis): Gut lesbare Schrift im Web. https://github.com/wondelai/skills/tree/HEAD/web-typography Lizenz: MIT.
+- UX Heuristics (Wondelai) (Skill, bei bedarf, gratis): Bedienung gegen bekannte Regeln prüfen. https://github.com/wondelai/skills/tree/HEAD/ux-heuristics Lizenz: MIT.
+- Microinteractions (Wondelai) (Skill, bei bedarf, gratis): Kleine Rückmeldungen gestalten. https://github.com/wondelai/skills/tree/HEAD/microinteractions Lizenz: MIT.
+- Design Everyday Things (Wondelai) (Skill, bei bedarf, gratis): Verständliche Bedienung nach Don Norman. https://github.com/wondelai/skills/tree/HEAD/design-everyday-things Lizenz: MIT.
 
 ## Programmieren
 
@@ -93,6 +117,52 @@ Sammel-Skill: `master-entwicklung`
 - Archify (Skill, bei bedarf, gratis): Aus Idee oder Code ein interaktives Diagramm oder eine Seite zur Erklärung. https://github.com/tt-a1i/archify Lizenz: Apache-2.0.
 - Game Dev Agent Skills (Skill, bei bedarf, gratis): Sammlung für Spiele mit Godot, Unity, Roblox und anderen. Sammlung: nur den passenden Skill nehmen. https://github.com/gamedev-skills/awesome-gamedev-agent-skills Lizenz: Apache-2.0.
 - Karpathy Guidelines (Skill, bei bedarf, gratis): Eine kurze Regeldatei gegen typische Programmierfehler von KIs. Nur verlinkt. https://github.com/multica-ai/andrej-karpathy-skills Lizenz: keine Lizenzdatei erkannt.
+- Deploy To Vercel (Vercel) (Skill, bei bedarf, gratis): Web-App zu Vercel ausliefern. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/deploy-to-vercel Lizenz: keine freie Lizenz erkannt.
+- Optimize (Vercel) (Skill, bei bedarf, gratis): Kosten und Tempo eines Vercel-Projekts prüfen. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/vercel-optimize Lizenz: keine freie Lizenz erkannt.
+- Composition Patterns (Vercel) (Skill, bei bedarf, gratis): React-Bauteile sauber zusammensetzen. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/composition-patterns Lizenz: keine freie Lizenz erkannt.
+- React Native Skills (Vercel) (Skill, bei bedarf, gratis): Schnelle Handy-Apps mit React Native. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/react-native-skills Lizenz: keine freie Lizenz erkannt.
+- Interview Me (Addy Osmani) (Skill, bei bedarf, gratis): Fragt nach, bis klar ist, was wirklich gewollt ist. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/interview-me Lizenz: MIT.
+- Spec Driven Development (Addy Osmani) (Skill, bei bedarf, gratis): Erst die Vorgabe schreiben, dann bauen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/spec-driven-development Lizenz: MIT.
+- Planning And Task Breakdown (Addy Osmani) (Skill, bei bedarf, gratis): Arbeit in kleine, geordnete Aufgaben teilen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/planning-and-task-breakdown Lizenz: MIT.
+- Incremental Implementation (Addy Osmani) (Skill, bei bedarf, gratis): In kleinen, prüfbaren Scheiben liefern. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/incremental-implementation Lizenz: MIT.
+- Code Review And Quality (Addy Osmani) (Skill, bei bedarf, gratis): Änderungen vor dem Mergen in mehreren Blickrichtungen prüfen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/code-review-and-quality Lizenz: MIT.
+- Code Simplification (Addy Osmani) (Skill, bei bedarf, gratis): Code klarer machen, ohne das Verhalten zu ändern. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/code-simplification Lizenz: MIT.
+- API And Interface Design (Addy Osmani) (Skill, bei bedarf, gratis): Stabile Schnittstellen entwerfen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/api-and-interface-design Lizenz: MIT.
+- Performance Optimization (Addy Osmani) (Skill, bei bedarf, gratis): Tempo messen und gezielt verbessern. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/performance-optimization Lizenz: MIT.
+- Debugging And Error Recovery (Addy Osmani) (Skill, bei bedarf, gratis): Fehler systematisch bis zur Ursache verfolgen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/debugging-and-error-recovery Lizenz: MIT.
+- Browser Testing With Devtools (Addy Osmani) (Skill, bei bedarf, gratis): Im echten Browser mit den DevTools testen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/browser-testing-with-devtools Lizenz: MIT.
+- Git Workflow And Versioning (Addy Osmani) (Skill, bei bedarf, gratis): Saubere Commits, Zweige und Versionen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/git-workflow-and-versioning Lizenz: MIT.
+- Ci Cd And Automation (Addy Osmani) (Skill, bei bedarf, gratis): Automatische Prüfungen und Auslieferung einrichten. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/ci-cd-and-automation Lizenz: MIT.
+- Shipping And Launch (Addy Osmani) (Skill, bei bedarf, gratis): Checkliste vor dem Veröffentlichen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/shipping-and-launch Lizenz: MIT.
+- Observability And Instrumentation (Addy Osmani) (Skill, bei bedarf, gratis): Protokolle und Messwerte einbauen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/observability-and-instrumentation Lizenz: MIT.
+- Deprecation And Migration (Addy Osmani) (Skill, bei bedarf, gratis): Altes geordnet ablösen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/deprecation-and-migration Lizenz: MIT.
+- Grill Me (Matt Pocock) (Skill, bei bedarf, gratis): Fragt einen Plan hart aus, bis er trägt. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grill-me Lizenz: MIT.
+- TDD (Matt Pocock) (Skill, bei bedarf, gratis): Erst den Test, dann den Code. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/tdd Lizenz: MIT.
+- Diagnosing Bugs (Matt Pocock) (Skill, bei bedarf, gratis): Schwere Fehler und Tempoprobleme in Schritten eingrenzen. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/diagnosing-bugs Lizenz: MIT.
+- Prototype (Matt Pocock) (Skill, bei bedarf, gratis): Wegwerf-Prototyp, um eine Frage zu klären. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/prototype Lizenz: MIT.
+- To Spec (Matt Pocock) (Skill, bei bedarf, gratis): Aus dem Gespräch eine Vorgabe machen. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/to-spec Lizenz: MIT.
+- To Tickets (Matt Pocock) (Skill, bei bedarf, gratis): Vorgabe in einzelne Aufgaben zerlegen. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/to-tickets Lizenz: MIT.
+- Wayfinder (Matt Pocock) (Skill, bei bedarf, gratis): Große Vorhaben planen, die mehrere Sitzungen brauchen. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/wayfinder Lizenz: MIT.
+- Improve Codebase Architecture (Matt Pocock) (Skill, bei bedarf, gratis): Schwachstellen im Aufbau finden und verbessern. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/improve-codebase-architecture Lizenz: MIT.
+- Brainstorming (Superpowers) (Skill, bei bedarf, gratis): Vor dem Bauen Ziel und Varianten klären. https://github.com/obra/superpowers/tree/HEAD/skills/brainstorming Lizenz: MIT.
+- Writing Plans (Superpowers) (Skill, bei bedarf, gratis): Ausführbaren Plan schreiben. https://github.com/obra/superpowers/tree/HEAD/skills/writing-plans Lizenz: MIT.
+- Executing Plans (Superpowers) (Skill, bei bedarf, gratis): Plan abarbeiten mit Prüfpunkten. https://github.com/obra/superpowers/tree/HEAD/skills/executing-plans Lizenz: MIT.
+- Systematic Debugging (Superpowers) (Skill, bei bedarf, gratis): Erst Ursache finden, dann reparieren. https://github.com/obra/superpowers/tree/HEAD/skills/systematic-debugging Lizenz: MIT.
+- Verification Before Completion (Superpowers) (Skill, bei bedarf, gratis): Erst nachweisen, dann „fertig“ sagen. https://github.com/obra/superpowers/tree/HEAD/skills/verification-before-completion Lizenz: MIT.
+- Receiving Code Review (Superpowers) (Skill, bei bedarf, gratis): Rückmeldungen prüfen statt blind umsetzen. https://github.com/obra/superpowers/tree/HEAD/skills/receiving-code-review Lizenz: MIT.
+- Workers Best Practices (Cloudflare) (Skill, bei bedarf, gratis): Server-Funktionen sauber betreiben. https://github.com/cloudflare/skills/tree/HEAD/skills/workers-best-practices Lizenz: Apache-2.0.
+- Wrangler (Cloudflare) (Skill, bei bedarf, gratis): Cloudflare-Kommandozeile. https://github.com/cloudflare/skills/tree/HEAD/skills/wrangler Lizenz: Apache-2.0.
+- Cloudflare Email Service (Cloudflare) (Skill, bei bedarf, gratis): Mails senden und empfangen. https://github.com/cloudflare/skills/tree/HEAD/skills/cloudflare-email-service Lizenz: Apache-2.0.
+- Supabase (Supabase) (Skill, bei bedarf, gratis): Alles rund um Supabase richtig machen. https://github.com/supabase/agent-skills/tree/HEAD/skills/supabase Lizenz: MIT.
+- Supabase Postgres Best Practices (Supabase) (Skill, bei bedarf, gratis): Schnelle und sichere Postgres-Abfragen. https://github.com/supabase/agent-skills/tree/HEAD/skills/supabase-postgres-best-practices Lizenz: MIT.
+- Property Based Testing (Trail of Bits) (Skill, bei bedarf, gratis): Tests, die viele Eingaben selbst erzeugen. https://github.com/trailofbits/skills/tree/HEAD/plugins/property-based-testing/skills/property-based-testing Lizenz: CC BY-SA 4.0.
+- Mutation Testing (Trail of Bits) (Skill, bei bedarf, gratis): Prüfen, ob die Tests wirklich etwas merken. https://github.com/trailofbits/skills/tree/HEAD/plugins/mutation-testing/skills/mutation-testing Lizenz: CC BY-SA 4.0.
+- Modern Python (Trail of Bits) (Skill, bei bedarf, gratis): Heutige Werkzeuge für Python-Projekte. https://github.com/trailofbits/skills/tree/HEAD/plugins/modern-python/skills/modern-python Lizenz: CC BY-SA 4.0.
+- Find Bugs (Sentry) (Skill, bei bedarf, gratis): Fehler in den eigenen Änderungen suchen. https://github.com/getsentry/skills/tree/HEAD/skills/find-bugs Lizenz: Apache-2.0.
+- Commit (Sentry) (Skill, bei bedarf, gratis): Gute Commit-Nachrichten. https://github.com/getsentry/skills/tree/HEAD/skills/commit Lizenz: Apache-2.0.
+- Think (Waza) (Skill, bei bedarf, gratis): Rohe Idee in einen geprüften Plan verwandeln. https://github.com/tw93/Waza/tree/HEAD/skills/think Lizenz: MIT.
+- Hunt (Waza) (Skill, bei bedarf, gratis): Ursache finden, bevor etwas repariert wird. https://github.com/tw93/Waza/tree/HEAD/skills/hunt Lizenz: MIT.
+- SQL Queries (PM Skills) (Skill, bei bedarf, gratis): Aus Fragen SQL machen. https://github.com/phuryn/pm-skills/tree/HEAD/pm-data-analytics/skills/sql-queries Lizenz: MIT.
 
 ## Sicherheit und Recht
 
@@ -105,6 +175,24 @@ Sammel-Skill: `master-sicherheit`
 - 1Password (App, nicht nötig, bezahlt): Passwort-Manager im Abo. Vaultwarden oder Bitwarden reichen. https://1password.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - LastPass (App, nicht nötig, teils gratis): Passwortmanager. Im Video ersetzt durch Vaultwarden. https://www.lastpass.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Trail of Bits Skills (Skill, bei bedarf, gratis): Sicherheitsprüfung von Code. Bei Übernahme von Text Urheber nennen und gleich lizenzieren. https://github.com/trailofbits/skills Lizenz: CC-BY-SA-4.0.
+- Security And Hardening (Addy Osmani) (Skill, bei bedarf, gratis): Eingaben, Anmeldung und Daten im Code absichern. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/security-and-hardening Lizenz: MIT.
+- Turnstile Spin (Cloudflare) (Skill, bei bedarf, gratis): Bot-Schutz für Formulare einrichten. https://github.com/cloudflare/skills/tree/HEAD/skills/turnstile-spin Lizenz: Apache-2.0.
+- Cloudflare One (Cloudflare) (Skill, bei bedarf, gratis): Zugriff nach dem Zero-Trust-Prinzip. https://github.com/cloudflare/skills/tree/HEAD/skills/cloudflare-one Lizenz: Apache-2.0.
+- Differential Review (Trail of Bits) (Skill, bei bedarf, gratis): Änderungen auf Sicherheitsfolgen prüfen. https://github.com/trailofbits/skills/tree/HEAD/plugins/differential-review/skills/differential-review Lizenz: CC BY-SA 4.0.
+- Audit Context Building (Trail of Bits) (Skill, bei bedarf, gratis): Code verstehen, bevor man ihn prüft. https://github.com/trailofbits/skills/tree/HEAD/plugins/audit-context-building/skills/audit-context-building Lizenz: CC BY-SA 4.0.
+- Semgrep (Trail of Bits) (Skill, bei bedarf, gratis): Automatisch nach Schwachstellen suchen. https://github.com/trailofbits/skills/tree/HEAD/plugins/static-analysis/skills/semgrep Lizenz: CC BY-SA 4.0.
+- Codeql (Trail of Bits) (Skill, bei bedarf, gratis): Tiefe Code-Analyse mit CodeQL. https://github.com/trailofbits/skills/tree/HEAD/plugins/static-analysis/skills/codeql Lizenz: CC BY-SA 4.0.
+- Supply Chain Risk Auditor (Trail of Bits) (Skill, bei bedarf, gratis): Riskante Fremdpakete finden. https://github.com/trailofbits/skills/tree/HEAD/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor Lizenz: CC BY-SA 4.0.
+- Agentic Actions Auditor (Trail of Bits) (Skill, bei bedarf, gratis): KI-Schritte in GitHub-Abläufen prüfen. https://github.com/trailofbits/skills/tree/HEAD/plugins/agentic-actions-auditor/skills/agentic-actions-auditor Lizenz: CC BY-SA 4.0.
+- Sharp Edges (Trail of Bits) (Skill, bei bedarf, gratis): Gefährliche Voreinstellungen und Fallen finden. https://github.com/trailofbits/skills/tree/HEAD/plugins/sharp-edges/skills/sharp-edges Lizenz: CC BY-SA 4.0.
+- Variant Analysis (Trail of Bits) (Skill, bei bedarf, gratis): Nach weiteren Stellen desselben Fehlers suchen. https://github.com/trailofbits/skills/tree/HEAD/plugins/variant-analysis/skills/variant-analysis Lizenz: CC BY-SA 4.0.
+- Fp Check (Trail of Bits) (Skill, bei bedarf, gratis): Prüfen, ob eine Meldung echt ist. https://github.com/trailofbits/skills/tree/HEAD/plugins/fp-check/skills/fp-check Lizenz: CC BY-SA 4.0.
+- Security Review (Sentry) (Skill, bei bedarf, gratis): Code auf Schwachstellen durchsehen. https://github.com/getsentry/skills/tree/HEAD/skills/security-review Lizenz: keine freie Lizenz erkannt.
+- Skill Scanner (Sentry) (Skill, bei bedarf, gratis): Fremde Skills vor dem Installieren prüfen. https://github.com/getsentry/skills/tree/HEAD/skills/skill-scanner Lizenz: Apache-2.0.
+- GHA Security Review (Sentry) (Skill, bei bedarf, gratis): GitHub-Abläufe auf Lücken prüfen. https://github.com/getsentry/skills/tree/HEAD/skills/gha-security-review Lizenz: Apache-2.0.
+- Claude Settings Audit (Sentry) (Skill, bei bedarf, gratis): Passende, sichere Rechte-Einstellungen vorschlagen. https://github.com/getsentry/skills/tree/HEAD/skills/claude-settings-audit Lizenz: Apache-2.0.
+- Privacy Policy (PM Skills) (Skill, bei bedarf, gratis): Entwurf einer Datenschutzerklärung (rechtlich prüfen lassen). https://github.com/phuryn/pm-skills/tree/HEAD/pm-toolkit/skills/privacy-policy Lizenz: MIT.
+- Draft NDA (PM Skills) (Skill, bei bedarf, gratis): Entwurf einer Geheimhaltungsvereinbarung (rechtlich prüfen lassen). https://github.com/phuryn/pm-skills/tree/HEAD/pm-toolkit/skills/draft-nda Lizenz: MIT.
 
 ## KI und Verbrauch
 
@@ -145,6 +233,27 @@ Sammel-Skill: `master-ki`
 - Prompt Master (Skill, bei bedarf, gratis): Schreibt passgenaue Prompts für andere KI-Werkzeuge. https://github.com/nidhinjs/prompt-master Lizenz: MIT.
 - Skill Creator (Anthropic) (Skill, lohnt sich, gratis): Eigene Skills bauen, testen und nachschärfen. https://github.com/anthropics/skills/tree/main/skills/skill-creator Lizenz: Apache-2.0.
 - Skill Seekers (Skill, bei bedarf, gratis): Macht aus Doku-Seiten, Repos und PDFs einen Skill. https://github.com/yusufkaraaslan/Skill_Seekers Lizenz: MIT.
+- Claude API (Anthropic) (Skill, bei bedarf, gratis): Nachschlagewerk zur Claude-API. https://github.com/anthropics/skills/tree/HEAD/skills/claude-api Lizenz: Apache-2.0.
+- Context Engineering (Addy Osmani) (Skill, bei bedarf, gratis): Der KI den richtigen Kontext geben. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/context-engineering Lizenz: MIT.
+- Source Driven Development (Addy Osmani) (Skill, bei bedarf, gratis): Jede Technik-Entscheidung an der offiziellen Doku belegen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/source-driven-development Lizenz: MIT.
+- Handoff (Matt Pocock) (Skill, bei bedarf, gratis): Stand für den nächsten Chat zusammenfassen. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/handoff Lizenz: MIT.
+- Writing For Agents (Matt Pocock) (Skill, bei bedarf, gratis): Anleitungen und Skills für KIs schreiben. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/writing-for-agents Lizenz: MIT.
+- Writing Skills (Superpowers) (Skill, bei bedarf, gratis): Skills schreiben und testen. https://github.com/obra/superpowers/tree/HEAD/skills/writing-skills Lizenz: MIT.
+- Agents Sdk (Cloudflare) (Skill, bei bedarf, gratis): KI-Agenten auf Cloudflare bauen. https://github.com/cloudflare/skills/tree/HEAD/skills/agents-sdk Lizenz: Apache-2.0.
+- HF Cli (Hugging Face) (Skill, bei bedarf, gratis): Modelle und Daten herunter- und hochladen. https://github.com/huggingface/skills/tree/HEAD/skills/hf-cli Lizenz: Apache-2.0.
+- HF Mem (Hugging Face) (Skill, bei bedarf, gratis): Schätzen, wie viel Grafikspeicher ein Modell braucht. https://github.com/huggingface/skills/tree/HEAD/skills/hf-mem Lizenz: Apache-2.0.
+- Huggingface Gradio (Hugging Face) (Skill, bei bedarf, gratis): Kleine KI-Oberflächen in Python. https://github.com/huggingface/skills/tree/HEAD/skills/huggingface-gradio Lizenz: Apache-2.0.
+- Transformers Js (Hugging Face) (Skill, bei bedarf, gratis): Modelle direkt im Browser ausführen. https://github.com/huggingface/skills/tree/HEAD/skills/transformers-js Lizenz: Apache-2.0.
+- Trl Training (Hugging Face) (Skill, bei bedarf, gratis): Sprachmodelle nachtrainieren. https://github.com/huggingface/skills/tree/HEAD/skills/trl-training Lizenz: Apache-2.0.
+- Huggingface Papers (Hugging Face) (Skill, bei bedarf, gratis): Forschungsartikel nachschlagen. https://github.com/huggingface/skills/tree/HEAD/skills/huggingface-papers Lizenz: Apache-2.0.
+- N8n Workflow Patterns (n8n) (Skill, bei bedarf, gratis): Bewährte Muster für Automatisierungen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-workflow-patterns Lizenz: MIT.
+- N8n Agents (n8n) (Skill, bei bedarf, gratis): KI-Agenten in n8n bauen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-agents Lizenz: MIT.
+- N8n Error Handling (n8n) (Skill, bei bedarf, gratis): Fehler in Abläufen laut und auffindbar machen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-error-handling Lizenz: MIT.
+- N8n Mcp Tools Expert (n8n) (Skill, bei bedarf, gratis): n8n über MCP steuern. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-mcp-tools-expert Lizenz: MIT.
+- N8n Code Javascript (n8n) (Skill, bei bedarf, gratis): JavaScript in n8n-Bausteinen. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-code-javascript Lizenz: MIT.
+- Agents MD (Sentry) (Skill, bei bedarf, gratis): Kurze AGENTS.md und CLAUDE.md pflegen. https://github.com/getsentry/skills/tree/HEAD/skills/agents-md Lizenz: Apache-2.0.
+- Prompt Optimizer (Sentry) (Skill, bei bedarf, gratis): Prompts schrittweise verbessern. https://github.com/getsentry/skills/tree/HEAD/skills/prompt-optimizer Lizenz: Apache-2.0.
+- Health (Waza) (Skill, bei bedarf, gratis): KI-Einstellungen aufräumen und prüfen. https://github.com/tw93/Waza/tree/HEAD/skills/health Lizenz: MIT.
 
 ## Homelab
 
@@ -181,6 +290,20 @@ Sammel-Skill: `master-homelab`
 - Proxmox VE (App, bei bedarf, gratis): Virtuelle Maschinen und Container auf einem Server. Lohnt erst mit eigenem Homelab-Server. https://www.proxmox.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Docker (App, bei bedarf, teils gratis): Programme als Container starten; Grundlage vieler Homelab-Dienste. https://github.com/moby/moby Lizenz: Apache-2.0.
 - MappleBox (App, bei bedarf, gratis): Anleitungsseite mit Schritt-für-Schritt-Guides fürs Homelab. Adresse nur aus dem Video. https://mapplebox.de Lizenz: Anbieter (proprietär oder nicht geprüft).
+- N8n Self Hosting (n8n) (Skill, bei bedarf, gratis): n8n auf eigenem Server betreiben. https://github.com/czlonkowski/n8n-skills/tree/HEAD/skills/n8n-self-hosting Lizenz: MIT.
+- Homelab Health (Homelab Skills) (Skill, bei bedarf, gratis): Überblick über alle eigenen Dienste. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/homelab-health Lizenz: MIT.
+- Tailscale (Homelab Skills) (Skill, bei bedarf, gratis): Eigenes VPN verwalten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/tailscale Lizenz: MIT.
+- ZFS (Homelab Skills) (Skill, bei bedarf, gratis): Speicherpools verwalten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/zfs Lizenz: MIT.
+- Paperless Ngx (Homelab Skills) (Skill, bei bedarf, gratis): Dokumente in Paperless verwalten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/paperless-ngx Lizenz: MIT.
+- Plex (Homelab Skills) (Skill, bei bedarf, gratis): Medienserver steuern. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/plex Lizenz: MIT.
+- Tautulli (Homelab Skills) (Skill, bei bedarf, gratis): Nutzung des Medienservers auswerten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/tautulli Lizenz: MIT.
+- Radicale (Homelab Skills) (Skill, bei bedarf, gratis): Eigene Kalender und Kontakte. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/radicale Lizenz: MIT.
+- Memos (Homelab Skills) (Skill, bei bedarf, gratis): Notizen auf dem eigenen Server. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/memos Lizenz: MIT.
+- Linkding (Homelab Skills) (Skill, bei bedarf, gratis): Lesezeichen selbst hosten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/linkding Lizenz: MIT.
+- Bytestash (Homelab Skills) (Skill, bei bedarf, gratis): Code-Schnipsel selbst hosten. https://github.com/jmagar/claude-homelab/tree/HEAD/skills/bytestash Lizenz: MIT.
+- Terraform Style Guide (HashiCorp) (Skill, bei bedarf, gratis): Server-Aufbau als Code sauber schreiben. https://github.com/hashicorp/agent-skills/tree/HEAD/plugins/terraform/skills/terraform-style-guide Lizenz: keine freie Lizenz erkannt.
+- Terraform Test (HashiCorp) (Skill, bei bedarf, gratis): Aufbau-Code testen. https://github.com/hashicorp/agent-skills/tree/HEAD/plugins/terraform/skills/terraform-test Lizenz: keine freie Lizenz erkannt.
+- Refactor Module (HashiCorp) (Skill, bei bedarf, gratis): Große Konfigurationen in Bausteine teilen. https://github.com/hashicorp/agent-skills/tree/HEAD/plugins/terraform/skills/refactor-module Lizenz: keine freie Lizenz erkannt.
 
 ## Video, Bild und Ton
 
@@ -212,6 +335,20 @@ Sammel-Skill: `master-video`
 - Lightroom (App, bei bedarf, bezahlt): Fotos bearbeiten. https://www.adobe.com/products/photoshop-lightroom.html Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Loom (App, nicht nötig, teils gratis): Bildschirm aufnehmen und per Link teilen. Im Video ersetzt durch OBS Studio. https://www.loom.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Blender (App, bei bedarf, gratis): 3D-Modelle, Animationen und Renderings. Lieber ein Python-Skript schreiben lassen als Klick für Klick steuern. Der Claude-Connector braucht Claude Desktop und Blender ab 4.2. https://github.com/blender/blender Lizenz: GPL-3.0.
+- Algorithmic Art (Anthropic) (Skill, bei bedarf, gratis): Generative Grafik mit p5.js. https://github.com/anthropics/skills/tree/HEAD/skills/algorithmic-art Lizenz: Apache-2.0.
+- Slack Gif Creator (Anthropic) (Skill, bei bedarf, gratis): Kleine animierte GIFs erstellen. https://github.com/anthropics/skills/tree/HEAD/skills/slack-gif-creator Lizenz: Apache-2.0.
+- Video (Marketing Skills) (Skill, bei bedarf, gratis): Videos mit KI oder Code planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/video Lizenz: MIT.
+- Image (Marketing Skills) (Skill, bei bedarf, gratis): Werbebilder erzeugen und verbessern. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/image Lizenz: MIT.
+- Remotion (Stitch) (Skill, bei bedarf, gratis): Vorführ-Videos aus Entwürfen. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-build/skills/remotion Lizenz: Apache-2.0.
+- Remotion Create (Remotion) (Skill, bei bedarf, gratis): Neues Video per Code anlegen. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-create Lizenz: keine freie Lizenz erkannt.
+- Remotion Captions (Remotion) (Skill, bei bedarf, gratis): Untertitel erzeugen und gestalten. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-captions Lizenz: keine freie Lizenz erkannt.
+- Remotion Render (Remotion) (Skill, bei bedarf, gratis): Video, Ton oder Standbild ausgeben. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-render Lizenz: keine freie Lizenz erkannt.
+- Remotion Maps (Remotion) (Skill, bei bedarf, gratis): Karten-Videos. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-maps Lizenz: keine freie Lizenz erkannt.
+- Remotion Multimedia (Remotion) (Skill, bei bedarf, gratis): Ton und Video im Browser verarbeiten. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-multimedia Lizenz: keine freie Lizenz erkannt.
+- Remotion License (Remotion) (Skill, bei bedarf, gratis): Wann Remotion eine Lizenz kostet. https://github.com/remotion-dev/skills/tree/HEAD/skills/remotion-license Lizenz: keine freie Lizenz erkannt.
+- Reverse Any Video (HyperFrames) (Skill, bei bedarf, gratis): Ein Video als bearbeitbares Projekt nachbauen. https://github.com/heygen-com/hyperframes/tree/HEAD/skills/reverse-any-video Lizenz: Apache-2.0.
+- Media Use (HyperFrames) (Skill, bei bedarf, gratis): Musik, Geräusche und Bilder für Videos beschaffen. https://github.com/heygen-com/hyperframes/tree/HEAD/skills/media-use Lizenz: Apache-2.0.
+- Slideshow (HyperFrames) (Skill, bei bedarf, gratis): Folien-Show live präsentieren. https://github.com/heygen-com/hyperframes/tree/HEAD/skills/slideshow Lizenz: Apache-2.0.
 
 ## Marketing und Verkaufen
 
@@ -256,6 +393,53 @@ Sammel-Skill: `master-marketing`
 - Mailchimp (App, nicht nötig, teils gratis): Newsletter verschicken. Im Video ersetzt durch Listmonk. https://mailchimp.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Intercom (App, nicht nötig, bezahlt): Support-Chat für Kunden. Im Video ersetzt durch Chatwoot. https://www.intercom.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - PM Skills (Skill, bei bedarf, gratis): Produktidee prüfen, Zielgruppe, Strategie. https://github.com/phuryn/pm-skills Lizenz: MIT.
+- Product Marketing (Marketing Skills) (Skill, bei bedarf, gratis): Zielgruppe und Produkt einmal festhalten, alle anderen bauen darauf auf. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/product-marketing Lizenz: MIT.
+- Customer Research (Marketing Skills) (Skill, bei bedarf, gratis): Kundenwissen sammeln und auswerten. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/customer-research Lizenz: MIT.
+- Competitors (Marketing Skills) (Skill, bei bedarf, gratis): Vergleichsseiten zu Mitbewerbern. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/competitors Lizenz: MIT.
+- Competitor Profiling (Marketing Skills) (Skill, bei bedarf, gratis): Steckbriefe der Mitbewerber. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/competitor-profiling Lizenz: MIT.
+- Marketing Plan (Marketing Skills) (Skill, bei bedarf, gratis): Gesamtplan für den Markteintritt. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/marketing-plan Lizenz: MIT.
+- Marketing Ideas (Marketing Skills) (Skill, bei bedarf, gratis): Ideen für Wachstum. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/marketing-ideas Lizenz: MIT.
+- Offers (Marketing Skills) (Skill, bei bedarf, gratis): Das Angebot selbst besser machen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/offers Lizenz: MIT.
+- Pricing (Marketing Skills) (Skill, bei bedarf, gratis): Preise und Pakete festlegen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/pricing Lizenz: MIT.
+- Copywriting (Marketing Skills) (Skill, bei bedarf, gratis): Texte für Start- und Angebotsseiten schreiben. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/copywriting Lizenz: MIT.
+- Copy Editing (Marketing Skills) (Skill, bei bedarf, gratis): Vorhandene Texte straffen und korrigieren. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/copy-editing Lizenz: MIT.
+- Content Strategy (Marketing Skills) (Skill, bei bedarf, gratis): Themen und Reihenfolge für Inhalte planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/content-strategy Lizenz: MIT.
+- Social (Marketing Skills) (Skill, bei bedarf, gratis): Beiträge für soziale Netze. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/social Lizenz: MIT.
+- Emails (Marketing Skills) (Skill, bei bedarf, gratis): Automatische Mail-Folgen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/emails Lizenz: MIT.
+- Cold Email (Marketing Skills) (Skill, bei bedarf, gratis): Erstanschreiben an Firmen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/cold-email Lizenz: MIT.
+- Ads (Marketing Skills) (Skill, bei bedarf, gratis): Bezahlte Anzeigen planen und verbessern. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/ads Lizenz: MIT.
+- Ad Creative (Marketing Skills) (Skill, bei bedarf, gratis): Anzeigentexte und Motive. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/ad-creative Lizenz: MIT.
+- SEO Audit (Marketing Skills) (Skill, bei bedarf, gratis): Finden, warum Besuche ausbleiben. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/seo-audit Lizenz: MIT.
+- AI SEO (Marketing Skills) (Skill, bei bedarf, gratis): In KI-Antworten genannt werden. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/ai-seo Lizenz: MIT.
+- Programmatic SEO (Marketing Skills) (Skill, bei bedarf, gratis): Viele Suchseiten aus Daten erzeugen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/programmatic-seo Lizenz: MIT.
+- CRO (Marketing Skills) (Skill, bei bedarf, gratis): Aus mehr Besuchern Kunden machen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/cro Lizenz: MIT.
+- Signup (Marketing Skills) (Skill, bei bedarf, gratis): Anmeldung einfacher machen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/signup Lizenz: MIT.
+- Onboarding (Marketing Skills) (Skill, bei bedarf, gratis): Neue Nutzer schnell zum ersten Erfolg führen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/onboarding Lizenz: MIT.
+- Paywalls (Marketing Skills) (Skill, bei bedarf, gratis): Bezahlschranken und Upgrade-Momente. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/paywalls Lizenz: MIT.
+- Churn Prevention (Marketing Skills) (Skill, bei bedarf, gratis): Kündigungen verhindern. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/churn-prevention Lizenz: MIT.
+- Referrals (Marketing Skills) (Skill, bei bedarf, gratis): Empfehlungsprogramme. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/referrals Lizenz: MIT.
+- Launch (Marketing Skills) (Skill, bei bedarf, gratis): Start eines Produkts planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/launch Lizenz: MIT.
+- Events (Marketing Skills) (Skill, bei bedarf, gratis): Veranstaltungen als Werbeweg planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/events Lizenz: MIT.
+- Influencer Marketing (Marketing Skills) (Skill, bei bedarf, gratis): Zusammenarbeit mit Creators. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/influencer-marketing Lizenz: MIT.
+- Community Marketing (Marketing Skills) (Skill, bei bedarf, gratis): Eine Community aufbauen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/community-marketing Lizenz: MIT.
+- Public Relations (Marketing Skills) (Skill, bei bedarf, gratis): Presse und Erwähnungen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/public-relations Lizenz: MIT.
+- Lead Magnets (Marketing Skills) (Skill, bei bedarf, gratis): Gratis-Angebote, die Kontakte bringen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/lead-magnets Lizenz: MIT.
+- Free Tools (Marketing Skills) (Skill, bei bedarf, gratis): Kleine Gratis-Werkzeuge als Werbung. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/free-tools Lizenz: MIT.
+- AB Testing (Marketing Skills) (Skill, bei bedarf, gratis): Varianten sauber testen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/ab-testing Lizenz: MIT.
+- Analytics (Marketing Skills) (Skill, bei bedarf, gratis): Messen, was wirklich zählt. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/analytics Lizenz: MIT.
+- ASO (Marketing Skills) (Skill, bei bedarf, gratis): App-Store-Einträge verbessern. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/aso Lizenz: MIT.
+- Startup Canvas (PM Skills) (Skill, bei bedarf, gratis): Geschäftsidee auf einer Seite. https://github.com/phuryn/pm-skills/tree/HEAD/pm-product-strategy/skills/startup-canvas Lizenz: MIT.
+- Lean Canvas (PM Skills) (Skill, bei bedarf, gratis): Idee, Kunden, Kosten knapp festhalten. https://github.com/phuryn/pm-skills/tree/HEAD/pm-product-strategy/skills/lean-canvas Lizenz: MIT.
+- Value Proposition (PM Skills) (Skill, bei bedarf, gratis): Den Nutzen für Kunden klar machen. https://github.com/phuryn/pm-skills/tree/HEAD/pm-product-strategy/skills/value-proposition Lizenz: MIT.
+- SWOT Analysis (PM Skills) (Skill, bei bedarf, gratis): Stärken, Schwächen, Chancen, Risiken. https://github.com/phuryn/pm-skills/tree/HEAD/pm-product-strategy/skills/swot-analysis Lizenz: MIT.
+- User Personas (PM Skills) (Skill, bei bedarf, gratis): Typische Nutzer beschreiben. https://github.com/phuryn/pm-skills/tree/HEAD/pm-market-research/skills/user-personas Lizenz: MIT.
+- Customer Journey Map (PM Skills) (Skill, bei bedarf, gratis): Den Weg eines Kunden abbilden. https://github.com/phuryn/pm-skills/tree/HEAD/pm-market-research/skills/customer-journey-map Lizenz: MIT.
+- Market Sizing (PM Skills) (Skill, bei bedarf, gratis): Marktgröße schätzen. https://github.com/phuryn/pm-skills/tree/HEAD/pm-market-research/skills/market-sizing Lizenz: MIT.
+- Gtm Strategy (PM Skills) (Skill, bei bedarf, gratis): Weg in den Markt planen. https://github.com/phuryn/pm-skills/tree/HEAD/pm-go-to-market/skills/gtm-strategy Lizenz: MIT.
+- Interview Script (PM Skills) (Skill, bei bedarf, gratis): Kundengespräche vorbereiten. https://github.com/phuryn/pm-skills/tree/HEAD/pm-product-discovery/skills/interview-script Lizenz: MIT.
+- Storybrand Messaging (Wondelai) (Skill, bei bedarf, gratis): Botschaft als Geschichte mit dem Kunden in der Hauptrolle. https://github.com/wondelai/skills/tree/HEAD/plugins/wondelai-skills/skills/storybrand-messaging Lizenz: MIT.
+- Made To Stick (Wondelai) (Skill, bei bedarf, gratis): Botschaften, die hängen bleiben. https://github.com/wondelai/skills/tree/HEAD/made-to-stick Lizenz: MIT.
+- Mom Test (Wondelai) (Skill, bei bedarf, gratis): Kunden so fragen, dass sie nicht schönreden. https://github.com/wondelai/skills/tree/HEAD/mom-test Lizenz: MIT.
 
 ## Büro und Wissen
 
@@ -309,6 +493,28 @@ Sammel-Skill: `master-wissen`
 - Find Skills (Skill, lohnt sich, gratis): Sucht zu einer Aufgabe den passenden Skill, prüft Verbreitung und Herkunft und fragt vor dem Installieren. Verzeichnis dazu: skills.sh. Gezeigt im Short „Finding a Claude Skill Without Knowing Its Name“ von Kayvon Jafarzadeh: https://www.youtube.com/shorts/3LEYflkbqSQ https://github.com/vercel-labs/skills/tree/main/skills/find-skills Lizenz: MIT.
 - Obsidian Skills (Skill, bei bedarf, gratis): Notizen, Basen und Canvas in Obsidian bearbeiten. https://github.com/obsidianmd/obsidian-skills Lizenz: MIT.
 - Scientific Agent Skills (Skill, bei bedarf, gratis): Große Sammlung für Recherche und Naturwissenschaften. Nur einzelne Skills nehmen; die Anleitung installiert Zusatzprogramme. https://github.com/K-Dense-AI/scientific-agent-skills Lizenz: MIT.
+- Docx (Anthropic) (Skill, bei bedarf, gratis): Word-Dokumente erstellen und bearbeiten. https://github.com/anthropics/skills/tree/HEAD/skills/docx Lizenz: Apache-2.0.
+- Xlsx (Anthropic) (Skill, bei bedarf, gratis): Tabellen erstellen, rechnen und auswerten. https://github.com/anthropics/skills/tree/HEAD/skills/xlsx Lizenz: Apache-2.0.
+- Pptx (Anthropic) (Skill, bei bedarf, gratis): Präsentationen erstellen und bearbeiten. https://github.com/anthropics/skills/tree/HEAD/skills/pptx Lizenz: Apache-2.0.
+- PDF (Anthropic) (Skill, bei bedarf, gratis): PDFs lesen, zusammenführen, ausfüllen. https://github.com/anthropics/skills/tree/HEAD/skills/pdf Lizenz: Apache-2.0.
+- Doc Coauthoring (Anthropic) (Skill, bei bedarf, gratis): Dokumente in Schritten gemeinsam schreiben. https://github.com/anthropics/skills/tree/HEAD/skills/doc-coauthoring Lizenz: keine freie Lizenz erkannt.
+- Internal Comms (Anthropic) (Skill, bei bedarf, gratis): Status-Meldungen und Mitteilungen ans Team schreiben. https://github.com/anthropics/skills/tree/HEAD/skills/internal-comms Lizenz: Apache-2.0.
+- Writing Guidelines (Vercel) (Skill, bei bedarf, gratis): Texte und Doku gegen Schreibregeln prüfen. https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/writing-guidelines Lizenz: keine freie Lizenz erkannt.
+- Idea Refine (Addy Osmani) (Skill, bei bedarf, gratis): Aus einer rohen Idee ein klares Konzept machen. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/idea-refine Lizenz: MIT.
+- Documentation And Adrs (Addy Osmani) (Skill, bei bedarf, gratis): Entscheidungen und Doku festhalten. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/documentation-and-adrs Lizenz: MIT.
+- Research (Matt Pocock) (Skill, bei bedarf, gratis): Frage mit Primärquellen klären und festhalten. https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/research Lizenz: MIT.
+- Teach (Matt Pocock) (Skill, bei bedarf, gratis): Ein Thema Schritt für Schritt beibringen. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/teach Lizenz: MIT.
+- To Questionnaire (Matt Pocock) (Skill, bei bedarf, gratis): Offene Entscheidung als Fragebogen für jemand anderen. https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/to-questionnaire Lizenz: MIT.
+- Obsidian Markdown (Obsidian) (Skill, bei bedarf, gratis): Notizen mit Verknüpfungen schreiben. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/obsidian-markdown Lizenz: MIT.
+- Json Canvas (Obsidian) (Skill, bei bedarf, gratis): Mindmaps im Canvas-Format. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/json-canvas Lizenz: MIT.
+- Obsidian Bases (Obsidian) (Skill, bei bedarf, gratis): Notizen als Tabellen und Ansichten. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/obsidian-bases Lizenz: MIT.
+- Defuddle (Obsidian) (Skill, bei bedarf, gratis): Webseiten als sauberen Text holen. https://github.com/obsidianmd/obsidian-skills/tree/HEAD/plugins/obsidian/skills/defuddle Lizenz: MIT.
+- Pre Mortem (PM Skills) (Skill, bei bedarf, gratis): Vorab durchspielen, woran ein Plan scheitern kann. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/pre-mortem Lizenz: MIT.
+- Create PRD (PM Skills) (Skill, bei bedarf, gratis): Produktbeschreibung auf den Punkt. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/create-prd Lizenz: MIT.
+- Prioritize Features (PM Skills) (Skill, bei bedarf, gratis): Entscheiden, was zuerst kommt. https://github.com/phuryn/pm-skills/tree/HEAD/pm-product-discovery/skills/prioritize-features Lizenz: MIT.
+- Summarize Meeting (PM Skills) (Skill, bei bedarf, gratis): Besprechung in Ergebnisse und Aufgaben fassen. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/summarize-meeting Lizenz: MIT.
+- Release Notes (PM Skills) (Skill, bei bedarf, gratis): Verständliche Neuerungen-Liste. https://github.com/phuryn/pm-skills/tree/HEAD/pm-execution/skills/release-notes Lizenz: MIT.
+- Negotiation (Wondelai) (Skill, bei bedarf, gratis): Verhandlungen vorbereiten. https://github.com/wondelai/skills/tree/HEAD/negotiation Lizenz: MIT.
 
 ## Bewusst nicht aufgenommen
 

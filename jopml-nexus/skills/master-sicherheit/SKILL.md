@@ -66,13 +66,42 @@ Erst den Fall wählen, dann das erste passende Werkzeug. Schon Vorhandenes geht 
 - **Passwörter:** Bitwarden (bei bedarf, teils gratis); Vaultwarden (lohnt sich, gratis); 1Password (nicht nötig, bezahlt)
 - **Fernzugriff sicher:** Tailscale (schon da, teils gratis); Twingate (bei bedarf, teils gratis); WireGuard (bei bedarf, gratis); Cloudflare Tunnel (bei bedarf, teils gratis)
 
+### So greifen sie ineinander
+
+Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte nehmen, die er braucht. Je Schritt genügt ein Skill; fehlt er, den Schritt mit eigenen Worten erledigen.
+
+1. **Code verstehen:** Audit Context Building (Trail of Bits)
+2. **Automatisch suchen:** Semgrep (Trail of Bits), Codeql (Trail of Bits), Supply Chain Risk Auditor (Trail of Bits)
+3. **Von Hand durchsehen:** Security Review (Sentry), Differential Review (Trail of Bits), Sharp Edges (Trail of Bits)
+4. **Befunde prüfen und verwandte Stellen finden:** Fp Check (Trail of Bits), Variant Analysis (Trail of Bits)
+5. **Beheben:** Security And Hardening (Addy Osmani)
+6. **Fremde Skills vor Installation:** Skill Scanner (Sentry)
+
 ## 15. Alle Quellen und Server
 
 Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 
+- Agentic Actions Auditor (Trail of Bits) (Skill, bei bedarf, gratis): KI-Schritte in GitHub-Abläufen prüfen. https://github.com/trailofbits/skills/tree/HEAD/plugins/agentic-actions-auditor/skills/agentic-actions-auditor Lizenz: CC BY-SA 4.0.
+- Audit Context Building (Trail of Bits) (Skill, bei bedarf, gratis): Code verstehen, bevor man ihn prüft. https://github.com/trailofbits/skills/tree/HEAD/plugins/audit-context-building/skills/audit-context-building Lizenz: CC BY-SA 4.0.
+- Claude Settings Audit (Sentry) (Skill, bei bedarf, gratis): Passende, sichere Rechte-Einstellungen vorschlagen. https://github.com/getsentry/skills/tree/HEAD/skills/claude-settings-audit Lizenz: Apache-2.0.
+- Cloudflare One (Cloudflare) (Skill, bei bedarf, gratis): Zugriff nach dem Zero-Trust-Prinzip. https://github.com/cloudflare/skills/tree/HEAD/skills/cloudflare-one Lizenz: Apache-2.0.
+- Codeql (Trail of Bits) (Skill, bei bedarf, gratis): Tiefe Code-Analyse mit CodeQL. https://github.com/trailofbits/skills/tree/HEAD/plugins/static-analysis/skills/codeql Lizenz: CC BY-SA 4.0.
+- Differential Review (Trail of Bits) (Skill, bei bedarf, gratis): Änderungen auf Sicherheitsfolgen prüfen. https://github.com/trailofbits/skills/tree/HEAD/plugins/differential-review/skills/differential-review Lizenz: CC BY-SA 4.0.
+- Draft NDA (PM Skills) (Skill, bei bedarf, gratis): Entwurf einer Geheimhaltungsvereinbarung (rechtlich prüfen lassen). https://github.com/phuryn/pm-skills/tree/HEAD/pm-toolkit/skills/draft-nda Lizenz: MIT.
+- Fp Check (Trail of Bits) (Skill, bei bedarf, gratis): Prüfen, ob eine Meldung echt ist. https://github.com/trailofbits/skills/tree/HEAD/plugins/fp-check/skills/fp-check Lizenz: CC BY-SA 4.0.
+- GHA Security Review (Sentry) (Skill, bei bedarf, gratis): GitHub-Abläufe auf Lücken prüfen. https://github.com/getsentry/skills/tree/HEAD/skills/gha-security-review Lizenz: Apache-2.0.
+- Privacy Policy (PM Skills) (Skill, bei bedarf, gratis): Entwurf einer Datenschutzerklärung (rechtlich prüfen lassen). https://github.com/phuryn/pm-skills/tree/HEAD/pm-toolkit/skills/privacy-policy Lizenz: MIT.
+- Security And Hardening (Addy Osmani) (Skill, bei bedarf, gratis): Eingaben, Anmeldung und Daten im Code absichern. https://github.com/addyosmani/agent-skills/tree/HEAD/skills/security-and-hardening Lizenz: MIT.
+- Security Review (Sentry) (Skill, bei bedarf, gratis): Code auf Schwachstellen durchsehen. https://github.com/getsentry/skills/tree/HEAD/skills/security-review Lizenz: keine freie Lizenz erkannt.
+- Semgrep (Trail of Bits) (Skill, bei bedarf, gratis): Automatisch nach Schwachstellen suchen. https://github.com/trailofbits/skills/tree/HEAD/plugins/static-analysis/skills/semgrep Lizenz: CC BY-SA 4.0.
+- Sharp Edges (Trail of Bits) (Skill, bei bedarf, gratis): Gefährliche Voreinstellungen und Fallen finden. https://github.com/trailofbits/skills/tree/HEAD/plugins/sharp-edges/skills/sharp-edges Lizenz: CC BY-SA 4.0.
+- Skill Scanner (Sentry) (Skill, bei bedarf, gratis): Fremde Skills vor dem Installieren prüfen. https://github.com/getsentry/skills/tree/HEAD/skills/skill-scanner Lizenz: Apache-2.0.
+- Supply Chain Risk Auditor (Trail of Bits) (Skill, bei bedarf, gratis): Riskante Fremdpakete finden. https://github.com/trailofbits/skills/tree/HEAD/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor Lizenz: CC BY-SA 4.0.
 - Trail of Bits Skills (Skill, bei bedarf, gratis): Sicherheitsprüfung von Code. Bei Übernahme von Text Urheber nennen und gleich lizenzieren. https://github.com/trailofbits/skills Lizenz: CC-BY-SA-4.0.
+- Turnstile Spin (Cloudflare) (Skill, bei bedarf, gratis): Bot-Schutz für Formulare einrichten. https://github.com/cloudflare/skills/tree/HEAD/skills/turnstile-spin Lizenz: Apache-2.0.
+- Variant Analysis (Trail of Bits) (Skill, bei bedarf, gratis): Nach weiteren Stellen desselben Fehlers suchen. https://github.com/trailofbits/skills/tree/HEAD/plugins/variant-analysis/skills/variant-analysis Lizenz: CC BY-SA 4.0.
 
 ### Plugins
 
