@@ -865,6 +865,7 @@
     "skills/master-website/SKILL.md",
     "skills/master-website/wissen/app-check-20.md",
     "skills/master-website/wissen/app-live-gehen.md",
+    "skills/master-website/wissen/design-workflow-ki.md",
     "skills/master-website/wissen/recht-barrierefrei.md",
     "skills/master-website/wissen/recht-datenschutz.md",
     "skills/master-website/wissen/recht-impressum.md",
@@ -962,10 +963,12 @@
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
     "skills/master-ki/SKILL.md",
+    "skills/master-ki/wissen/agent-mit-skills.md",
     "skills/master-ki/wissen/agenten-parallel.md",
     "skills/master-ki/wissen/anweisungen-entruempeln.md",
     "skills/master-ki/wissen/claude-erweiterungen.md",
     "skills/master-ki/wissen/connectors.md",
+    "skills/master-ki/wissen/ehrliche-ki.md",
     "skills/master-ki/wissen/guter-auftrag.md",
     "skills/master-ki/wissen/ki-arbeitsweise.md",
     "skills/master-ki/wissen/ki-modelle-urteile.md",
@@ -1066,6 +1069,7 @@
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
     "skills/master-wissen/SKILL.md",
+    "skills/master-wissen/wissen/agent-mit-skills.md",
     "skills/master-wissen/wissen/apps-gratis-statt-abo.md",
     "skills/master-wissen/wissen/apps-lernen-alltag.md",
     "skills/master-wissen/wissen/apps-lohnt-bezahlen.md",
@@ -1754,7 +1758,7 @@
     "scanner"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 2",
+   "source": "Videoauswertung, Datei 2 und 230",
    "files": [
     "wissen/skills-pruefen.md"
    ]
@@ -1773,7 +1777,7 @@
     "sparen"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 150 und 151",
+   "source": "Videoauswertung, Datei 150, 151 und 229",
    "warn": "Nicht selbst getestet. Vor dem Installieren prüfen.",
    "files": [
     "wissen/token-werkzeuge.md"
@@ -1858,7 +1862,7 @@
     "notizen"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 51, 82, 102 und 175",
+   "source": "Videoauswertung, Datei 51, 82, 102, 175, 225 und 230",
    "files": [
     "wissen/zweites-gedaechtnis.md"
    ]
@@ -2251,7 +2255,7 @@
     "preis"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 5 bis 111",
+   "source": "Videoauswertung, Datei 5 bis 111 und 224",
    "warn": "Meinungen einzelner Personen, kein Messwert. Modelle ändern sich schnell.",
    "files": [
     "wissen/ki-modelle-urteile.md"
@@ -2703,6 +2707,68 @@
    "source": "Videoauswertung, Datei 223",
    "files": [
     "wissen/website-sechs-schritte.md"
+   ]
+  },
+  {
+   "topics": [
+    "website"
+   ],
+   "id": "design-workflow-ki",
+   "area": "tipps",
+   "title": "Webseiten mit KI gestalten wie ein Designer",
+   "summary": "Vorbilder, Skills, Entwürfe, DESIGN.md, bauen und per Bildschirmfoto prüfen.",
+   "tags": [
+    "design",
+    "vorbilder",
+    "mobbin",
+    "refero",
+    "design.md"
+   ],
+   "date": "2026-12-26",
+   "source": "Videoauswertung, Datei 227",
+   "files": [
+    "wissen/design-workflow-ki.md"
+   ]
+  },
+  {
+   "topics": [
+    "ki",
+    "wissen"
+   ],
+   "id": "agent-mit-skills",
+   "area": "tipps",
+   "title": "Ein Agent mit Skills statt vieler Abteilungs-Agenten",
+   "summary": "Ein gemeinsamer Kontext, je Aufgabe ein Skill, statt vieler Experten-Agenten.",
+   "tags": [
+    "agent",
+    "skills",
+    "skill.md",
+    "kontext"
+   ],
+   "date": "2026-12-26",
+   "source": "Videoauswertung, Datei 226",
+   "files": [
+    "wissen/agent-mit-skills.md"
+   ]
+  },
+  {
+   "topics": [
+    "ki"
+   ],
+   "id": "ehrliche-ki",
+   "area": "tipps",
+   "title": "Wenn die KI dir immer zustimmt",
+   "summary": "Feste Anweisung für ehrliche Kritik und neutral fragen.",
+   "tags": [
+    "prompt",
+    "kritik",
+    "anweisung",
+    "ehrlich"
+   ],
+   "date": "2026-12-26",
+   "source": "Videoauswertung, Datei 228",
+   "files": [
+    "wissen/ehrliche-ki.md"
    ]
   }
  ]

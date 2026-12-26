@@ -482,7 +482,7 @@
     "scanner"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 2"
+   "source": "Videoauswertung, Datei 2 und 230"
   },
   {
    "topics": ["ki"], "id": "token-werkzeuge",
@@ -495,7 +495,7 @@
     "sparen"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 150 und 151",
+   "source": "Videoauswertung, Datei 150, 151 und 229",
    "warn": "Nicht selbst getestet. Vor dem Installieren prüfen."
   },
   {
@@ -555,7 +555,7 @@
     "notizen"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 51, 82, 102 und 175"
+   "source": "Videoauswertung, Datei 51, 82, 102, 175, 225 und 230"
   },
   {
    "topics": ["entwicklung"], "id": "app-haertetest",
@@ -830,7 +830,7 @@
     "preis"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 5 bis 111",
+   "source": "Videoauswertung, Datei 5 bis 111 und 224",
    "warn": "Meinungen einzelner Personen, kein Messwert. Modelle ändern sich schnell."
   },
   {
@@ -1106,6 +1106,9 @@
   },
   {"topics": ["entwicklung", "sicherheit", "website"], "id": "app-live-gehen", "area": "tipps", "title": "Die erste App live bringen", "summary": "Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.", "tags": ["app", "hosting", "datenbank", "app store", "live", "deploy"], "date": "2026-12-26", "source": "Videoauswertung, Datei 221"},
   {"topics": ["ki", "entwicklung"], "id": "agenten-parallel", "area": "tipps", "title": "Mehrere KI-Agenten gleichzeitig", "summary": "Eine Liste sauber auf mehrere Agenten aufteilen, mit Wegen in Claude Code und passenden Apps.", "tags": ["agenten", "parallel", "worktree", "morphy", "claude code"], "date": "2026-12-26", "source": "Videoauswertung, Datei 222"},
-  {"topics": ["website", "marketing"], "id": "website-sechs-schritte", "area": "tipps", "title": "Website mit KI: sechs Schritte", "summary": "Material, Besucher, Design, Recht, Online, Google.", "tags": ["website", "google", "seo", "konzept", "online"], "date": "2026-12-26", "source": "Videoauswertung, Datei 223"}
+  {"topics": ["website", "marketing"], "id": "website-sechs-schritte", "area": "tipps", "title": "Website mit KI: sechs Schritte", "summary": "Material, Besucher, Design, Recht, Online, Google.", "tags": ["website", "google", "seo", "konzept", "online"], "date": "2026-12-26", "source": "Videoauswertung, Datei 223"},
+  {"topics": ["website"], "id": "design-workflow-ki", "area": "tipps", "title": "Webseiten mit KI gestalten wie ein Designer", "summary": "Vorbilder, Skills, Entwürfe, DESIGN.md, bauen und per Bildschirmfoto prüfen.", "tags": ["design", "vorbilder", "mobbin", "refero", "design.md"], "date": "2026-12-26", "source": "Videoauswertung, Datei 227"},
+  {"topics": ["ki", "wissen"], "id": "agent-mit-skills", "area": "tipps", "title": "Ein Agent mit Skills statt vieler Abteilungs-Agenten", "summary": "Ein gemeinsamer Kontext, je Aufgabe ein Skill, statt vieler Experten-Agenten.", "tags": ["agent", "skills", "skill.md", "kontext"], "date": "2026-12-26", "source": "Videoauswertung, Datei 226"},
+  {"topics": ["ki"], "id": "ehrliche-ki", "area": "tipps", "title": "Wenn die KI dir immer zustimmt", "summary": "Feste Anweisung für ehrliche Kritik und neutral fragen.", "tags": ["prompt", "kritik", "anweisung", "ehrlich"], "date": "2026-12-26", "source": "Videoauswertung, Datei 228"}
  ]
 }

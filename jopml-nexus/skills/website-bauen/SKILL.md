@@ -35,6 +35,8 @@ Eine Vorlage wählen: ruhiger Hero (Zeile, Nutzen, ein Satz, Haupt- und Nebenkno
 Überschrift am Handy höchstens drei Zeilen. Nur Bilder mit Lizenz.
 
 ## 4. Stil
+Reihenfolge bei neuem Design: zwei bis drei Vorbilder mit Bildschirmfoto und dem, was genau gefällt; mehrere Entwürfe bauen und einen wählen; daraus `DESIGN.md` (Schriften, Farben, Verläufe, Abstände); bauen, Bildschirmfoto machen, mit `DESIGN.md` vergleichen, nachbessern. Vorbilder nicht kopieren (keine fremden Logos, Texte, Bilder).
+
 - Eine Akzentfarbe nur für Aktionen. Vorhandene Marke geht vor.
 - Verläufe zur Wahl: `#EEF1F6→#A9B4C6` ruhig, `#FFE3CC→#EE7D52` warm, `#E3E9D6→#5F7A52` Natur, `#8D99AE→#23253A` dunkel.
 - Höchstens ein Trend je Seite: Liquid Glass, Bento, Riesenschrift oder Soft 3D.

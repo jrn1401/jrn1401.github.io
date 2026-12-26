@@ -167,3 +167,4 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/apps-lernen-alltag.md`: Helfer für Schule, Studium und PC. NotebookLM, Meeting-Notizen, PDF-Werkzeug und ein schneller Dateimanager.
 - `wissen/projekt-dokumente.md`: Fünf Dokumente, bevor die KI losbaut. Anforderungen, Technik, Plan, Tests, Veröffentlichung.
 - `wissen/gespraeche-festhalten.md`: Gespräche und Calls festhalten. Abschrift zusammenfassen, in den Vault legen und später danach fragen.
+- `wissen/agent-mit-skills.md`: Ein Agent mit Skills statt vieler Abteilungs-Agenten. Ein gemeinsamer Kontext, je Aufgabe ein Skill, statt vieler Experten-Agenten.

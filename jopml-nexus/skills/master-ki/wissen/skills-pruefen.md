@@ -9,3 +9,10 @@ Ein Skill oder Plugin ist eine Anleitung, der deine KI folgt. Er kommt damit an 
 
 ## Quellen
 - GitHub: https://github.com/NVIDIA/SkillSpector
+
+## Eigene Skills regelmäßig nachprüfen
+Modelle werden besser, alte Skills können dann eher einschränken als helfen. Ab und zu so prüfen:
+
+> Prüf, ob ich meine Skills noch brauche: Mach mit jedem Skill eine typische Aufgabe, einmal mit und einmal ohne den Skill, vergleich die Ergebnisse ehrlich und sag mir, welche ich behalten, anpassen oder löschen soll.
+
+Typisches Ergebnis: Ein Skill mit eigenem Wissen (Preise) bleibt, einer mit zu starren Vorgaben (30 Hashtags) wird angepasst, einer, dessen Ergebnis ohne ihn schöner ist, fliegt raus.

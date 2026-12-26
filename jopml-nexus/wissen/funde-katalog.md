@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-480 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+483 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -51,6 +51,9 @@ Sammel-Skill: `master-website`
 - Schema (Marketing Skills) (Skill, bei bedarf, gratis): Strukturierte Daten (JSON-LD) für Suchmaschinen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/schema Lizenz: MIT.
 - Site Architecture (Marketing Skills) (Skill, bei bedarf, gratis): Seiten und Navigation planen. https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/site-architecture Lizenz: MIT.
 - Web Perf (Cloudflare) (Skill, bei bedarf, gratis): Ladezeit messen und verbessern. https://github.com/cloudflare/skills/tree/HEAD/skills/web-perf Lizenz: Apache-2.0.
+- Mobbin (Connector, bei bedarf, bezahlt): Bildschirme echter Apps und Seiten als Vorbilder, auch als MCP. MCP nur mit Pro, Team oder Enterprise (Stand 26.12.). https://mobbin.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Refero (Connector, bei bedarf, bezahlt): Sammlung echter Oberflächen als Vorbilder, auch als MCP. MCP nur mit bezahltem Plan (Stand 26.12.). https://refero.design Lizenz: Anbieter (proprietär oder nicht geprüft).
+- getdesign.md (App, bei bedarf, teils gratis): DESIGN.md-Vorlagen bekannter Stile für den Agenten. Preis und Umfang nicht geprüft. https://getdesign.md Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Design MD (Stitch) (Skill, bei bedarf, gratis): Gestaltungsregeln als Datei festhalten. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/design-md Lizenz: Apache-2.0.
 - Taste Design (Stitch) (Skill, bei bedarf, gratis): Anspruchsvolle Gestaltungsvorgaben erzeugen. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/taste-design Lizenz: Apache-2.0.
 - Enhance Prompt (Stitch) (Skill, bei bedarf, gratis): Vage Design-Ideen in gute Prompts verwandeln. https://github.com/google-labs-code/stitch-skills/tree/HEAD/plugins/stitch-utilities/skills/enhance-prompt Lizenz: Apache-2.0.

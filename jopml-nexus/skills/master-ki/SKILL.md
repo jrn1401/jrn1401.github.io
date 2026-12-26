@@ -170,3 +170,5 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/claude-erweiterungen.md`: 80 Claude-Erweiterungen, einzeln geprüft. Design, Recherche, Text, Video, Social, Büro, SEO, Werbung, Vertrieb, Agenten: was sich lohnt, was schon da ist, was nicht.
 - `wissen/ki-zentrale.md`: KI-Zentrale: Bereiche und Helfer. Je Bereich ein Auftrag für deine KI, ein gemeinsames Gedächtnis.
 - `wissen/agenten-parallel.md`: Mehrere KI-Agenten gleichzeitig. Eine Liste sauber auf mehrere Agenten aufteilen, mit Wegen in Claude Code und passenden Apps.
+- `wissen/agent-mit-skills.md`: Ein Agent mit Skills statt vieler Abteilungs-Agenten. Ein gemeinsamer Kontext, je Aufgabe ein Skill, statt vieler Experten-Agenten.
+- `wissen/ehrliche-ki.md`: Wenn die KI dir immer zustimmt. Feste Anweisung für ehrliche Kritik und neutral fragen.

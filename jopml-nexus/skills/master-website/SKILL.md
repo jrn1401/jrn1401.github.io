@@ -138,6 +138,8 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - Figma (Connector, schon da, teils gratis): In Figma-Dateien lesen und arbeiten. Als Connector in claude.ai, Konto nötig. Kostenloser Tarif: 20 Lese-Aufrufe im Monat (Stand 24.12.). https://www.figma.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Gamma (Connector, schon da, teils gratis): Aus Text eine Präsentation oder Seite machen. Als Connector in claude.ai, Konto und Guthaben nötig. https://gamma.app Lizenz: Anbieter (proprietär oder nicht geprüft).
 - LukeW MCP (Connector, bei bedarf, gratis): Gestaltungsrat aus den Texten von Luke Wroblewski. Adresse nur aus dem Video, Betreiber nicht geprüft. https://lukew.com/MCP Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Mobbin (Connector, bei bedarf, bezahlt): Bildschirme echter Apps und Seiten als Vorbilder, auch als MCP. MCP nur mit Pro, Team oder Enterprise (Stand 26.12.). https://mobbin.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Refero (Connector, bei bedarf, bezahlt): Sammlung echter Oberflächen als Vorbilder, auch als MCP. MCP nur mit bezahltem Plan (Stand 26.12.). https://refero.design Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ### Apps und Dienste
 
@@ -145,6 +147,7 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - Efferd (App, bei bedarf, teils gratis): Fertige React-Blöcke als Vorbild für Login und Dashboard. https://efferd.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Excalidraw (App, schon da, gratis): Whiteboard für Skizzen. Steckt schon im Drawing Studio. https://github.com/excalidraw/excalidraw Lizenz: MIT.
 - Framer (App, bei bedarf, teils gratis): Websites bauen ohne Code. https://www.framer.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- getdesign.md (App, bei bedarf, teils gratis): DESIGN.md-Vorlagen bekannter Stile für den Agenten. Preis und Umfang nicht geprüft. https://getdesign.md Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Jitter (App, bei bedarf, teils gratis): Motion-Design im Browser. https://jitter.video Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Lovable (App, bei bedarf, teils gratis): App-Baukasten: aus Text wird eine Web-App. https://lovable.dev Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Neuform (App, bei bedarf, teils gratis): Sammlung von Stilen als DESIGN.md. Adresse war im Video nicht lesbar. Kein offizieller Link gefunden. Lizenz: unbekannt.
@@ -187,3 +190,4 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/ui-login-code.md`: Login und Code-Eingabe, die nicht nach KI aussehen. Zwei Vorher-Nachher-Beispiele mit konkreten Regeln.
 - `wissen/app-live-gehen.md`: Die erste App live bringen. Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.
 - `wissen/website-sechs-schritte.md`: Website mit KI: sechs Schritte. Material, Besucher, Design, Recht, Online, Google.
+- `wissen/design-workflow-ki.md`: Webseiten mit KI gestalten wie ein Designer. Vorbilder, Skills, Entwürfe, DESIGN.md, bauen und per Bildschirmfoto prüfen.
