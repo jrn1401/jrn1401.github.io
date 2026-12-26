@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "note": "Quelle für das Modul „Wissen“. Neuer Fund: wissen/<id>.md anlegen, hier eintragen, python3 tools/catalog/build.py. Skills und Plugins kommen automatisch aus skills.json und plugins.json.",
  "areas": [
   {
@@ -1103,6 +1103,9 @@
    ],
    "date": "2026-12-24",
    "source": "Videoauswertung, Dateien 214 und 215"
-  }
+  },
+  {"topics": ["entwicklung", "sicherheit", "website"], "id": "app-live-gehen", "area": "tipps", "title": "Die erste App live bringen", "summary": "Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.", "tags": ["app", "hosting", "datenbank", "app store", "live", "deploy"], "date": "2026-12-26", "source": "Videoauswertung, Datei 221"},
+  {"topics": ["ki", "entwicklung"], "id": "agenten-parallel", "area": "tipps", "title": "Mehrere KI-Agenten gleichzeitig", "summary": "Eine Liste sauber auf mehrere Agenten aufteilen, mit Wegen in Claude Code und passenden Apps.", "tags": ["agenten", "parallel", "worktree", "morphy", "claude code"], "date": "2026-12-26", "source": "Videoauswertung, Datei 222"},
+  {"topics": ["website", "marketing"], "id": "website-sechs-schritte", "area": "tipps", "title": "Website mit KI: sechs Schritte", "summary": "Material, Besucher, Design, Recht, Online, Google.", "tags": ["website", "google", "seo", "konzept", "online"], "date": "2026-12-26", "source": "Videoauswertung, Datei 223"}
  ]
 }

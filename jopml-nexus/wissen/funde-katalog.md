@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-474 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+480 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -88,6 +88,11 @@ Sammel-Skill: `master-entwicklung`
 - OpenCode (App, bei bedarf, gratis): Offener Coding-Agent für viele Modelle. https://github.com/anomalyco/opencode Lizenz: MIT.
 - Gemini CLI (App, bei bedarf, teils gratis): Googles Agent im Terminal, mit Erweiterungen. https://github.com/google-gemini/gemini-cli Lizenz: Apache-2.0.
 - T3 Code (App, bei bedarf, gratis): Eine Oberfläche für mehrere Coding-Agenten, auch vom Handy. https://github.com/pingdotgg/t3code Lizenz: MIT.
+- Appwrite (App, bei bedarf, teils gratis): Datenbank, Login, Speicher und Funktionen. https://appwrite.io Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Nhost (App, bei bedarf, teils gratis): Backend mit Datenbank und Login. https://nhost.io Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Netlify (App, schon da, teils gratis): Hosting mit Auto-Deploy für Websites. https://www.netlify.com Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Hetzner Cloud (App, bei bedarf, kostenpflichtig): Günstige eigene Server. https://www.hetzner.com/de/cloud Lizenz: Anbieter (proprietär oder nicht geprüft).
+- IONOS Deploy Now (App, bei bedarf, kostenpflichtig): Websites und Apps direkt von GitHub veröffentlichen. Lockpreis im ersten Monat. https://www.ionos.de/hosting/deploy-now Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Supabase (Connector, schon da, teils gratis): Datenbank, Login und Server-Funktionen. Nexus läuft schon darauf. https://supabase.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Vercel (App, bei bedarf, teils gratis): Hosting mit Auto-Deploy. https://vercel.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - GitHub (Connector, schon da, teils gratis): Code, Pull Requests und CI. Für die KI braucht es einen Zugangsschlüssel (Token), nie in einen Chat eingeben. https://github.com Lizenz: Anbieter (proprietär oder nicht geprüft).
@@ -198,6 +203,7 @@ Sammel-Skill: `master-sicherheit`
 
 Sammel-Skill: `master-ki`
 
+- Morphy (App, bei bedarf, teils gratis): Arbeitsfläche, auf der mehrere KI-Agenten nebeneinander arbeiten. Gratis bis 3 gleichzeitige Agenten. Nicht getestet. https://www.appmorphy.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - OpenClaw (App, bei bedarf, gratis): Persönlicher Assistent auf dem eigenen Gerät. Hat weite Rechte, nur auf einem getrennten Rechner ausprobieren. https://github.com/openclaw/openclaw Lizenz: MIT.
 - Hermes Agent (App, bei bedarf, gratis): Proaktiver Agent, der selbst Aufgaben übernimmt. Weite Rechte, vorher prüfen. https://github.com/NousResearch/hermes-agent Lizenz: eigene Lizenz.
 - Dots (App, bei bedarf, teils gratis): Proaktiver Agent aus dem Video. Original nicht eindeutig gefunden. Lizenz: unbekannt.

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "base": "https://jrn1401.github.io/jopml-nexus/",
  "areas": [
   {
@@ -864,6 +864,7 @@
    "files": [
     "skills/master-website/SKILL.md",
     "skills/master-website/wissen/app-check-20.md",
+    "skills/master-website/wissen/app-live-gehen.md",
     "skills/master-website/wissen/recht-barrierefrei.md",
     "skills/master-website/wissen/recht-datenschutz.md",
     "skills/master-website/wissen/recht-impressum.md",
@@ -883,7 +884,8 @@
     "skills/master-website/wissen/ui-titelbilder.md",
     "skills/master-website/wissen/ui-unslop-werkzeuge.md",
     "skills/master-website/wissen/ui-website-effekte.md",
-    "skills/master-website/wissen/ui-zustaende.md"
+    "skills/master-website/wissen/ui-zustaende.md",
+    "skills/master-website/wissen/website-sechs-schritte.md"
    ],
    "zip": "skills/master-website.zip"
   },
@@ -902,8 +904,10 @@
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
     "skills/master-entwicklung/SKILL.md",
+    "skills/master-entwicklung/wissen/agenten-parallel.md",
     "skills/master-entwicklung/wissen/app-baukasten-stack.md",
     "skills/master-entwicklung/wissen/app-haertetest.md",
+    "skills/master-entwicklung/wissen/app-live-gehen.md",
     "skills/master-entwicklung/wissen/app-store-start.md",
     "skills/master-entwicklung/wissen/app-tempo.md",
     "skills/master-entwicklung/wissen/coding-agenten-werkzeuge.md",
@@ -930,6 +934,7 @@
    "files": [
     "skills/master-sicherheit/SKILL.md",
     "skills/master-sicherheit/wissen/app-check-20.md",
+    "skills/master-sicherheit/wissen/app-live-gehen.md",
     "skills/master-sicherheit/wissen/ki-risiken.md",
     "skills/master-sicherheit/wissen/recht-barrierefrei.md",
     "skills/master-sicherheit/wissen/recht-datenschutz.md",
@@ -957,6 +962,7 @@
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
     "skills/master-ki/SKILL.md",
+    "skills/master-ki/wissen/agenten-parallel.md",
     "skills/master-ki/wissen/anweisungen-entruempeln.md",
     "skills/master-ki/wissen/claude-erweiterungen.md",
     "skills/master-ki/wissen/connectors.md",
@@ -1040,7 +1046,8 @@
     "skills/master-marketing/wissen/apps-lohnt-bezahlen.md",
     "skills/master-marketing/wissen/recht-verkaufen.md",
     "skills/master-marketing/wissen/ui-app-screenshots.md",
-    "skills/master-marketing/wissen/ui-titelbilder.md"
+    "skills/master-marketing/wissen/ui-titelbilder.md",
+    "skills/master-marketing/wissen/website-sechs-schritte.md"
    ],
    "zip": "skills/master-marketing.zip"
   },
@@ -2628,6 +2635,74 @@
    "source": "Videoauswertung, Dateien 214 und 215",
    "files": [
     "wissen/ki-zentrale.md"
+   ]
+  },
+  {
+   "topics": [
+    "entwicklung",
+    "sicherheit",
+    "website"
+   ],
+   "id": "app-live-gehen",
+   "area": "tipps",
+   "title": "Die erste App live bringen",
+   "summary": "Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.",
+   "tags": [
+    "app",
+    "hosting",
+    "datenbank",
+    "app store",
+    "live",
+    "deploy"
+   ],
+   "date": "2026-12-26",
+   "source": "Videoauswertung, Datei 221",
+   "files": [
+    "wissen/app-live-gehen.md"
+   ]
+  },
+  {
+   "topics": [
+    "ki",
+    "entwicklung"
+   ],
+   "id": "agenten-parallel",
+   "area": "tipps",
+   "title": "Mehrere KI-Agenten gleichzeitig",
+   "summary": "Eine Liste sauber auf mehrere Agenten aufteilen, mit Wegen in Claude Code und passenden Apps.",
+   "tags": [
+    "agenten",
+    "parallel",
+    "worktree",
+    "morphy",
+    "claude code"
+   ],
+   "date": "2026-12-26",
+   "source": "Videoauswertung, Datei 222",
+   "files": [
+    "wissen/agenten-parallel.md"
+   ]
+  },
+  {
+   "topics": [
+    "website",
+    "marketing"
+   ],
+   "id": "website-sechs-schritte",
+   "area": "tipps",
+   "title": "Website mit KI: sechs Schritte",
+   "summary": "Material, Besucher, Design, Recht, Online, Google.",
+   "tags": [
+    "website",
+    "google",
+    "seo",
+    "konzept",
+    "online"
+   ],
+   "date": "2026-12-26",
+   "source": "Videoauswertung, Datei 223",
+   "files": [
+    "wissen/website-sechs-schritte.md"
    ]
   }
  ]

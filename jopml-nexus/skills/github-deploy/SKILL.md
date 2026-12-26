@@ -29,6 +29,7 @@ Bei Aufträgen mit Wörtern wie: github, pr, pull request, merge, deploy, veröf
 ## 6. Regeln
 - check.yml nie per Text-Konkatenation zusammenführen.
 - Kein Force-Push auf fremde Branches.
+- Vor der Wahl des Hostings die Bedingungen prüfen: Vercel Hobby nur nicht kommerziell, GitHub Pages nicht als Gratis-Hosting für Shop oder Software als Dienst, Supabase Free pausiert nach einer Woche ohne Nutzung.
 
 ## 7. Sicherheit
 - Actions per Commit-SHA pinnen.

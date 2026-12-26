@@ -185,3 +185,5 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/ui-app-screenshots.md`: App-Store-Screenshots in neun Regeln. So werden die Bilder im Store verständlich und auffällig.
 - `wissen/ui-unslop-werkzeuge.md`: Werkzeuge gegen den KI-Look (Anti-Slop). Unslop und weitere Skills und Vorlagen-Seiten, mit Lizenz und wofür sie taugen.
 - `wissen/ui-login-code.md`: Login und Code-Eingabe, die nicht nach KI aussehen. Zwei Vorher-Nachher-Beispiele mit konkreten Regeln.
+- `wissen/app-live-gehen.md`: Die erste App live bringen. Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.
+- `wissen/website-sechs-schritte.md`: Website mit KI: sechs Schritte. Material, Besucher, Design, Recht, Online, Google.

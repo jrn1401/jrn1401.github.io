@@ -8,6 +8,14 @@ description: "Plant und baut Websites, Landingpages und Infoseiten: Seitenaufbau
 ## 1. Vorher klären
 Für wen ist die Seite, was soll man dort tun, welche Inhalte gibt es wirklich? Fehlt etwas, Platzhalter sichtbar kennzeichnen, nie Zahlen oder Zitate erfinden.
 
+Nicht einfach „Bau mir eine Website“ abarbeiten. In sechs Schritten vorgehen und Fehlendes erfragen:
+1. **Material:** Fotos, Logo, Texte, Preise, Öffnungszeiten.
+2. **Besucher:** Wer kommt, was sucht die Person, was soll sie tun?
+3. **Design:** Farben, Schrift, Vorbilder. Kein Standardaufbau aus lila Verlauf und drei Kacheln.
+4. **Recht:** Impressum, Datenschutz, Bildrechte.
+5. **Online:** Domain, Hosting, HTTPS, Formular wirklich abschicken und prüfen.
+6. **Google:** siehe Abschnitt 9.
+
 ## 2. Aufbau wählen
 | Ziel | Aufbau |
 |---|---|
@@ -60,3 +68,9 @@ Eine Überschrift, eine Hauptaktion. Ecken konzentrisch (innen = außen minus In
 - Bilder klein (WebP/AVIF), erst beim Scrollen laden.
 - Titel, Beschreibung, Vorschaubild.
 - Impressum und Datenschutz bei öffentlichen Seiten (Skill „website-compliance“).
+
+## 9. Gefunden werden
+- Je Seite eigener Titel und Beschreibung, dazu Open-Graph-Titel, -Text und -Bild.
+- `robots.txt` muss im Hauptverzeichnis der Domain liegen. In einem Unterordner wird sie nicht gelesen, also auch bei GitHub-Pages-Projektseiten im Repository `<name>.github.io` anlegen. Darin die Sitemap nennen.
+- Strukturierte Daten (schema.org) für Lokal, Restaurant, Veranstaltung oder Produkt, nur mit wahren Angaben.
+- Lokale Geschäfte: Google-Unternehmensprofil. Seite in der Search Console anmelden.

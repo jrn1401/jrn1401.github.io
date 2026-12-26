@@ -137,6 +137,7 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - Langflow (App, bei bedarf, gratis): KI-Abläufe zum Zusammenklicken. https://github.com/langflow-ai/langflow Lizenz: MIT.
 - LM Studio (App, bei bedarf, gratis): Lokale Modelle mit Oberfläche. https://lmstudio.ai Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Manus (App, bei bedarf, teils gratis): Allzweck-Agent. https://manus.im Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Morphy (App, bei bedarf, teils gratis): Arbeitsfläche, auf der mehrere KI-Agenten nebeneinander arbeiten. Gratis bis 3 gleichzeitige Agenten. Nicht getestet. https://www.appmorphy.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Ollama (App, schon da, gratis): Lokale Modelle auf dem eigenen PC. Das KI-Netz nutzt es schon. https://github.com/ollama/ollama Lizenz: MIT.
 - Open WebUI (App, bei bedarf, gratis): Chat-Oberfläche für lokale Modelle. Eigene Lizenz. https://github.com/open-webui/open-webui Lizenz: eigene Lizenz.
 - OpenClaw (App, bei bedarf, gratis): Persönlicher Assistent auf dem eigenen Gerät. Hat weite Rechte, nur auf einem getrennten Rechner ausprobieren. https://github.com/openclaw/openclaw Lizenz: MIT.
@@ -168,3 +169,4 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/lernen-ki-videos.md`: Videos und Zertifikate zum KI-Lernen. Drei gute Lernvideos und sieben kostenlose Kurse mit Nachweis.
 - `wissen/claude-erweiterungen.md`: 80 Claude-Erweiterungen, einzeln geprüft. Design, Recherche, Text, Video, Social, Büro, SEO, Werbung, Vertrieb, Agenten: was sich lohnt, was schon da ist, was nicht.
 - `wissen/ki-zentrale.md`: KI-Zentrale: Bereiche und Helfer. Je Bereich ein Auftrag für deine KI, ein gemeinsames Gedächtnis.
+- `wissen/agenten-parallel.md`: Mehrere KI-Agenten gleichzeitig. Eine Liste sauber auf mehrere Agenten aufteilen, mit Wegen in Claude Code und passenden Apps.

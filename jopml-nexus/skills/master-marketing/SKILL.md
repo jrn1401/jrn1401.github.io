@@ -175,3 +175,4 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/apps-lohnt-bezahlen.md`: Apps und Tools, für die sich Bezahlen lohnt. Die komplette Pyramide: KI, Baukästen, Bild und Video, Automatisierung, Büro, Design.
 - `wissen/ui-titelbilder.md`: Titelbilder und Startbereiche für Websites und Infoseiten. Wie die Titelfolien und Heros in den Videos aufgebaut sind, als Vorlagen.
 - `wissen/ui-app-screenshots.md`: App-Store-Screenshots in neun Regeln. So werden die Bilder im Store verständlich und auffällig.
+- `wissen/website-sechs-schritte.md`: Website mit KI: sechs Schritte. Material, Besucher, Design, Recht, Online, Google.
