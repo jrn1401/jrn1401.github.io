@@ -20,8 +20,8 @@ jobs:
         id: probe
         run: |
           curl -fsS --max-time 20 https://jrn1401.github.io/jopml-nexus/config.js -o config.js || true
-          URL=$(grep -o 'supabaseUrl: "[^"]*"' config.js | cut -d'"' -f2)
-          KEY=$(grep -o 'supabaseKey: "[^"]*"' config.js | cut -d'"' -f2)
+          URL=$(grep -o 'supabaseUrl: *"[^"]*"' config.js | cut -d'"' -f2)
+          KEY=$(grep -o 'supabaseKey: *"[^"]*"' config.js | cut -d'"' -f2)
           SITE="https://jrn1401.github.io/jopml-nexus/"
           bad=""
           probe() { # Name, dann curl-Argumente; zwei Versuche, damit ein einzelner Aussetzer nicht alarmiert
