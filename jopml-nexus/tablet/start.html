@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; img-src 'self' file: data:; font-src 'self' file:; connect-src https://qeomooxbfpwvcprvmows.supabase.co">
+<title>Tablet-Startbildschirm</title><link rel="stylesheet" href="start.css"></head><body>
+<div id="wall"></div><div id="shade"></div>
+<div id="home">
+  <div id="pages"></div>
+  <button id="search" data-do="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>Suchen</button>
+  <div id="dock" class="glass"></div>
+</div>
+<div id="status"><span class="left"><b id="st"></b><span id="sd"></span></span><button class="right" data-do="cc" aria-label="Kontrollzentrum"><span id="wifi"></span><span id="batp"></span><span id="batg"></span></button></div>
+<button id="add" class="pill glass" data-do="gallery" hidden aria-label="Hinzufügen">+</button>
+<button id="done" class="pill glass" data-do="done" hidden>Fertig</button>
+<div id="cc" hidden></div>
+<div id="search-view" class="over" hidden><input type="text" id="q" placeholder="Suchen" autocomplete="off"><div id="hits"></div></div>
+<div id="settings" class="app-window" hidden></div>
+<div id="sheet" hidden><div id="panel"></div></div>
+<div id="alert" hidden><div id="box"></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="lock" hidden><div id="lockwall"></div><div class="d" id="ld"></div><div class="t" id="lt"></div><p>Zum Öffnen nach oben wischen</p><i class="bar"></i></div>
+<div id="zoom" hidden></div>
+<script src="core.js"></script><script src="icons.js"></script><script src="start.js"></script>
+</body></html>
