@@ -218,7 +218,14 @@ final class App: NSObject, NSApplicationDelegate {
         m.addItem(NSMenuItem(title: "Beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         item.menu = m
         log("gestartet, Aufnahme erlaubt: \(CGPreflightScreenCaptureAccess()), USB: \(espPorts())")
-        DispatchQueue.main.async { self.welcome() }
+        DispatchQueue.main.async { if !self.fromLink { self.welcome() } }
+    }
+    // nexus-screenshare://start?via=usb|wlan (Knöpfe in Nexus). Am Display muss trotzdem „Ja“ getippt werden.
+    var fromLink = false
+    func application(_ a: NSApplication, open urls: [URL]) {
+        guard let u = urls.first, u.scheme == "nexus-screenshare", u.host == "start" else { return }
+        fromLink = true
+        if u.query == "via=wlan" { wifi() } else if u.query == "via=usb" { usb() }
     }
     func say(_ t: String) { state.title = t; log(t) }
     var showing = false

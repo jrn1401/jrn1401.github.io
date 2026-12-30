@@ -5,7 +5,7 @@ description: "Texte, SEO, Social Media und Messen an einem Einstieg, mit den Reg
 
 # Master Marketing
 
-<!-- Erzeugt aus catalog/skills.json mit tools/catalog/build.py – dort ändern, nicht hier. Version 1.0.0 -->
+<!-- Erzeugt aus catalog/skills.json mit tools/catalog/build.py – dort ändern, nicht hier. Version 1.1.0 -->
 
 ## 1. Zweck
 Bekannt werden, ohne gegen Regeln zu verstoßen.
@@ -21,12 +21,13 @@ Kleine Einzelfragen, für die ein Teil-Skill reicht.
 - was schon installiert ist
 
 ## 5. Vorgehen
-1. Aufgabe einordnen und nur den passenden Teil-Skill wählen: keine eigenen Skills, nur die Werkzeuge unten.
-2. Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.
-3. Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.
-4. Werbemails und Newsletter nur mit Einwilligung. Messung nur mit Einwilligung, wo nötig.
-5. Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.
-6. Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten.
+1. Bei Apps: app-vermarkten für Store, Preise und Videos.
+2. Aufgabe einordnen und nur den passenden Teil-Skill wählen: app-vermarkten oder die Werkzeuge unten.
+3. Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.
+4. Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.
+5. Werbemails und Newsletter nur mit Einwilligung. Messung nur mit Einwilligung, wo nötig.
+6. Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.
+7. Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten.
 
 ## 6. Regeln
 - Nur die Teile laden, die die Aufgabe braucht, sonst kostet das Paket unnötig Kontext.
@@ -43,7 +44,7 @@ Kleine Einzelfragen, für die ein Teil-Skill reicht.
 Ergebnis plus kurze Angabe, welche Teil-Skills und Werkzeuge genutzt wurden.
 
 ## 10. Zusammenspiel
-- Zieht mit: –
+- Zieht mit: app-vermarkten
 - Ersetzt bzw. fasst zusammen: marketing-master
 - Gehört zu: Master
 
@@ -55,7 +56,7 @@ Nie behaupten, etwas laufe, wenn es nicht ausgeführt und geprüft wurde.
 Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
 
 ## 13. Pflege
-Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
+Version 1.1.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
 ## 14. Wann welches Werkzeug
 
@@ -81,7 +82,7 @@ Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte neh
 
 ## 15. Alle Quellen und Server
 
-Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+Stand 2026-12-27. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 
@@ -151,9 +152,11 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - PostHog (Connector, bei bedarf, teils gratis): Sehen, was in der App genutzt wird. Einwilligung klären. https://posthog.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Resend (Connector, bei bedarf, teils gratis): Mails aus der App versenden. Nur an Leute, die eingewilligt haben. https://github.com/resend/resend-mcp Lizenz: MIT.
 - Search Console MCP (Connector, bei bedarf, gratis): Google Search Console abfragen. https://github.com/AminForou/mcp-gsc Lizenz: MIT.
+- Superwall (Connector, bei bedarf, teils gratis): Bezahlseiten in Apps bauen und gegeneinander testen, auch als MCP. Preise nicht geprüft. https://superwall.com/docs/dashboard/guides/superwall-mcp Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ### Apps und Dienste
 
+- Meta-Werbebibliothek (App, lohnt sich, gratis): Zeigt, welche Anzeigen andere gerade schalten. https://www.facebook.com/ads/library Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Chatwoot (App, bei bedarf, gratis): Support-Chat für die Website. Eigene Lizenz. https://github.com/chatwoot/chatwoot Lizenz: eigene Lizenz.
 - Listmonk (App, bei bedarf, gratis): Eigener Newsletter statt Mailchimp. Doppelte Einwilligung einrichten. https://github.com/knadh/listmonk Lizenz: AGPL-3.0.
 - Open SEO (App, bei bedarf, teils gratis): Rankings und Keywords, selbst hostbar. Datenquelle kostet. https://github.com/every-app/open-seo Lizenz: MIT.
@@ -176,3 +179,6 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/ui-titelbilder.md`: Titelbilder und Startbereiche für Websites und Infoseiten. Wie die Titelfolien und Heros in den Videos aufgebaut sind, als Vorlagen.
 - `wissen/ui-app-screenshots.md`: App-Store-Screenshots in neun Regeln. So werden die Bilder im Store verständlich und auffällig.
 - `wissen/website-sechs-schritte.md`: Website mit KI: sechs Schritte. Material, Besucher, Design, Recht, Online, Google.
+- `wissen/app-onboarding.md`: Onboarding und Bindung: damit Nutzer bleiben. Erste Minuten, Fortschrittsbalken, Anmeldeseite und was nach Tag eins zählt.
+- `wissen/app-geld-verdienen.md`: Mit der App Geld verdienen. Idee prüfen, Preise erhöhen, Bezahlseite, und was man nicht nachmacht.
+- `wissen/app-marketing-videos.md`: Sieben Video-Ideen für App-Downloads. Reichweite ohne Werbebudget.

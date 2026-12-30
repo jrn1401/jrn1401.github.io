@@ -24,3 +24,12 @@ Erst nur Befund auflisten, dann Richtung aus der vorhandenen Marke, dann in Durc
 
 ## Grenzen
 Geschmack bleibt Sache der Besitzerin oder des Besitzers. Bestehende Marken-Entscheidungen nicht ohne Auftrag ändern.
+
+## Feinschliff und Reaktion (Prüfregeln)
+- Verschachtelte Ecken: innerer Radius = äußerer Radius minus Abstand.
+- Linke Kanten fluchten, Abstände auf einem 4er-Raster.
+- Die wichtigste Zahl oder Aktion fällt zuerst auf; die auffälligste Farbe nur dafür.
+- Dialoge: abgedunkelter Hintergrund, Fokus bleibt drin und kehrt danach zurück.
+- Knöpfe reagieren beim Drücken, ohne Nachbarn zu verschieben; Auswahl wechselt sofort; Zahlen mit `font-variant-numeric: tabular-nums`.
+- Bei „Weniger Bewegung“ sofort umschalten. Prüfen bei 320 und 390 px Breite und nur mit Tastatur.
+

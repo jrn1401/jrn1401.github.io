@@ -81,7 +81,7 @@ Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte neh
 
 ## 15. Alle Quellen und Server
 
-Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+Stand 2026-12-27. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 

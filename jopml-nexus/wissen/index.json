@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26",
+ "updated": "2026-12-29",
  "base": "https://jrn1401.github.io/jopml-nexus/",
  "areas": [
   {
@@ -864,7 +864,9 @@
    "files": [
     "skills/master-website/SKILL.md",
     "skills/master-website/wissen/app-check-20.md",
+    "skills/master-website/wissen/app-genres.md",
     "skills/master-website/wissen/app-live-gehen.md",
+    "skills/master-website/wissen/app-onboarding.md",
     "skills/master-website/wissen/design-workflow-ki.md",
     "skills/master-website/wissen/recht-barrierefrei.md",
     "skills/master-website/wissen/recht-datenschutz.md",
@@ -874,10 +876,13 @@
     "skills/master-website/wissen/ui-app-screenshots.md",
     "skills/master-website/wissen/ui-dashboards.md",
     "skills/master-website/wissen/ui-farben.md",
+    "skills/master-website/wissen/ui-karten-hierarchie.md",
+    "skills/master-website/wissen/ui-knoepfe-dialoge.md",
     "skills/master-website/wissen/ui-kopieren.md",
     "skills/master-website/wissen/ui-layouts.md",
     "skills/master-website/wissen/ui-liste.md",
     "skills/master-website/wissen/ui-login-code.md",
+    "skills/master-website/wissen/ui-mikrobewegungen.md",
     "skills/master-website/wissen/ui-navigation.md",
     "skills/master-website/wissen/ui-ohne-ki-look.md",
     "skills/master-website/wissen/ui-reiter.md",
@@ -907,14 +912,20 @@
     "skills/master-entwicklung/SKILL.md",
     "skills/master-entwicklung/wissen/agenten-parallel.md",
     "skills/master-entwicklung/wissen/app-baukasten-stack.md",
+    "skills/master-entwicklung/wissen/app-geld-verdienen.md",
     "skills/master-entwicklung/wissen/app-haertetest.md",
     "skills/master-entwicklung/wissen/app-live-gehen.md",
+    "skills/master-entwicklung/wissen/app-onboarding.md",
+    "skills/master-entwicklung/wissen/app-skalieren.md",
     "skills/master-entwicklung/wissen/app-store-start.md",
     "skills/master-entwicklung/wissen/app-tempo.md",
     "skills/master-entwicklung/wissen/coding-agenten-werkzeuge.md",
     "skills/master-entwicklung/wissen/graphify.md",
     "skills/master-entwicklung/wissen/projekt-dokumente.md",
     "skills/master-entwicklung/wissen/roblox-mit-ki.md",
+    "skills/master-entwicklung/wissen/ui-karten-hierarchie.md",
+    "skills/master-entwicklung/wissen/ui-knoepfe-dialoge.md",
+    "skills/master-entwicklung/wissen/ui-mikrobewegungen.md",
     "skills/master-entwicklung/wissen/vibe-coding-sicherheit.md"
    ],
    "zip": "skills/master-entwicklung.zip"
@@ -936,6 +947,7 @@
     "skills/master-sicherheit/SKILL.md",
     "skills/master-sicherheit/wissen/app-check-20.md",
     "skills/master-sicherheit/wissen/app-live-gehen.md",
+    "skills/master-sicherheit/wissen/app-skalieren.md",
     "skills/master-sicherheit/wissen/ki-risiken.md",
     "skills/master-sicherheit/wissen/recht-barrierefrei.md",
     "skills/master-sicherheit/wissen/recht-datenschutz.md",
@@ -1025,6 +1037,7 @@
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
     "skills/master-video/SKILL.md",
+    "skills/master-video/wissen/app-marketing-videos.md",
     "skills/master-video/wissen/apps-video-ton.md",
     "skills/master-video/wissen/lernen-ki-videos.md",
     "skills/master-video/wissen/video-ki.md"
@@ -1045,6 +1058,9 @@
    "source": "Skill-Katalog (catalog/skills.json)",
    "files": [
     "skills/master-marketing/SKILL.md",
+    "skills/master-marketing/wissen/app-geld-verdienen.md",
+    "skills/master-marketing/wissen/app-marketing-videos.md",
+    "skills/master-marketing/wissen/app-onboarding.md",
     "skills/master-marketing/wissen/app-store-start.md",
     "skills/master-marketing/wissen/apps-lohnt-bezahlen.md",
     "skills/master-marketing/wissen/recht-verkaufen.md",
@@ -1176,6 +1192,49 @@
     "skills/website-wirkung/SKILL.md"
    ],
    "zip": "skills/website-wirkung.zip"
+  },
+  {
+   "id": "skill-app-bauen",
+   "area": "skills",
+   "title": "Apps entwerfen und prüfen",
+   "summary": "Entwirft und prüft Handy- und Web-Apps: Onboarding, Anmeldung, Startseite, Knöpfe, Dialoge, Härtetest und Kostenlimit. Nutzen, wenn eine App neu entsteht, Nutzer abspringen oder vor dem Veröffentlichen.",
+   "tags": [
+    "app bauen",
+    "onboarding",
+    "nutzer springen ab",
+    "anmeldeseite",
+    "härtetest",
+    "paywall",
+    "app testen",
+    "app-bauen"
+   ],
+   "date": "2026-12-27",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/app-bauen/SKILL.md"
+   ],
+   "zip": "skills/app-bauen.zip"
+  },
+  {
+   "id": "skill-app-vermarkten",
+   "area": "skills",
+   "title": "Apps verkaufen und bekannt machen",
+   "summary": "Idee prüfen, Store-Screenshots, Abopreise, Bezahlseite und Video-Ideen für Downloads, ohne irreführende Tricks. Nutzen, wenn eine App Geld verdienen oder Nutzer finden soll.",
+   "tags": [
+    "app vermarkten",
+    "app store screenshots",
+    "abo preis",
+    "mehr downloads",
+    "paywall",
+    "app idee",
+    "app-vermarkten"
+   ],
+   "date": "2026-12-27",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/app-vermarkten/SKILL.md"
+   ],
+   "zip": "skills/app-vermarkten.zip"
   },
   {
    "id": "plugin-pflichten-fristen",
@@ -2769,6 +2828,174 @@
    "source": "Videoauswertung, Datei 228",
    "files": [
     "wissen/ehrliche-ki.md"
+   ]
+  },
+  {
+   "topics": [
+    "entwicklung",
+    "marketing",
+    "website"
+   ],
+   "id": "app-onboarding",
+   "area": "tipps",
+   "title": "Onboarding und Bindung: damit Nutzer bleiben",
+   "summary": "Erste Minuten, Fortschrittsbalken, Anmeldeseite und was nach Tag eins zählt.",
+   "tags": [
+    "onboarding",
+    "bindung",
+    "fortschrittsbalken",
+    "anmeldung"
+   ],
+   "date": "2026-12-27",
+   "source": "Videoauswertung, Dateien 231 bis 254",
+   "files": [
+    "wissen/app-onboarding.md"
+   ]
+  },
+  {
+   "topics": [
+    "marketing",
+    "entwicklung"
+   ],
+   "id": "app-geld-verdienen",
+   "area": "tipps",
+   "title": "Mit der App Geld verdienen",
+   "summary": "Idee prüfen, Preise erhöhen, Bezahlseite, und was man nicht nachmacht.",
+   "tags": [
+    "abo",
+    "preis",
+    "paywall",
+    "idee"
+   ],
+   "date": "2026-12-27",
+   "source": "Videoauswertung, Dateien 231 bis 254",
+   "files": [
+    "wissen/app-geld-verdienen.md"
+   ]
+  },
+  {
+   "topics": [
+    "marketing",
+    "video"
+   ],
+   "id": "app-marketing-videos",
+   "area": "tipps",
+   "title": "Sieben Video-Ideen für App-Downloads",
+   "summary": "Reichweite ohne Werbebudget.",
+   "tags": [
+    "tiktok",
+    "reels",
+    "downloads",
+    "video"
+   ],
+   "date": "2026-12-27",
+   "source": "Videoauswertung, Dateien 231 bis 254",
+   "files": [
+    "wissen/app-marketing-videos.md"
+   ]
+  },
+  {
+   "topics": [
+    "website"
+   ],
+   "id": "app-genres",
+   "area": "ui",
+   "title": "Fünf App-Genres und „Marke zuerst“",
+   "summary": "Eine Richtung wählen, damit die App nicht nach Durchschnitt aussieht.",
+   "tags": [
+    "design",
+    "genre",
+    "startseite",
+    "marke"
+   ],
+   "date": "2026-12-27",
+   "source": "Videoauswertung, Dateien 231 bis 254",
+   "files": [
+    "wissen/app-genres.md"
+   ]
+  },
+  {
+   "topics": [
+    "website",
+    "entwicklung"
+   ],
+   "id": "ui-knoepfe-dialoge",
+   "area": "ui",
+   "title": "Elf Knöpfe und gute Rückfragen",
+   "summary": "Knopfverhalten mit Namen, Dialoge ohne „Bist du sicher?“, Gesten.",
+   "tags": [
+    "knopf",
+    "dialog",
+    "geste"
+   ],
+   "date": "2026-12-27",
+   "source": "Videoauswertung, Dateien 231 bis 254",
+   "files": [
+    "wissen/ui-knoepfe-dialoge.md"
+   ]
+  },
+  {
+   "topics": [
+    "entwicklung",
+    "sicherheit"
+   ],
+   "id": "app-skalieren",
+   "area": "tipps",
+   "title": "Von 10 auf 1.000 Nutzer",
+   "summary": "Limit auf dem Server, Zwischenspeicher, Warteschlangen, Indizes, Lasttest.",
+   "tags": [
+    "skalieren",
+    "limit",
+    "kosten",
+    "datenbank"
+   ],
+   "date": "2026-12-27",
+   "source": "Videoauswertung, Dateien 231 bis 254",
+   "files": [
+    "wissen/app-skalieren.md"
+   ]
+  },
+  {
+   "topics": [
+    "website",
+    "entwicklung"
+   ],
+   "id": "ui-mikrobewegungen",
+   "area": "ui",
+   "title": "Fünf kleine Bewegungen mit Prüfregel",
+   "summary": "Federnder Knopf, gleitender Reiter, Zähler, Menü zum X, aufklappende Karte, mit geprüftem Code.",
+   "tags": [
+    "animation",
+    "knopf",
+    "reiter",
+    "zähler",
+    "menü"
+   ],
+   "date": "2026-12-29",
+   "source": "Videoauswertung, Datei 256",
+   "files": [
+    "wissen/ui-mikrobewegungen.md"
+   ]
+  },
+  {
+   "topics": [
+    "website",
+    "entwicklung"
+   ],
+   "id": "ui-karten-hierarchie",
+   "area": "ui",
+   "title": "Fünf Feinschliffe: Ecken, Abstände, Zahl, Tiefe, Farbe",
+   "summary": "Regeln mit Maßen und geprüftem Code für einen Bildschirm mit wichtiger Zahl und Hauptaktion.",
+   "tags": [
+    "radius",
+    "abstand",
+    "dialog",
+    "hierarchie"
+   ],
+   "date": "2026-12-29",
+   "source": "Videoauswertung, Datei 255",
+   "files": [
+    "wissen/ui-karten-hierarchie.md"
    ]
   }
  ]

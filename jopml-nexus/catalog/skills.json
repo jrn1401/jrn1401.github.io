@@ -1,6 +1,6 @@
 {
   "schema": "nexus-skills/1",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "note": "Einzige Quelle für alle Nexus-Skills. tools/catalog/build.py erzeugt daraus skills/<id>/SKILL.md (einheitlich, 13 Abschnitte) und skills/<id>.zip. Handgeschriebene Skills (generated=false) werden nur gezippt.",
   "skills": [
     {
@@ -1287,7 +1287,7 @@
       "id": "master-entwicklung",
       "title": "Master Entwicklung",
       "area": "Master",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "date": "2026-12-23",
       "master": true,
       "topic": "entwicklung",
@@ -1302,6 +1302,7 @@
         "coding-master"
       ],
       "implies": [
+        "app-bauen",
         "jopml-entwicklung",
         "testen-debuggen",
         "supabase-rls",
@@ -1314,6 +1315,7 @@
         "was schon installiert ist"
       ],
       "steps": [
+        "Bei Apps: app-bauen zum Entwerfen und Härtetest.",
         "Aufgabe einordnen und nur den passenden Teil-Skill wählen: jopml-entwicklung, testen-debuggen, supabase-rls, github-deploy.",
         "Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.",
         "Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.",
@@ -1534,7 +1536,7 @@
       "id": "master-marketing",
       "title": "Master Marketing",
       "area": "Master",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "date": "2026-12-23",
       "master": true,
       "topic": "marketing",
@@ -1546,7 +1548,7 @@
       "aliases": [
         "marketing-master"
       ],
-      "implies": [],
+      "implies": ["app-vermarkten"],
       "purpose": "Bekannt werden, ohne gegen Regeln zu verstoßen.",
       "when_not": "Kleine Einzelfragen, für die ein Teil-Skill reicht.",
       "inputs": [
@@ -1554,7 +1556,8 @@
         "was schon installiert ist"
       ],
       "steps": [
-        "Aufgabe einordnen und nur den passenden Teil-Skill wählen: keine eigenen Skills, nur die Werkzeuge unten.",
+        "Bei Apps: app-vermarkten für Store, Preise und Videos.",
+        "Aufgabe einordnen und nur den passenden Teil-Skill wählen: app-vermarkten oder die Werkzeuge unten.",
         "Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.",
         "Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.",
         "Werbemails und Newsletter nur mit Einwilligung. Messung nur mit Einwilligung, wo nötig.",
@@ -1701,6 +1704,107 @@
       "implies": [
         "website-effekte"
       ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-27",
+      "aliases": [],
+      "security": [
+        "Keine Schlüssel in Code, Chat oder Vault.",
+        "Nichts kaufen, veröffentlichen oder installieren ohne Zustimmung."
+      ],
+      "id": "app-bauen",
+      "title": "Apps entwerfen und prüfen",
+      "area": "Entwicklung",
+      "description": "Entwirft und prüft Handy- und Web-Apps: Onboarding, Anmeldung, Startseite, Knöpfe, Dialoge, Härtetest und Kostenlimit. Nutzen, wenn eine App neu entsteht, Nutzer abspringen oder vor dem Veröffentlichen.",
+      "triggers": [
+        "app bauen",
+        "onboarding",
+        "nutzer springen ab",
+        "anmeldeseite",
+        "härtetest",
+        "paywall",
+        "app testen"
+      ],
+      "implies": [
+        "ui-ohne-ki-look",
+        "testen-debuggen"
+      ],
+      "purpose": "Apps, die man versteht, die nicht nach KI aussehen und nicht beim ersten Sonderfall brechen.",
+      "when_not": "Reine Webseiten ohne Konto und ohne Funktionen: website-bauen.",
+      "inputs": [
+        "Was die App tut und für wen",
+        "vorhandener Code oder Bildschirmfotos"
+      ],
+      "steps": [
+        "Genre wählen (Ruhig, Charakter, Atmosphäre, Daten oder Laut) und eine Sache anders machen. Der Grund, warum man die App öffnet, steht am größten. Eine Markenfarbe nur für Aktionen.",
+        "Onboarding: Nutzen vor der Anmeldung zeigen, überspringbar, leichte erste Frage, dann Ziel und Warum. Nur nötige Daten.",
+        "Fortschrittsbalken bei mehr als einem Bildschirm, nie bei null, schnellster Schritt zuerst, am Ende zeigen, was fehlt. Nur echte Schritte vorbelegen.",
+        "Anmeldung: Apple und Google zuerst, E-Mail als Knopf, „Zuletzt genutzt“ markieren, Datenschutz und AGB sichtbar.",
+        "Nach dem ersten Erfolg um Mitteilungen und Bewertung bitten. Leere Seiten mit Beispielen, Ladezustände, Fehler in normalen Worten, Feedback-Knopf.",
+        "Selten Gebrauchtes erst zeigen, wenn es dran ist.",
+        "Dialoge: Titel aus Verb und Sache, sagen was verloren geht, „Abbrechen“ plus benannte Aktion. Wenn möglich „Rückgängig“ statt Rückfrage.",
+        "KI-Funktionen: Limit je Nutzer auf dem Server, dazu Ausgabenlimit beim Anbieter.",
+        "Härtetest: Dunkelmodus, große Schrift, kleines Handy, offline und langsames Netz, Umlaute und Komma, Emoji und sehr lange Texte, Doppeltipp, alle Berechtigungen ablehnen, 3.000 Einträge, Zurück während Zahlung, Flugmodus beim Upload, Drehen, Zeitzone, Rechts-nach-links, zwei Geräte, Konto löschen und neu anlegen.",
+        "Feinschliff prüfen: verschachtelte Ecken (innen = außen minus Abstand), Symbole auf einer Linie, wichtigste Zahl zuerst, auffälligste Farbe nur für die Hauptaktion, Dialog mit Fokusrückgabe, kein seitliches Scrollen bei 320 px.",
+        "Reaktionen: Knopf federt beim Drücken, Auswahl wechselt sofort, Zähler mit gleich breiten Ziffern, Zustand von Menüs über aria-expanded, alles mit „Weniger Bewegung“ sofort."
+      ],
+      "rules": [
+        "Bedienhilfen und „Weniger Bewegung“ beachten.",
+        "Zahlen aus Videos sind ungeprüft, nicht als Tatsache weitergeben."
+      ],
+      "checks": [
+        "Jeder Punkt des Härtetests hat einen Status: bestanden, Fehler oder nicht geprüft."
+      ],
+      "output": "Entwurf oder Änderungen plus Härtetest-Liste mit Status.",
+      "limits": "Ersetzt keinen Test auf echten Geräten und keine Rechtsberatung."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-27",
+      "aliases": [],
+      "security": [
+        "Keine Schlüssel in Code, Chat oder Vault.",
+        "Nichts kaufen, veröffentlichen oder installieren ohne Zustimmung."
+      ],
+      "id": "app-vermarkten",
+      "title": "Apps verkaufen und bekannt machen",
+      "area": "Marketing",
+      "description": "Idee prüfen, Store-Screenshots, Abopreise, Bezahlseite und Video-Ideen für Downloads, ohne irreführende Tricks. Nutzen, wenn eine App Geld verdienen oder Nutzer finden soll.",
+      "triggers": [
+        "app vermarkten",
+        "app store screenshots",
+        "abo preis",
+        "mehr downloads",
+        "paywall",
+        "app idee"
+      ],
+      "implies": [
+        "website-compliance"
+      ],
+      "purpose": "Nutzer finden und ehrlich Geld verdienen.",
+      "when_not": "Fragen zu Code oder Fehlern: app-bauen.",
+      "inputs": [
+        "Die App und ihre Zielgruppe",
+        "Preise und Länder"
+      ],
+      "steps": [
+        "Idee prüfen: verdient etwas Ähnliches woanders Geld, und fehlt es im Zielmarkt? Anzeigen in der Meta-Werbebibliothek ansehen. Nichts kopieren außer der Idee.",
+        "Screenshots: ein Hintergrund in Markenfarbe, ein Satz je Bild, Bild 1 die App in einem Satz, Bild 2 Hauptfunktion, Bild 3 das zum Weitererzählen.",
+        "Preise: In Deutschland braucht eine Erhöhung bei Apple-Abos die Zustimmung. Sonst alten Preis für Bestandskunden behalten. Vorher die aktuelle Apple-Hilfe lesen.",
+        "Bezahlseite: zwei Varianten testen, das Warum des Nutzers wiederholen, Einmalkauf als Alternative prüfen.",
+        "Videos: Ergebnis zuerst, Slideshow mit echten Tipps, Formate aus anderen Nischen, Fragen und Kritik beantworten, Trial Reels, kleine Nischenseite."
+      ],
+      "rules": [
+        "Keine erfundenen Streichpreise, Rabatte, Bewertungen oder Zahlen.",
+        "Werbung kennzeichnen, fremde Inhalte nur mit Rechten.",
+        "Unter 18 nur mit Eltern (Verträge und Konten)."
+      ],
+      "checks": [
+        "Jede Preis- und Werbeaussage ist belegbar."
+      ],
+      "output": "Plan mit Screenshots-Texten, Preisen und Video-Ideen.",
+      "limits": "Keine Rechts- oder Steuerberatung. Keine Erfolgsgarantie."
     }
   ]
 }

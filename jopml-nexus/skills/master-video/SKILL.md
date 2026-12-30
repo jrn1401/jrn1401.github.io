@@ -80,7 +80,7 @@ Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte neh
 
 ## 15. Alle Quellen und Server
 
-Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+Stand 2026-12-27. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 
@@ -142,3 +142,4 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/video-ki.md`: Videos und Bilder mit KI erzeugen. Welche Wege es gibt und worauf du bei fremden Anbietern achten musst.
 - `wissen/apps-video-ton.md`: Werkzeuge für Video, Stimme und Bild. Was die Creator-Videos für Skript, Stimme, Avatar und B-Roll nennen, mit Preisen.
 - `wissen/lernen-ki-videos.md`: Videos und Zertifikate zum KI-Lernen. Drei gute Lernvideos und sieben kostenlose Kurse mit Nachweis.
+- `wissen/app-marketing-videos.md`: Sieben Video-Ideen für App-Downloads. Reichweite ohne Werbebudget.

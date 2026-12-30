@@ -83,7 +83,7 @@ Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte neh
 
 ## 15. Alle Quellen und Server
 
-Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+Stand 2026-12-27. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 
@@ -191,3 +191,8 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/app-live-gehen.md`: Die erste App live bringen. Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.
 - `wissen/website-sechs-schritte.md`: Website mit KI: sechs Schritte. Material, Besucher, Design, Recht, Online, Google.
 - `wissen/design-workflow-ki.md`: Webseiten mit KI gestalten wie ein Designer. Vorbilder, Skills, Entwürfe, DESIGN.md, bauen und per Bildschirmfoto prüfen.
+- `wissen/app-onboarding.md`: Onboarding und Bindung: damit Nutzer bleiben. Erste Minuten, Fortschrittsbalken, Anmeldeseite und was nach Tag eins zählt.
+- `wissen/app-genres.md`: Fünf App-Genres und „Marke zuerst“. Eine Richtung wählen, damit die App nicht nach Durchschnitt aussieht.
+- `wissen/ui-knoepfe-dialoge.md`: Elf Knöpfe und gute Rückfragen. Knopfverhalten mit Namen, Dialoge ohne „Bist du sicher?“, Gesten.
+- `wissen/ui-mikrobewegungen.md`: Fünf kleine Bewegungen mit Prüfregel. Federnder Knopf, gleitender Reiter, Zähler, Menü zum X, aufklappende Karte, mit geprüftem Code.
+- `wissen/ui-karten-hierarchie.md`: Fünf Feinschliffe: Ecken, Abstände, Zahl, Tiefe, Farbe. Regeln mit Maßen und geprüftem Code für einen Bildschirm mit wichtiger Zahl und Hauptaktion.

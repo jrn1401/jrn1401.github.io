@@ -8,27 +8,46 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://qeomooxbfpwvcprvmows.supabase.co wss://qeomooxbfpwvcprvmows.supabase.co; media-src 'self' data: blob:; base-uri 'self'; form-action 'self'; object-src 'none'">
-  <title>Nachttisch · Nexus</title>
+  <title>Tablet · Nexus</title>
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="tablet.css">
+  <script src="lib/zurueck.js" defer></script>
 </head>
 <body class="tb">
   
   <div id="aod" class="aod" role="button" aria-label="Bildschirm wecken">
-    <div class="aod-time" id="aodTime">--:--</div>
     <div class="aod-date" id="aodDate"></div>
+    <div class="aod-time" id="aodTime">--:--</div>
     <div class="aod-row" id="aodAlarm"></div>
-    <div class="aod-grid">
-      <div class="aod-box"><div class="aod-k">Claude</div><div class="aod-v" id="aodClaude">–</div></div>
-      <div class="aod-box"><div class="aod-k">Nexus</div><div class="aod-v" id="aodNexus">–</div></div>
-      <div class="aod-box"><div class="aod-k">Nachrichten</div><div class="aod-v" id="aodNotes">–</div></div>
-    </div>
+    <dl class="aod-grid">
+      <div><dt>Claude</dt><dd id="aodClaude">–</dd></div>
+      <div><dt>Nexus</dt><dd id="aodNexus">–</dd></div>
+      <div><dt>Nachrichten</dt><dd id="aodNotes">–</dd></div>
+    </dl>
+    <div class="aod-hint">Tippen zum Öffnen</div>
+    <div class="indicator"></div>
   </div>
 
-  <main id="pager" class="pager">
-    
-    <section class="page" data-name="Wecker">
+  <header class="status">
+    <button type="button" class="st-back" id="back" hidden>‹ Home</button>
+    <span class="st-time" id="stTime">--:--</span>
+    <button type="button" class="st-cc" id="btnCc" aria-expanded="false" aria-controls="cc">Steuerung</button>
+  </header>
+
+  <main id="views">
+    <section class="view home" data-view="home">
+      <div class="widgets">
+        <button type="button" class="widget" data-go="uhr"><span class="w-k" id="homeDate"></span><span class="w-big" id="homeTime">--:--</span><span class="w-s" id="homeAlarm"></span></button>
+        <button type="button" class="widget" data-go="claude"><span class="w-k">Claude</span><span class="w-big" id="homeClaude">–</span><span class="w-s" id="homeClaudeSub"></span></button>
+        <button type="button" class="widget" data-go="nexus"><span class="w-k">Nexus</span><span class="w-big" id="homeNexus">–</span><span class="w-s" id="homeNexusSub"></span></button>
+      </div>
+      <div class="apps" id="apps"></div>
+      <nav class="dock" id="dock" aria-label="Dock"></nav>
+    </section>
+
+    <section class="view" data-view="uhr" hidden>
+      <h1>Uhr</h1>
       <div class="clock-big" id="clockBig">--:--</div>
       <div class="clock-date" id="clockDate"></div>
       <div class="tb-cols">
@@ -42,36 +61,48 @@
           <h2>Timer</h2>
           <div class="timer-big" id="timerShow">00:00</div>
           <div class="tb-row wrap" id="timerPresets"></div>
-          <div class="tb-row"><input id="timerMin" class="input" type="number" min="1" max="600" value="10" aria-label="Minuten"><button id="timerStart" class="btn primary">Start</button><button id="timerStop" class="btn">Stopp</button></div>
+          <div class="tb-row"><input id="timerMin" class="input" type="number" min="1" max="600" value="10" aria-label="Minuten"><button id="timerStart" class="btn">Start</button><button id="timerStop" class="btn">Stopp</button></div>
         </div>
       </div>
     </section>
 
-    
-    <section class="page" data-name="Claude">
-      <div class="tb-head"><h2>Claude</h2><span class="faint" id="claudeAgo"></span></div>
+    <section class="view" data-view="claude" hidden>
+      <div class="tb-head"><h1>Claude</h1><span class="faint" id="claudeAgo"></span></div>
       <div id="claudeBody" class="tb-claude"></div>
     </section>
 
-    
-    <section class="page" data-name="Nexus">
-      <div class="tb-head"><h2>Nexus</h2><span class="faint" id="nexusAgo"></span></div>
+    <section class="view" data-view="nexus" hidden>
+      <div class="tb-head"><h1>Nexus</h1><span class="faint" id="nexusAgo"></span></div>
       <div id="nexusBody" class="tb-nexus"></div>
+      <a class="btn primary" href="index.html#/">Ganz Nexus öffnen</a>
     </section>
 
-    
-    <section class="page" data-name="Streaming">
-      <div class="tb-head"><h2>Streaming</h2></div>
-      <div class="stream-grid" id="streams"></div>
+    <section class="view" data-view="settings" hidden>
+      <h1>Einstellungen</h1>
+      <div class="list">
+        <h2>Anzeige</h2>
+        <div class="group">
+          <div class="row"><span>Dimmen nach</span><span class="seg" id="dimSeg"><button type="button" data-s="30">30 s</button><button type="button" data-s="90">90 s</button><button type="button" data-s="300">5 min</button></span></div>
+          <button type="button" class="row" id="btnDim"><span>Jetzt dimmen</span><span class="chev">›</span></button>
+        </div>
+        <h2>Verbindungen</h2>
+        <div class="group">
+          <div class="row"><span>Screen Share als zweiter Monitor</span><span class="faint">wird am Tablet eingerichtet</span></div>
+          <a class="row" href="index.html#/"><span>Nexus-Konto</span><span class="chev">›</span></a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <nav class="tb-dots" id="dots" aria-label="Ansichten"></nav>
-  <div class="tb-bar">
-    <button class="btn" id="btnAi" aria-label="KI-Assistent">KI fragen</button>
-    <button class="btn" id="btnDim" aria-label="Bildschirm dimmen">Dimmen</button>
-    <button class="btn" id="btnSet" >Einstellungen</button>
+  <div id="cc" class="cc" hidden>
+    <div class="cc-panel" role="dialog" aria-label="Steuerung">
+      <button type="button" data-cc="dim">Dimmen</button>
+      <button type="button" data-cc="full">Vollbild</button>
+      <button type="button" data-go="uhr">Wecker &amp; Timer</button>
+      <button type="button" data-go="settings">Einstellungen</button>
+    </div>
   </div>
+  <p id="toast" class="toast" role="status" hidden></p>
 
   <div id="ring" class="ring hidden" role="alertdialog" aria-label="Wecker">
     <div class="ring-t" id="ringText">Wecker</div>

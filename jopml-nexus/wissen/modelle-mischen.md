@@ -9,3 +9,14 @@
 
 ## Quellen
 - Advisor: https://code.claude.com/docs/en/advisor
+
+## Zweite KI als Prüfer
+Eine KI findet eigene Fehler schlecht. Eine baut, eine andere prüft. Für Claude Code gibt es dafür das offizielle Plugin von OpenAI (Apache-2.0): https://github.com/openai/codex-plugin-cc
+
+    /plugin marketplace add openai/codex-plugin-cc
+    /plugin install codex@openai-codex
+    /reload-plugins
+    /codex:setup
+
+Befehle: `/codex:review`, `/codex:adversarial-review`, `/codex:rescue`. Es braucht ein ChatGPT-Konto oder einen OpenAI-Schlüssel und Node ab 18.18. Der Code geht dabei an OpenAI. Die automatische Prüfschleife („review gate“) ist standardmäßig aus und kann Limits schnell aufbrauchen.
+

@@ -1,6 +1,7 @@
 ﻿# Nexus Screen Share fuer Windows: das Claude-Display als echter zweiter Bildschirm.
 # Nimmt NUR den virtuellen Bildschirm auf (Virtual Display Driver), nie den Hauptbildschirm.
 # Startet nie von selbst; am Display muss jedes Mal "Ja" getippt werden.
+param([string]$Url)
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, System.Net.Http
 Add-Type @"
 using System;
@@ -139,6 +140,19 @@ function Send-Wlan {
   }
 }
 
+# Nur eine laufende Fassung.
+$mutex = New-Object Threading.Mutex $false, 'NexusScreenShare'
+if (-not $mutex.WaitOne(0)) {
+  [void][Windows.Forms.MessageBox]::Show("Nexus Screen Share läuft schon. Rechtsklick auf das Symbol neben der Uhr.", "Nexus Screen Share")
+  exit
+}
+# Damit die Start-Knöpfe in Nexus das Programm öffnen können (nur für dieses Benutzerkonto).
+$key = 'HKCU:\Software\Classes\nexus-screenshare'
+New-Item "$key\shell\open\command" -Force | Out-Null
+Set-ItemProperty $key '(Default)' 'URL:Nexus Screen Share'
+Set-ItemProperty $key 'URL Protocol' ''
+Set-ItemProperty "$key\shell\open\command" '(Default)' "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`" `"%1`""
+
 $icon = New-Object Windows.Forms.NotifyIcon
 $icon.Icon = [Drawing.SystemIcons]::Application
 $icon.Text = "Nexus Screen Share"
@@ -155,6 +169,8 @@ function Show-Message($text) { [void][Windows.Forms.MessageBox]::Show($text, "Ne
 
 # Die Klicks merken sich nur den Wunsch; gesendet wird in der Schleife unten.
 $script:want = $null
+if ($Url -cmatch '^nexus-screenshare://start/?\?via=usb$') { $script:want = 'Send-Usb' }
+if ($Url -cmatch '^nexus-screenshare://start/?\?via=wlan$') { $script:want = 'Send-Wlan' }
 $usb.add_Click({ $script:want = 'Send-Usb' })
 $wlan.add_Click({ $script:want = 'Send-Wlan' })
 $stop.add_Click({ $script:run = $false })

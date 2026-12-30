@@ -5,7 +5,7 @@ description: "Alles zum Programmieren an einem Einstieg: planen, bauen, testen, 
 
 # Master Entwicklung
 
-<!-- Erzeugt aus catalog/skills.json mit tools/catalog/build.py – dort ändern, nicht hier. Version 1.0.0 -->
+<!-- Erzeugt aus catalog/skills.json mit tools/catalog/build.py – dort ändern, nicht hier. Version 1.1.0 -->
 
 ## 1. Zweck
 Ein Einstieg für jede Programmieraufgabe.
@@ -21,12 +21,13 @@ Kleine Einzelfragen, für die ein Teil-Skill reicht.
 - was schon installiert ist
 
 ## 5. Vorgehen
-1. Aufgabe einordnen und nur den passenden Teil-Skill wählen: jopml-entwicklung, testen-debuggen, supabase-rls, github-deploy.
-2. Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.
-3. Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.
-4. Reihenfolge: jopml-entwicklung zum Bauen, testen-debuggen zum Prüfen, supabase-rls bei Datenbank, github-deploy zum Ausliefern.
-5. Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.
-6. Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten.
+1. Bei Apps: app-bauen zum Entwerfen und Härtetest.
+2. Aufgabe einordnen und nur den passenden Teil-Skill wählen: jopml-entwicklung, testen-debuggen, supabase-rls, github-deploy.
+3. Ist ein Teil-Skill nicht installiert: https://jrn1401.github.io/jopml-nexus/skills/<name>/SKILL.md lesen. Wenn das nicht geht, sagen, dass er fehlt.
+4. Fremde Werkzeuge aus Abschnitt 14 nur nennen oder nutzen, wenn sie zur Aufgabe passen. Installieren erst nach Zustimmung.
+5. Reihenfolge: jopml-entwicklung zum Bauen, testen-debuggen zum Prüfen, supabase-rls bei Datenbank, github-deploy zum Ausliefern.
+6. Ist Nexus verbunden (KI-Link oder MCP): zuerst den Stand im Creator Vault lesen und Ergebnisse am Ende dort eintragen.
+7. Rechenlast nach ki-router verteilen: eigene lokale Modelle und KI-Netz zuerst, bezahlte Dienste nur mit Zustimmung. Ohne Nexus normal weiterarbeiten.
 
 ## 6. Regeln
 - Nur die Teile laden, die die Aufgabe braucht, sonst kostet das Paket unnötig Kontext.
@@ -43,7 +44,7 @@ Kleine Einzelfragen, für die ein Teil-Skill reicht.
 Ergebnis plus kurze Angabe, welche Teil-Skills und Werkzeuge genutzt wurden.
 
 ## 10. Zusammenspiel
-- Zieht mit: jopml-entwicklung, testen-debuggen, supabase-rls, github-deploy
+- Zieht mit: app-bauen, jopml-entwicklung, testen-debuggen, supabase-rls, github-deploy
 - Ersetzt bzw. fasst zusammen: entwicklung-master, coding-master
 - Gehört zu: Master
 
@@ -55,7 +56,7 @@ Nie behaupten, etwas laufe, wenn es nicht ausgeführt und geprüft wurde.
 Ersetzt die Teil-Skills nicht und kann nur nutzen, was wirklich installiert ist.
 
 ## 13. Pflege
-Version 1.0.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
+Version 1.1.0. Änderungen in catalog/skills.json, dann `python3 tools/catalog/build.py`. Neue Skills nur, wenn kein bestehender passt (keine doppelten Systeme).
 
 ## 14. Wann welches Werkzeug
 
@@ -84,7 +85,7 @@ Bei einem ganzen Auftrag in dieser Reihenfolge arbeiten und nur die Schritte neh
 
 ## 15. Alle Quellen und Server
 
-Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
+Stand 2026-12-27. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt je Eintrag: https://jrn1401.github.io/jopml-nexus/#/erweitern/skills
 
 ### Skills
 
@@ -152,6 +153,7 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 
 - Ponytail (Plugin, lohnt sich, gratis): Wählt den einfachsten Weg und schreibt weniger Code. Schreibt lokal eine Aufgabenliste. Ein Webhook ist möglich, aber ab Werk aus. https://github.com/DietrichGebert/ponytail Lizenz: MIT.
 - Superpowers (Plugin, lohnt sich, gratis): Fester Ablauf: erst klären und planen, dann bauen und testen. Gut für große Aufgaben, kostet mehr Verbrauch. https://github.com/obra/superpowers Lizenz: MIT.
+- Codex-Plugin für Claude Code (Plugin, bei bedarf, teils gratis): OpenAIs Codex prüft Code von Claude oder übernimmt Aufgaben. Geprüft 27.12.: Prüfschleife ist standardmäßig aus. Braucht ChatGPT-Konto oder API-Schlüssel, der Code geht an OpenAI. https://github.com/openai/codex-plugin-cc Lizenz: Apache-2.0.
 - Task Master (Plugin, bei bedarf, gratis): Zerlegt Projekte in Aufgaben und verwaltet sie. Eigene Lizenz. https://github.com/eyaltoledano/claude-task-master Lizenz: eigene Lizenz.
 
 ### Connectoren und Server
@@ -178,6 +180,7 @@ Stand 2026-12-25. Fremde Werkzeuge, nur verlinkt. Suche und Installations-Prompt
 - Gemini CLI (App, bei bedarf, teils gratis): Googles Agent im Terminal, mit Erweiterungen. https://github.com/google-gemini/gemini-cli Lizenz: Apache-2.0.
 - Hetzner Cloud (App, bei bedarf, kostenpflichtig): Günstige eigene Server. https://www.hetzner.com/de/cloud Lizenz: Anbieter (proprietär oder nicht geprüft).
 - IONOS Deploy Now (App, bei bedarf, kostenpflichtig): Websites und Apps direkt von GitHub veröffentlichen. Lockpreis im ersten Monat. https://www.ionos.de/hosting/deploy-now Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Locust (App, bei bedarf, gratis): Lasttest: viele Nutzer gleichzeitig nachstellen. Nur gegen eigene Systeme. https://locust.io Lizenz: MIT.
 - Namecheap (App, bei bedarf, bezahlt): Eigene Domain kaufen. https://www.namecheap.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Neon (App, bei bedarf, teils gratis): Postgres mit Branches. https://neon.com Lizenz: Anbieter (proprietär oder nicht geprüft).
 - Netlify (App, schon da, teils gratis): Hosting mit Auto-Deploy für Websites. https://www.netlify.com Lizenz: Anbieter (proprietär oder nicht geprüft).
@@ -210,3 +213,9 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/roblox-mit-ki.md`: Roblox-Spiel mit KI bauen. Ablauf von der Idee bis zum Test, Studio verbinden und fertige Aufträge zum Kopieren.
 - `wissen/app-live-gehen.md`: Die erste App live bringen. Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.
 - `wissen/agenten-parallel.md`: Mehrere KI-Agenten gleichzeitig. Eine Liste sauber auf mehrere Agenten aufteilen, mit Wegen in Claude Code und passenden Apps.
+- `wissen/app-onboarding.md`: Onboarding und Bindung: damit Nutzer bleiben. Erste Minuten, Fortschrittsbalken, Anmeldeseite und was nach Tag eins zählt.
+- `wissen/app-geld-verdienen.md`: Mit der App Geld verdienen. Idee prüfen, Preise erhöhen, Bezahlseite, und was man nicht nachmacht.
+- `wissen/ui-knoepfe-dialoge.md`: Elf Knöpfe und gute Rückfragen. Knopfverhalten mit Namen, Dialoge ohne „Bist du sicher?“, Gesten.
+- `wissen/app-skalieren.md`: Von 10 auf 1.000 Nutzer. Limit auf dem Server, Zwischenspeicher, Warteschlangen, Indizes, Lasttest.
+- `wissen/ui-mikrobewegungen.md`: Fünf kleine Bewegungen mit Prüfregel. Federnder Knopf, gleitender Reiter, Zähler, Menü zum X, aufklappende Karte, mit geprüftem Code.
+- `wissen/ui-karten-hierarchie.md`: Fünf Feinschliffe: Ecken, Abstände, Zahl, Tiefe, Farbe. Regeln mit Maßen und geprüftem Code für einen Bildschirm mit wichtiger Zahl und Hauptaktion.

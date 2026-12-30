@@ -1,6 +1,6 @@
 # Alle Skills, Plugins und Apps aus den Videos
 
-483 Einträge, Stand 2026-12-25. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
+487 Einträge, Stand 2026-12-27. Übersicht mit Suche und Filtern: Nexus › Entdecken › Apps, Skills, Plugins.
 
 ## Website und Design
 
@@ -171,6 +171,8 @@ Sammel-Skill: `master-entwicklung`
 - Think (Waza) (Skill, bei bedarf, gratis): Rohe Idee in einen geprüften Plan verwandeln. https://github.com/tw93/Waza/tree/HEAD/skills/think Lizenz: MIT.
 - Hunt (Waza) (Skill, bei bedarf, gratis): Ursache finden, bevor etwas repariert wird. https://github.com/tw93/Waza/tree/HEAD/skills/hunt Lizenz: MIT.
 - SQL Queries (PM Skills) (Skill, bei bedarf, gratis): Aus Fragen SQL machen. https://github.com/phuryn/pm-skills/tree/HEAD/pm-data-analytics/skills/sql-queries Lizenz: MIT.
+- Codex-Plugin für Claude Code (Plugin, bei bedarf, teils gratis): OpenAIs Codex prüft Code von Claude oder übernimmt Aufgaben. Geprüft 27.12.: Prüfschleife ist standardmäßig aus. Braucht ChatGPT-Konto oder API-Schlüssel, der Code geht an OpenAI. https://github.com/openai/codex-plugin-cc Lizenz: Apache-2.0.
+- Locust (App, bei bedarf, gratis): Lasttest: viele Nutzer gleichzeitig nachstellen. Nur gegen eigene Systeme. https://locust.io Lizenz: MIT.
 
 ## Sicherheit und Recht
 
@@ -449,6 +451,8 @@ Sammel-Skill: `master-marketing`
 - Storybrand Messaging (Wondelai) (Skill, bei bedarf, gratis): Botschaft als Geschichte mit dem Kunden in der Hauptrolle. https://github.com/wondelai/skills/tree/HEAD/plugins/wondelai-skills/skills/storybrand-messaging Lizenz: MIT.
 - Made To Stick (Wondelai) (Skill, bei bedarf, gratis): Botschaften, die hängen bleiben. https://github.com/wondelai/skills/tree/HEAD/made-to-stick Lizenz: MIT.
 - Mom Test (Wondelai) (Skill, bei bedarf, gratis): Kunden so fragen, dass sie nicht schönreden. https://github.com/wondelai/skills/tree/HEAD/mom-test Lizenz: MIT.
+- Superwall (Connector, bei bedarf, teils gratis): Bezahlseiten in Apps bauen und gegeneinander testen, auch als MCP. Preise nicht geprüft. https://superwall.com/docs/dashboard/guides/superwall-mcp Lizenz: Anbieter (proprietär oder nicht geprüft).
+- Meta-Werbebibliothek (App, lohnt sich, gratis): Zeigt, welche Anzeigen andere gerade schalten. https://www.facebook.com/ads/library Lizenz: Anbieter (proprietär oder nicht geprüft).
 
 ## Büro und Wissen
 

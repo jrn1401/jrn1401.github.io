@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26",
+ "updated": "2026-12-29",
  "note": "Quelle für das Modul „Wissen“. Neuer Fund: wissen/<id>.md anlegen, hier eintragen, python3 tools/catalog/build.py. Skills und Plugins kommen automatisch aus skills.json und plugins.json.",
  "areas": [
   {
@@ -1109,6 +1109,14 @@
   {"topics": ["website", "marketing"], "id": "website-sechs-schritte", "area": "tipps", "title": "Website mit KI: sechs Schritte", "summary": "Material, Besucher, Design, Recht, Online, Google.", "tags": ["website", "google", "seo", "konzept", "online"], "date": "2026-12-26", "source": "Videoauswertung, Datei 223"},
   {"topics": ["website"], "id": "design-workflow-ki", "area": "tipps", "title": "Webseiten mit KI gestalten wie ein Designer", "summary": "Vorbilder, Skills, Entwürfe, DESIGN.md, bauen und per Bildschirmfoto prüfen.", "tags": ["design", "vorbilder", "mobbin", "refero", "design.md"], "date": "2026-12-26", "source": "Videoauswertung, Datei 227"},
   {"topics": ["ki", "wissen"], "id": "agent-mit-skills", "area": "tipps", "title": "Ein Agent mit Skills statt vieler Abteilungs-Agenten", "summary": "Ein gemeinsamer Kontext, je Aufgabe ein Skill, statt vieler Experten-Agenten.", "tags": ["agent", "skills", "skill.md", "kontext"], "date": "2026-12-26", "source": "Videoauswertung, Datei 226"},
-  {"topics": ["ki"], "id": "ehrliche-ki", "area": "tipps", "title": "Wenn die KI dir immer zustimmt", "summary": "Feste Anweisung für ehrliche Kritik und neutral fragen.", "tags": ["prompt", "kritik", "anweisung", "ehrlich"], "date": "2026-12-26", "source": "Videoauswertung, Datei 228"}
+  {"topics": ["ki"], "id": "ehrliche-ki", "area": "tipps", "title": "Wenn die KI dir immer zustimmt", "summary": "Feste Anweisung für ehrliche Kritik und neutral fragen.", "tags": ["prompt", "kritik", "anweisung", "ehrlich"], "date": "2026-12-26", "source": "Videoauswertung, Datei 228"},
+  {"topics": ["entwicklung", "marketing", "website"], "id": "app-onboarding", "area": "tipps", "title": "Onboarding und Bindung: damit Nutzer bleiben", "summary": "Erste Minuten, Fortschrittsbalken, Anmeldeseite und was nach Tag eins zählt.", "tags": ["onboarding", "bindung", "fortschrittsbalken", "anmeldung"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
+  {"topics": ["marketing", "entwicklung"], "id": "app-geld-verdienen", "area": "tipps", "title": "Mit der App Geld verdienen", "summary": "Idee prüfen, Preise erhöhen, Bezahlseite, und was man nicht nachmacht.", "tags": ["abo", "preis", "paywall", "idee"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
+  {"topics": ["marketing", "video"], "id": "app-marketing-videos", "area": "tipps", "title": "Sieben Video-Ideen für App-Downloads", "summary": "Reichweite ohne Werbebudget.", "tags": ["tiktok", "reels", "downloads", "video"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
+  {"topics": ["website"], "id": "app-genres", "area": "ui", "title": "Fünf App-Genres und „Marke zuerst“", "summary": "Eine Richtung wählen, damit die App nicht nach Durchschnitt aussieht.", "tags": ["design", "genre", "startseite", "marke"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
+  {"topics": ["website", "entwicklung"], "id": "ui-knoepfe-dialoge", "area": "ui", "title": "Elf Knöpfe und gute Rückfragen", "summary": "Knopfverhalten mit Namen, Dialoge ohne „Bist du sicher?“, Gesten.", "tags": ["knopf", "dialog", "geste"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
+  {"topics": ["entwicklung", "sicherheit"], "id": "app-skalieren", "area": "tipps", "title": "Von 10 auf 1.000 Nutzer", "summary": "Limit auf dem Server, Zwischenspeicher, Warteschlangen, Indizes, Lasttest.", "tags": ["skalieren", "limit", "kosten", "datenbank"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
+  {"topics": ["website", "entwicklung"], "id": "ui-mikrobewegungen", "area": "ui", "title": "Fünf kleine Bewegungen mit Prüfregel", "summary": "Federnder Knopf, gleitender Reiter, Zähler, Menü zum X, aufklappende Karte, mit geprüftem Code.", "tags": ["animation", "knopf", "reiter", "zähler", "menü"], "date": "2026-12-29", "source": "Videoauswertung, Datei 256"},
+  {"topics": ["website", "entwicklung"], "id": "ui-karten-hierarchie", "area": "ui", "title": "Fünf Feinschliffe: Ecken, Abstände, Zahl, Tiefe, Farbe", "summary": "Regeln mit Maßen und geprüftem Code für einen Bildschirm mit wichtiger Zahl und Hauptaktion.", "tags": ["radius", "abstand", "dialog", "hierarchie"], "date": "2026-12-29", "source": "Videoauswertung, Datei 255"}
  ]
 }

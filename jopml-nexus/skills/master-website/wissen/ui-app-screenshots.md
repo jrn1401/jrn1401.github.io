@@ -9,3 +9,10 @@
 7. Ein Satz je Bild.
 8. Wichtige Elemente aus dem Handy herausspringen lassen.
 9. Etwas Deko mit Persönlichkeit.
+
+## Kaputte Screenshots reparieren
+- Verlauf durch die Markenfarbe ersetzen, Absätze streichen, eine Zeile je Bild.
+- Die besten zuerst: In der Suche sieht man nur die ersten drei.
+- Zeigen, wie du das Problem des Nutzers löst. Gute Bewertung nur zeigen, wenn sie echt ist.
+- Eine Grafik über mehrere Screenshots laufen lassen. Handys etwa um -6 und +5 Grad kippen.
+
