@@ -1,6 +1,6 @@
 {
   "schema": "nexus-skills/1",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "note": "Einzige Quelle für alle Nexus-Skills. tools/catalog/build.py erzeugt daraus skills/<id>/SKILL.md (einheitlich, 13 Abschnitte) und skills/<id>.zip. Handgeschriebene Skills (generated=false) werden nur gezippt.",
   "skills": [
     {
@@ -1548,7 +1548,9 @@
       "aliases": [
         "marketing-master"
       ],
-      "implies": ["app-vermarkten"],
+      "implies": [
+        "app-vermarkten"
+      ],
       "purpose": "Bekannt werden, ohne gegen Regeln zu verstoßen.",
       "when_not": "Kleine Einzelfragen, für die ein Teil-Skill reicht.",
       "inputs": [
@@ -1805,6 +1807,24 @@
       ],
       "output": "Plan mit Screenshots-Texten, Preisen und Video-Ideen.",
       "limits": "Keine Rechts- oder Steuerberatung. Keine Erfolgsgarantie."
+    },
+    {
+      "id": "tokens-sparen",
+      "title": "Tokens sparen",
+      "area": "Steuerung",
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "description": "Nutzungslimit sparen: kurze Chats und Übergaben, gezielt lesen, Aufgaben an andere KIs abgeben.",
+      "triggers": [
+        "tokens",
+        "nutzungslimit",
+        "usage",
+        "sparen",
+        "übergabe"
+      ],
+      "aliases": [],
+      "implies": [],
+      "generated": false
     }
   ]
 }

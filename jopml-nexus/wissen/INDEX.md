@@ -49,6 +49,7 @@ Beispiel: „Nimm die UI aus Nexus“ → unter „UI-Bausteine“ nachsehen und
 - Was eine Seite hochwertig macht (`skill-website-wirkung`): Aufbau, Schrift, Farbe, Rhythmus, echte Bilder, Bewegung und was man weglässt. https://jrn1401.github.io/jopml-nexus/skills/website-wirkung/SKILL.md
 - Apps entwerfen und prüfen (`skill-app-bauen`): Entwirft und prüft Handy- und Web-Apps: Onboarding, Anmeldung, Startseite, Knöpfe, Dialoge, Härtetest und Kostenlimit. Nutzen, wenn eine App neu entsteht, Nutzer abspringen oder vor dem Veröffentlichen. https://jrn1401.github.io/jopml-nexus/skills/app-bauen/SKILL.md
 - Apps verkaufen und bekannt machen (`skill-app-vermarkten`): Idee prüfen, Store-Screenshots, Abopreise, Bezahlseite und Video-Ideen für Downloads, ohne irreführende Tricks. Nutzen, wenn eine App Geld verdienen oder Nutzer finden soll. https://jrn1401.github.io/jopml-nexus/skills/app-vermarkten/SKILL.md
+- Tokens sparen (`skill-tokens-sparen`): Nutzungslimit sparen: kurze Chats und Übergaben, gezielt lesen, Aufgaben an andere KIs abgeben. https://jrn1401.github.io/jopml-nexus/skills/tokens-sparen/SKILL.md
 
 ## Plugins
 

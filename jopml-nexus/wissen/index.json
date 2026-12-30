@@ -1237,6 +1237,26 @@
    "zip": "skills/app-vermarkten.zip"
   },
   {
+   "id": "skill-tokens-sparen",
+   "area": "skills",
+   "title": "Tokens sparen",
+   "summary": "Nutzungslimit sparen: kurze Chats und Übergaben, gezielt lesen, Aufgaben an andere KIs abgeben.",
+   "tags": [
+    "tokens",
+    "nutzungslimit",
+    "usage",
+    "sparen",
+    "übergabe",
+    "tokens-sparen"
+   ],
+   "date": "2026-12-30",
+   "source": "Skill-Katalog (catalog/skills.json)",
+   "files": [
+    "skills/tokens-sparen/SKILL.md"
+   ],
+   "zip": "skills/tokens-sparen.zip"
+  },
+  {
    "id": "plugin-pflichten-fristen",
    "area": "plugins",
    "title": "Event: Pflichten & Fristen",
