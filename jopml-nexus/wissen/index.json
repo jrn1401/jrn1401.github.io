@@ -914,6 +914,7 @@
     "skills/master-entwicklung/wissen/app-baukasten-stack.md",
     "skills/master-entwicklung/wissen/app-geld-verdienen.md",
     "skills/master-entwicklung/wissen/app-haertetest.md",
+    "skills/master-entwicklung/wissen/app-kostenfallen.md",
     "skills/master-entwicklung/wissen/app-live-gehen.md",
     "skills/master-entwicklung/wissen/app-onboarding.md",
     "skills/master-entwicklung/wissen/app-skalieren.md",
@@ -946,6 +947,7 @@
    "files": [
     "skills/master-sicherheit/SKILL.md",
     "skills/master-sicherheit/wissen/app-check-20.md",
+    "skills/master-sicherheit/wissen/app-kostenfallen.md",
     "skills/master-sicherheit/wissen/app-live-gehen.md",
     "skills/master-sicherheit/wissen/app-skalieren.md",
     "skills/master-sicherheit/wissen/ki-risiken.md",
@@ -2377,7 +2379,7 @@
     "handy"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 132, 173",
+   "source": "Videoauswertung, Datei 132, 173, 258",
    "files": [
     "wissen/ui-navigation.md"
    ]
@@ -2973,6 +2975,28 @@
    "source": "Videoauswertung, Dateien 231 bis 254",
    "files": [
     "wissen/app-skalieren.md"
+   ]
+  },
+  {
+   "topics": [
+    "entwicklung",
+    "sicherheit"
+   ],
+   "id": "app-kostenfallen",
+   "area": "tipps",
+   "title": "Kostenfallen bei KI-Apps",
+   "summary": "Elf Wege, die Rechnung hochzutreiben, mit je einem Gegenmittel.",
+   "tags": [
+    "kosten",
+    "limit",
+    "sicherheit",
+    "missbrauch",
+    "ki-app"
+   ],
+   "date": "2026-12-30",
+   "source": "Videoauswertung, Datei 257 (@timbuildingapps)",
+   "files": [
+    "wissen/app-kostenfallen.md"
    ]
   },
   {

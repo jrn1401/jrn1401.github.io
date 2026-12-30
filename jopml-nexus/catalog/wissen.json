@@ -860,7 +860,7 @@
     "handy"
    ],
    "date": "2026-12-22",
-   "source": "Videoauswertung, Datei 132, 173"
+   "source": "Videoauswertung, Datei 132, 173, 258"
   },
   {
    "topics": ["website"], "id": "ui-dashboards",
@@ -1116,6 +1116,7 @@
   {"topics": ["website"], "id": "app-genres", "area": "ui", "title": "Fünf App-Genres und „Marke zuerst“", "summary": "Eine Richtung wählen, damit die App nicht nach Durchschnitt aussieht.", "tags": ["design", "genre", "startseite", "marke"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
   {"topics": ["website", "entwicklung"], "id": "ui-knoepfe-dialoge", "area": "ui", "title": "Elf Knöpfe und gute Rückfragen", "summary": "Knopfverhalten mit Namen, Dialoge ohne „Bist du sicher?“, Gesten.", "tags": ["knopf", "dialog", "geste"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
   {"topics": ["entwicklung", "sicherheit"], "id": "app-skalieren", "area": "tipps", "title": "Von 10 auf 1.000 Nutzer", "summary": "Limit auf dem Server, Zwischenspeicher, Warteschlangen, Indizes, Lasttest.", "tags": ["skalieren", "limit", "kosten", "datenbank"], "date": "2026-12-27", "source": "Videoauswertung, Dateien 231 bis 254"},
+    {"topics": ["entwicklung", "sicherheit"], "id": "app-kostenfallen", "area": "tipps", "title": "Kostenfallen bei KI-Apps", "summary": "Elf Wege, die Rechnung hochzutreiben, mit je einem Gegenmittel.", "tags": ["kosten", "limit", "sicherheit", "missbrauch", "ki-app"], "date": "2026-12-30", "source": "Videoauswertung, Datei 257 (@timbuildingapps)"},
   {"topics": ["website", "entwicklung"], "id": "ui-mikrobewegungen", "area": "ui", "title": "Fünf kleine Bewegungen mit Prüfregel", "summary": "Federnder Knopf, gleitender Reiter, Zähler, Menü zum X, aufklappende Karte, mit geprüftem Code.", "tags": ["animation", "knopf", "reiter", "zähler", "menü"], "date": "2026-12-29", "source": "Videoauswertung, Datei 256"},
   {"topics": ["website", "entwicklung"], "id": "ui-karten-hierarchie", "area": "ui", "title": "Fünf Feinschliffe: Ecken, Abstände, Zahl, Tiefe, Farbe", "summary": "Regeln mit Maßen und geprüftem Code für einen Bildschirm mit wichtiger Zahl und Hauptaktion.", "tags": ["radius", "abstand", "dialog", "hierarchie"], "date": "2026-12-29", "source": "Videoauswertung, Datei 255"}
  ]
