@@ -1,7 +1,7 @@
 """Packt das Micro:bit-Paket: python3 werkstatt/paket.py (nach dem Neubau der .hex-Dateien)."""
 import pathlib, zipfile
 R = pathlib.Path(__file__).parent
-NAMEN = ["selbsttest", "fernbedienung", "timer", "reaktion", "laermampel", "wasserwaage"]
+NAMEN = ["selbsttest", "fernbedienung", "timer", "reaktion", "laermampel", "wasserwaage", "kabelklavier", "alarmanlage", "sternefaenger"]
 liste = ", ".join(f"{i + 1}={n}" for i, n in enumerate(NAMEN))
 ps1 = f"""$namen = {",".join(f"'{n}'" for n in NAMEN)}
 Write-Host 'Micro:bit per USB anstecken.'
@@ -20,7 +20,7 @@ echo "Micro:bit per USB anstecken."
 echo "{liste}"
 printf "Nummer: "; read i
 set -- {" ".join(NAMEN)}
-case "$i" in [1-{len(NAMEN)}]) shift $((i - 1));; *) echo "Unbekannte Nummer."; exit 1;; esac
+case "$i" in [1-9]) shift $((i - 1));; *) echo "Unbekannte Nummer."; exit 1;; esac
 [ -d /Volumes/MICROBIT ] || {{ echo "Kein Laufwerk MICROBIT gefunden."; exit 1; }}
 cp -X "hex/$1.hex" /Volumes/MICROBIT/ && echo "Fertig. Warten, bis die gelbe Lampe nicht mehr blinkt."
 """
