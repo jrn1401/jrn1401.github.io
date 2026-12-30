@@ -1,0 +1,8 @@
+export const KABEL=["4er Weiß","4er Blau","4er Rot","8er Rot","8er Weiß","8er Blau","8er Grün","8er Gelb","8er Weinrot","8er Schwarz"],MINUS="4er Schwarz",TASTER=[{pin:17,name:"Zurück ‹"},{pin:14,name:"An/Aus ⏻"},{pin:18,name:"Weiter ›"}];export function kabelWerte(n){let r=n?.kabel;if(typeof r=="string"&&(r=r.split(/[,; ]+/).filter(Boolean)),!Array.isArray(r)||r.length!==KABEL.length)return null;const o=r.map(Number);return o.every(t=>Number.isInteger(t)&&t>=0&&t<=255)?o:null}export function steckplan(n){const r=TASTER.map(t=>{const e=n?n.indexOf(t.pin):-1;return{...t,kabel:e<0?null:KABEL[e]}}),o=n?KABEL.filter((t,e)=>n[e]===0):[...KABEL];return{taster:r,offen:o,fertig:r.every(t=>t.kabel)}}export function planSvg(n){return`<svg viewBox="0 0 540 230" width="100%" role="img" aria-label="Steckplan der drei Taster" fill="currentColor" font-size="14">${n.taster.map((o,t)=>{const e=20+t*180;return`<rect x="${e}" y="20" width="140" height="90" rx="10" fill="none" stroke="currentColor"/>
+<text x="${e+70}" y="45" text-anchor="middle" font-weight="700">${o.name}</text>
+<circle cx="${e+70}" cy="70" r="14" fill="none" stroke="currentColor"/>
+<text x="${e+25}" y="104" text-anchor="middle">−</text><text x="${e+70}" y="104" text-anchor="middle">frei</text><text x="${e+115}" y="104" text-anchor="middle">S</text>
+<path d="M${e+25} 112V160" stroke="#8a8a8a" stroke-width="4" fill="none"/>
+<path d="M${e+115} 112V190" stroke="#d5a949" stroke-width="4" fill="none"/>
+<text x="${e+115}" y="208" text-anchor="middle">${o.kabel||"noch offen"}</text>`}).join("")}
+<path d="M45 160H405" stroke="#8a8a8a" stroke-width="4" fill="none"/><text x="45" y="228">alle grauen − an ${MINUS}</text></svg>`}
