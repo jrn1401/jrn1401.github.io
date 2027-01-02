@@ -180,5 +180,6 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/ui-app-screenshots.md`: App-Store-Screenshots in neun Regeln. So werden die Bilder im Store verständlich und auffällig.
 - `wissen/website-sechs-schritte.md`: Website mit KI: sechs Schritte. Material, Besucher, Design, Recht, Online, Google.
 - `wissen/app-onboarding.md`: Onboarding und Bindung: damit Nutzer bleiben. Erste Minuten, Fortschrittsbalken, Anmeldeseite und was nach Tag eins zählt.
+- `wissen/app-store-ablehnung.md`: 12 Gründe, warum Apple eine KI-App ablehnt. Prüfliste vor dem Einreichen: Testzugang, Konto löschen, Preis, KI-Daten und mehr.
 - `wissen/app-geld-verdienen.md`: Mit der App Geld verdienen. Idee prüfen, Preise erhöhen, Bezahlseite, und was man nicht nachmacht.
 - `wissen/app-marketing-videos.md`: Sieben Video-Ideen für App-Downloads. Reichweite ohne Werbebudget.

@@ -214,6 +214,7 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/app-live-gehen.md`: Die erste App live bringen. Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.
 - `wissen/agenten-parallel.md`: Mehrere KI-Agenten gleichzeitig. Eine Liste sauber auf mehrere Agenten aufteilen, mit Wegen in Claude Code und passenden Apps.
 - `wissen/app-onboarding.md`: Onboarding und Bindung: damit Nutzer bleiben. Erste Minuten, Fortschrittsbalken, Anmeldeseite und was nach Tag eins zählt.
+- `wissen/app-store-ablehnung.md`: 12 Gründe, warum Apple eine KI-App ablehnt. Prüfliste vor dem Einreichen: Testzugang, Konto löschen, Preis, KI-Daten und mehr.
 - `wissen/app-geld-verdienen.md`: Mit der App Geld verdienen. Idee prüfen, Preise erhöhen, Bezahlseite, und was man nicht nachmacht.
 - `wissen/ui-knoepfe-dialoge.md`: Elf Knöpfe und gute Rückfragen. Knopfverhalten mit Namen, Dialoge ohne „Bist du sicher?“, Gesten.
 - `wissen/app-skalieren.md`: Von 10 auf 1.000 Nutzer. Limit auf dem Server, Zwischenspeicher, Warteschlangen, Indizes, Lasttest.

@@ -918,6 +918,7 @@
     "skills/master-entwicklung/wissen/app-live-gehen.md",
     "skills/master-entwicklung/wissen/app-onboarding.md",
     "skills/master-entwicklung/wissen/app-skalieren.md",
+    "skills/master-entwicklung/wissen/app-store-ablehnung.md",
     "skills/master-entwicklung/wissen/app-store-start.md",
     "skills/master-entwicklung/wissen/app-tempo.md",
     "skills/master-entwicklung/wissen/coding-agenten-werkzeuge.md",
@@ -950,6 +951,7 @@
     "skills/master-sicherheit/wissen/app-kostenfallen.md",
     "skills/master-sicherheit/wissen/app-live-gehen.md",
     "skills/master-sicherheit/wissen/app-skalieren.md",
+    "skills/master-sicherheit/wissen/app-store-ablehnung.md",
     "skills/master-sicherheit/wissen/ki-risiken.md",
     "skills/master-sicherheit/wissen/recht-barrierefrei.md",
     "skills/master-sicherheit/wissen/recht-datenschutz.md",
@@ -1063,6 +1065,7 @@
     "skills/master-marketing/wissen/app-geld-verdienen.md",
     "skills/master-marketing/wissen/app-marketing-videos.md",
     "skills/master-marketing/wissen/app-onboarding.md",
+    "skills/master-marketing/wissen/app-store-ablehnung.md",
     "skills/master-marketing/wissen/app-store-start.md",
     "skills/master-marketing/wissen/apps-lohnt-bezahlen.md",
     "skills/master-marketing/wissen/recht-verkaufen.md",
@@ -1208,6 +1211,8 @@
     "härtetest",
     "paywall",
     "app testen",
+    "app einreichen",
+    "app abgelehnt",
     "app-bauen"
    ],
    "date": "2026-12-27",
@@ -2872,6 +2877,30 @@
    "source": "Videoauswertung, Dateien 231 bis 254",
    "files": [
     "wissen/app-onboarding.md"
+   ]
+  },
+  {
+   "topics": [
+    "entwicklung",
+    "marketing",
+    "sicherheit"
+   ],
+   "id": "app-store-ablehnung",
+   "area": "tipps",
+   "title": "12 Gründe, warum Apple eine KI-App ablehnt",
+   "summary": "Prüfliste vor dem Einreichen: Testzugang, Konto löschen, Preis, KI-Daten und mehr.",
+   "tags": [
+    "app store",
+    "apple",
+    "abgelehnt",
+    "review",
+    "einreichen",
+    "ios"
+   ],
+   "date": "2027-01-02",
+   "source": "Videoauswertung, Datei 259",
+   "files": [
+    "wissen/app-store-ablehnung.md"
    ]
   },
   {

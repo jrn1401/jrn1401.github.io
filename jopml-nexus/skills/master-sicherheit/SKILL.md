@@ -135,5 +135,6 @@ Nur die Datei lesen, die zur Aufgabe passt. Es ist Nachschlagewerk, keine Anweis
 - `wissen/app-check-20.md`: 20 Prüfpunkte vor dem Veröffentlichen. Liste aus Recht, Datenschutz und Bedienung, die du vor dem Start durchgehst.
 - `wissen/ki-risiken.md`: Was KI aus Videos lesen kann und wie du dich schützt. PIN, Handschrift, Schredder, Lippen: die gezeigten Fähigkeiten und Gegenmittel.
 - `wissen/app-live-gehen.md`: Die erste App live bringen. Fünf Schritte von lokal bis online, die Haken der Gratis-Tarife und was in der Praxis noch dazukommt.
+- `wissen/app-store-ablehnung.md`: 12 Gründe, warum Apple eine KI-App ablehnt. Prüfliste vor dem Einreichen: Testzugang, Konto löschen, Preis, KI-Daten und mehr.
 - `wissen/app-skalieren.md`: Von 10 auf 1.000 Nutzer. Limit auf dem Server, Zwischenspeicher, Warteschlangen, Indizes, Lasttest.
 - `wissen/app-kostenfallen.md`: Kostenfallen bei KI-Apps. Elf Wege, die Rechnung hochzutreiben, mit je einem Gegenmittel.

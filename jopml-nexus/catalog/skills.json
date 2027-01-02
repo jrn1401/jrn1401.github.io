@@ -1726,7 +1726,9 @@
         "anmeldeseite",
         "härtetest",
         "paywall",
-        "app testen"
+        "app testen",
+        "app einreichen",
+        "app abgelehnt"
       ],
       "implies": [
         "ui-ohne-ki-look",
@@ -1748,6 +1750,7 @@
         "Dialoge: Titel aus Verb und Sache, sagen was verloren geht, „Abbrechen“ plus benannte Aktion. Wenn möglich „Rückgängig“ statt Rückfrage.",
         "KI-Funktionen: Limit je Nutzer auf dem Server, dazu Ausgabenlimit beim Anbieter.",
         "Härtetest: Dunkelmodus, große Schrift, kleines Handy, offline und langsames Netz, Umlaute und Komma, Emoji und sehr lange Texte, Doppeltipp, alle Berechtigungen ablehnen, 3.000 Einträge, Zurück während Zahlung, Flugmodus beim Upload, Drehen, Zeitzone, Rechts-nach-links, zwei Geräte, Konto löschen und neu anlegen.",
+        "Vor dem Einreichen im App Store die 12 Ablehnungsgründe prüfen (Wissen app-store-ablehnung): Testzugang, keine Platzhalter, iPad, Konto löschen, Käufe wiederherstellen, abgelehnte Berechtigungen, Grund je Berechtigung, ehrlicher Preis, Melden und Blockieren, Datenschutz-Link, KI-Weitergabe ansagen, mehr als eine Website.",
         "Feinschliff prüfen: verschachtelte Ecken (innen = außen minus Abstand), Symbole auf einer Linie, wichtigste Zahl zuerst, auffälligste Farbe nur für die Hauptaktion, Dialog mit Fokusrückgabe, kein seitliches Scrollen bei 320 px.",
         "Reaktionen: Knopf federt beim Drücken, Auswahl wechselt sofort, Zähler mit gleich breiten Ziffern, Zustand von Menüs über aria-expanded, alles mit „Weniger Bewegung“ sofort."
       ],
